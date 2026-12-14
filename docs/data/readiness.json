@@ -1,72 +1,72 @@
 {
  "schema": "readiness/1",
- "date": "2026-12-07",
+ "date": "2026-12-14",
  "run": "issue",
  "census": {
-  "seconds": 1687,
-  "live": 14799,
-  "sites": 12695
+  "seconds": 1499,
+  "live": 14782,
+  "sites": 12224
  },
  "places": {
   "GCC": {
-   "live": 14799,
-   "sites": 12695,
+   "live": 14782,
+   "sites": 12224,
    "announce": {
-    "server": 9975,
-    "version": 3835,
-    "platform": 2413,
-    "cms": 3208,
-    "front": 4615
+    "server": 9759,
+    "version": 3523,
+    "platform": 2014,
+    "cms": 2776,
+    "front": 4645
    },
    "fronts": {
-    "cloudflare": 4108,
-    "kestrel": 43,
-    "sucuri": 73,
-    "caddy": 71,
+    "cloudflare": 4167,
+    "kestrel": 44,
+    "sucuri": 71,
+    "caddy": 50,
     "s3": 38,
-    "microsoft-httpapi": 28,
+    "microsoft-httpapi": 29,
     "envoy": 3,
-    "google": 30,
+    "google": 29,
     "azure": 23,
-    "aws-elb": 91,
-    "cloudfront": 52,
+    "aws-elb": 89,
+    "cloudfront": 48,
     "varnish": 19,
-    "akamai": 36
+    "akamai": 35
    },
    "products": {
     "apache": {
-     "sites": 2050,
-     "versioned": 169,
+     "sites": 1925,
+     "versioned": 164,
      "eol": 4,
-     "supported": 155,
+     "supported": 150,
      "unknown": 10,
-     "behind": 125,
+     "behind": 129,
      "cycles": {
-      "2.4": 155,
+      "2.4": 150,
       "2.0": 1,
       "2.2": 3
      },
      "versions": {
       "2": 10,
-      "2.4.58": 37,
-      "2.4.71": 33,
-      "2.4.41": 14,
+      "2.4.58": 38,
+      "2.4.72": 24,
+      "2.4.71": 14,
       "2.4.52": 13,
+      "2.4.41": 12,
       "2.4.6": 10,
-      "2.4.68": 8,
       "2.4.62": 8,
-      "2.4.69": 6,
       "2.4.67": 6,
-      "2.4.29": 5,
+      "2.4.69": 5,
+      "2.4.68": 4,
+      "2.4.29": 4,
       "2.4.66": 2,
-      "2.4.65": 2,
       "2.4.57": 2,
       "2.4.51": 2,
       "2.4.37": 2,
-      "2.4": 2,
+      "2.4.65": 1,
       "2.4.61": 1,
       "2.4.55": 1,
-      "2.4.18": 1,
+      "2.4": 1,
       "2.2.34": 1,
       "2.2.22": 1,
       "2.2.15": 1,
@@ -74,57 +74,55 @@
      }
     },
     "php": {
-     "sites": 1425,
-     "versioned": 1424,
-     "eol": 404,
-     "supported": 1020,
+     "sites": 1082,
+     "versioned": 1081,
+     "eol": 318,
+     "supported": 763,
      "unknown": 0,
-     "behind": 89,
+     "behind": 79,
      "cycles": {
       "5.4": 2,
-      "8.4": 126,
-      "5.6": 24,
-      "7.4": 150,
-      "8.3": 439,
-      "8.2": 342,
-      "8.5": 112,
+      "8.4": 94,
+      "5.6": 22,
+      "7.4": 115,
+      "8.3": 319,
+      "8.2": 263,
       "7.0": 3,
-      "7.3": 54,
-      "8.1": 93,
-      "8.0": 42,
-      "7.2": 26,
-      "5.2": 3,
+      "7.3": 45,
+      "8.1": 65,
+      "8.5": 86,
+      "8.0": 37,
+      "7.2": 22,
       "7.1": 3,
       "5.3": 2,
       "8.6": 1,
-      "5.5": 2
+      "5.5": 1,
+      "5.2": 1
      },
      "versions": {
-      "8.3.37": 413,
-      "8.2.36": 328,
-      "7.4.33": 142,
-      "8.4.28": 112,
-      "8.5.13": 96,
-      "8.1.34": 90,
-      "7.3.33": 49,
-      "8.0.30": 40,
-      "7.2.34": 24,
-      "5.6.40": 23,
-      "8.3.36": 19,
-      "8.5.12": 12,
-      "8.4.27": 11,
-      "8.2.35": 8,
+      "8.3.37": 294,
+      "8.2.36": 250,
+      "7.4.33": 108,
+      "8.4.28": 85,
+      "8.5.13": 71,
+      "8.1.34": 63,
+      "7.3.33": 40,
+      "8.0.30": 34,
+      "5.6.40": 21,
+      "7.2.34": 20,
+      "8.3.36": 18,
+      "8.5.12": 11,
+      "8.2.35": 7,
+      "8.4.27": 6,
       "8.2.12": 4,
       "8.5.10": 3,
       "8.3.31": 3,
       "8.3.27": 3,
+      "8.0.31": 3,
       "7.1.33": 3,
       "7.0.33": 3,
-      "5.2.17": 3,
       "8.4.24": 2,
-      "8.1.35": 2,
-      "8.0.31": 2,
-      "7.4.3": 2,
+      "7.4.25": 2,
       "7.3.16": 2,
       "5.4.45": 2,
       "8.6.0": 1,
@@ -133,196 +131,198 @@
       "8.3.35": 1,
       "8.2.28": 1,
       "8.2.23": 1,
+      "8.1.35": 1,
       "8.1.22": 1,
       "7.4.34": 1,
       "7.4.32": 1,
       "7.4.30": 1,
-      "7.4.25": 1,
       "7.4.24": 1,
-      "7.4.13": 1
+      "7.4.13": 1,
+      "7.3.18": 1,
+      "7.3.7": 1
      }
     },
     "wordpress": {
-     "sites": 3054,
-     "versioned": 1658,
+     "sites": 2631,
+     "versioned": 1414,
      "eol": 4,
-     "supported": 1654,
+     "supported": 1410,
      "unknown": 0,
-     "behind": 175,
+     "behind": 126,
      "cycles": {
-      "7.1": 1254,
-      "6.4": 13,
-      "6.1": 7,
-      "6.9": 67,
+      "7.2": 907,
+      "6.4": 10,
+      "7.1": 201,
       "5.6": 3,
       "5.7": 1,
-      "6.8": 74,
-      "6.7": 24,
-      "7.0": 104,
-      "5.2": 4,
-      "6.6": 25,
+      "6.8": 60,
+      "6.7": 16,
+      "7.0": 74,
+      "6.6": 20,
+      "6.9": 48,
+      "6.1": 6,
       "5.1": 2,
+      "5.2": 3,
       "6.5": 8,
-      "5.3": 6,
-      "6.0": 11,
-      "6.2": 11,
+      "6.0": 9,
+      "6.2": 5,
       "4.9": 9,
       "5.9": 3,
-      "6.3": 8,
+      "5.3": 5,
+      "6.3": 5,
       "5.0": 1,
-      "5.5": 6,
+      "5.5": 4,
       "4.5": 2,
       "5.8": 6,
-      "5.4": 4,
+      "5.4": 3,
       "4.7": 1,
-      "4.8": 2,
       "2.9": 1,
       "3.3": 1
      },
      "versions": {
-      "7.1.5": 1210,
-      "7.0.9": 81,
-      "6.9.12": 53,
-      "6.8.13": 51,
-      "7.1.4": 19,
-      "6.6.12": 15,
-      "6.7.12": 14,
-      "7.1.3": 11,
-      "7.0": 10,
-      "6.4.15": 10,
-      "7.1": 8,
-      "7.0.2": 7,
-      "6.9.4": 7,
-      "6.8.3": 7,
-      "6.0.19": 7,
-      "7.1.2": 6,
-      "6.8.2": 6,
+      "7.2": 907,
+      "7.1.5": 175,
+      "7.0.9": 58,
+      "6.8.13": 42,
+      "6.9.12": 38,
+      "6.6.12": 13,
+      "7.1.4": 11,
+      "7.1.3": 7,
+      "7.0": 7,
+      "6.4.15": 7,
+      "7.0.2": 6,
+      "6.7.12": 6,
       "6.5.15": 6,
-      "6.2.16": 6,
-      "4.9.26": 6,
-      "6.1.17": 5,
+      "6.0.19": 6,
+      "7.1.2": 5,
+      "6.9.4": 5,
+      "6.8.3": 5,
+      "6.8.2": 5,
+      "4.9.26": 5,
       "6.8.1": 4,
       "6.7.2": 4,
-      "6.6.2": 4,
-      "6.3.15": 4,
+      "6.2.16": 4,
+      "6.1.17": 4,
       "5.8.20": 4,
-      "5.5.25": 4,
+      "7.1": 3,
       "7.0.8": 3,
-      "7.0.3": 3,
-      "6.9.11": 3,
       "6.7.1": 3,
+      "6.3.15": 3,
       "5.6.24": 3,
-      "5.4.26": 3,
-      "6.9.1": 2,
+      "5.5.25": 3,
+      "6.9.11": 2,
       "6.9": 2,
+      "6.6.2": 2,
       "6.6.1": 2,
       "6.4.2": 2,
-      "6.3.2": 2,
-      "6.3.1": 2,
-      "6.2.6": 2
+      "5.9.21": 2,
+      "5.4.26": 2,
+      "5.3.28": 2,
+      "5.2.21": 2,
+      "4.9.8": 2
      }
     },
     "iis": {
-     "sites": 652,
-     "versioned": 652,
-     "eol": 24,
-     "supported": 628,
+     "sites": 615,
+     "versioned": 615,
+     "eol": 17,
+     "supported": 598,
      "unknown": 0,
      "behind": 0,
      "cycles": {
-      "10.0": 628,
-      "8.5": 15,
+      "10.0": 598,
+      "8.5": 11,
       "6.0": 2,
-      "7.5": 4,
-      "8.0": 3
+      "7.5": 3,
+      "8.0": 1
      },
      "versions": {
-      "10.0": 628,
-      "8.5": 15,
-      "7.5": 4,
-      "8.0": 3,
-      "6.0": 2
+      "10.0": 598,
+      "8.5": 11,
+      "7.5": 3,
+      "6.0": 2,
+      "8.0": 1
      }
     },
     "aspnet": {
-     "sites": 718,
-     "versioned": 171,
+     "sites": 679,
+     "versioned": 153,
      "eol": 0,
      "supported": 0,
-     "unknown": 171,
+     "unknown": 153,
      "behind": 0,
      "cycles": {},
      "versions": {
-      "4.0.30319": 165,
-      "2.0.50727": 6
+      "4.0.30319": 149,
+      "2.0.50727": 4
      }
     },
     "nginx": {
-     "sites": 1643,
-     "versioned": 479,
-     "eol": 250,
-     "supported": 229,
+     "sites": 1555,
+     "versioned": 469,
+     "eol": 234,
+     "supported": 235,
      "unknown": 0,
-     "behind": 255,
+     "behind": 274,
      "cycles": {
-      "1.27": 9,
-      "1.30": 45,
-      "1.18": 76,
-      "1.31": 184,
-      "1.14": 15,
-      "1.24": 97,
+      "1.27": 8,
+      "1.30": 44,
+      "1.18": 70,
+      "1.31": 191,
+      "1.14": 13,
+      "1.24": 91,
       "1.28": 18,
       "1.26": 14,
-      "1.20": 6,
-      "1.25": 3,
-      "1.29": 5,
+      "1.20": 7,
+      "1.29": 4,
       "1.22": 5,
-      "1.21": 1,
+      "1.21": 2,
+      "1.25": 1,
       "1.15": 1
      },
      "versions": {
-      "1.31.8": 151,
-      "1.24.0": 97,
-      "1.18.0": 76,
+      "1.31.8": 157,
+      "1.24.0": 91,
+      "1.18.0": 70,
       "1.31.9": 27,
-      "1.30.8": 18,
-      "1.30.7": 17,
+      "1.30.8": 16,
+      "1.30.7": 16,
       "1.28.3": 9,
       "1.14.0": 9,
       "1.28.0": 8,
-      "1.27.5": 8,
+      "1.27.5": 7,
       "1.26.3": 7,
-      "1.20.1": 6,
-      "1.14.1": 6,
-      "1.22.1": 5,
+      "1.20.1": 7,
       "1.30.6": 4,
       "1.26.1": 4,
+      "1.22.1": 4,
+      "1.14.1": 4,
+      "1.30.9": 3,
+      "1.31.11": 2,
       "1.31.7": 2,
       "1.30.3": 2,
       "1.30.0": 2,
-      "1.29.4": 2,
       "1.26.2": 2,
-      "1.31.10": 1,
       "1.31.5": 1,
       "1.31.3": 1,
       "1.31.2": 1,
       "1.30.4": 1,
-      "1.30.2": 1,
       "1.29.8": 1,
       "1.29.6": 1,
       "1.29.5": 1,
+      "1.29.4": 1,
       "1.28.2": 1,
       "1.27.0": 1,
       "1.26.0": 1,
-      "1.25.5": 1,
       "1.25.2": 1,
-      "1.25.1": 1,
+      "1.22.0": 1,
       "1.21.6": 1,
+      "1.21.5": 1,
       "1.15.8": 1
      }
     },
     "litespeed": {
-     "sites": 949,
+     "sites": 757,
      "versioned": 0,
      "eol": 0,
      "supported": 0,
@@ -331,8 +331,22 @@
      "cycles": {},
      "versions": {}
     },
+    "openresty": {
+     "sites": 261,
+     "versioned": 198,
+     "eol": 0,
+     "supported": 0,
+     "unknown": 198,
+     "behind": 0,
+     "cycles": {},
+     "versions": {
+      "1.31.1.1": 196,
+      "1.29.2.3": 1,
+      "1.27.1.1": 1
+     }
+    },
     "nextjs": {
-     "sites": 249,
+     "sites": 236,
      "versioned": 0,
      "eol": 0,
      "supported": 0,
@@ -342,48 +356,33 @@
      "versions": {}
     },
     "openssl": {
-     "sites": 37,
-     "versioned": 37,
-     "eol": 28,
+     "sites": 35,
+     "versioned": 35,
+     "eol": 26,
      "supported": 9,
      "unknown": 0,
-     "behind": 16,
+     "behind": 15,
      "cycles": {
       "3.1": 4,
       "3.5": 9,
       "1.0.2": 13,
-      "1.1.1": 7,
-      "3.0": 1,
+      "1.1.1": 6,
       "3.2": 2
      },
      "versions": {
       "1.0.2": 13,
-      "1.1.1": 7,
+      "1.1.1": 6,
       "3.5.8": 5,
       "3.1.3": 4,
-      "3.5.1": 2,
+      "3.5.9": 2,
       "3.2.2": 2,
-      "3.5.9": 1,
       "3.5.5": 1,
-      "3.0.7": 1,
+      "3.5.1": 1,
       "0.9.7": 1
      }
     },
-    "openresty": {
-     "sites": 65,
-     "versioned": 2,
-     "eol": 0,
-     "supported": 0,
-     "unknown": 2,
-     "behind": 0,
-     "cycles": {},
-     "versions": {
-      "1.29.2.3": 1,
-      "1.27.1.1": 1
-     }
-    },
     "joomla": {
-     "sites": 22,
+     "sites": 19,
      "versioned": 0,
      "eol": 0,
      "supported": 0,
@@ -393,25 +392,25 @@
      "versions": {}
     },
     "drupal": {
-     "sites": 133,
-     "versioned": 107,
-     "eol": 14,
+     "sites": 126,
+     "versioned": 100,
+     "eol": 10,
      "supported": 0,
-     "unknown": 93,
-     "behind": 14,
+     "unknown": 90,
+     "behind": 10,
      "cycles": {
-      "7": 14
+      "7": 10
      },
      "versions": {
-      "7": 14,
+      "7": 10,
       "8": 3,
-      "9": 24,
+      "9": 21,
       "10": 35,
       "11": 31
      }
     },
     "express": {
-     "sites": 47,
+     "sites": 41,
      "versioned": 0,
      "eol": 0,
      "supported": 0,
@@ -447,20 +446,20 @@
      "announced": 0
     },
     "CVE-2026-109619": {
-     "exposed": 418,
-     "announced": 1423
+     "exposed": 334,
+     "announced": 1080
     },
     "CVE-2026-109618": {
-     "exposed": 358,
-     "announced": 1423
+     "exposed": 281,
+     "announced": 1080
     },
     "CVE-2026-34486": {
      "exposed": 0,
      "announced": 0
     },
     "CVE-2024-38475": {
-     "exposed": 87,
-     "announced": 157
+     "exposed": 84,
+     "announced": 153
     },
     "CVE-2025-24813": {
      "exposed": 0,
@@ -468,7 +467,7 @@
     },
     "CVE-2024-4577": {
      "exposed": 5,
-     "announced": 1424
+     "announced": 1081
     },
     "CVE-2023-23752": {
      "exposed": 0,
@@ -480,7 +479,7 @@
     },
     "CVE-2014-0160": {
      "exposed": 0,
-     "announced": 37
+     "announced": 35
     },
     "CVE-2017-12617": {
      "exposed": 0,
@@ -491,8 +490,8 @@
      "announced": 0
     },
     "CVE-2012-1823": {
-     "exposed": 4,
-     "announced": 1424
+     "exposed": 2,
+     "announced": 1081
     },
     "CVE-2020-1938": {
      "exposed": 0,
@@ -504,58 +503,58 @@
     },
     "CVE-2021-42013": {
      "exposed": 0,
-     "announced": 157
+     "announced": 153
     },
     "CVE-2021-41773": {
      "exposed": 0,
-     "announced": 157
+     "announced": 153
     },
     "CVE-2019-0211": {
-     "exposed": 8,
-     "announced": 157
+     "exposed": 6,
+     "announced": 153
     },
     "CVE-2018-7600": {
      "exposed": 0,
-     "announced": 90
+     "announced": 87
     },
     "CVE-2017-7269": {
      "exposed": 2,
-     "announced": 652
+     "announced": 615
     }
    },
    "site": {
     "support": [
-     696,
-     3714
+     585,
+     3210
     ],
     "patch": [
-     623,
-     3714
+     588,
+     3210
     ],
     "kev": [
-     493,
-     2247
+     407,
+     1866
     ]
    }
   },
   "KW": {
-   "live": 2179,
-   "sites": 1908,
+   "live": 2175,
+   "sites": 1834,
    "announce": {
-    "server": 1519,
-    "version": 515,
-    "platform": 384,
-    "cms": 352,
-    "front": 628
+    "server": 1470,
+    "version": 473,
+    "platform": 336,
+    "cms": 302,
+    "front": 630
    },
    "fronts": {
-    "cloudflare": 529,
-    "microsoft-httpapi": 10,
+    "cloudflare": 530,
+    "microsoft-httpapi": 12,
     "caddy": 10,
     "kestrel": 6,
     "aws-elb": 17,
     "sucuri": 17,
-    "cloudfront": 7,
+    "cloudfront": 6,
     "varnish": 9,
     "akamai": 10,
     "s3": 5,
@@ -564,42 +563,42 @@
    },
    "products": {
     "iis": {
-     "sites": 124,
-     "versioned": 124,
-     "eol": 8,
-     "supported": 116,
+     "sites": 111,
+     "versioned": 111,
+     "eol": 6,
+     "supported": 105,
      "unknown": 0,
      "behind": 0,
      "cycles": {
-      "10.0": 116,
+      "10.0": 105,
       "6.0": 1,
       "8.5": 2,
-      "8.0": 3,
+      "8.0": 1,
       "7.5": 2
      },
      "versions": {}
     },
     "aspnet": {
-     "sites": 149,
-     "versioned": 46,
+     "sites": 140,
+     "versioned": 41,
      "eol": 0,
      "supported": 0,
-     "unknown": 46,
+     "unknown": 41,
      "behind": 0,
      "cycles": {},
      "versions": {}
     },
     "nginx": {
-     "sites": 281,
-     "versioned": 80,
-     "eol": 39,
+     "sites": 271,
+     "versioned": 78,
+     "eol": 37,
      "supported": 41,
      "unknown": 0,
-     "behind": 45,
+     "behind": 49,
      "cycles": {
       "1.30": 7,
-      "1.18": 5,
-      "1.24": 23,
+      "1.18": 4,
+      "1.24": 22,
       "1.31": 34,
       "1.20": 1,
       "1.14": 5,
@@ -610,65 +609,63 @@
      "versions": {}
     },
     "php": {
-     "sites": 193,
-     "versioned": 193,
-     "eol": 93,
-     "supported": 100,
+     "sites": 155,
+     "versioned": 155,
+     "eol": 70,
+     "supported": 85,
      "unknown": 0,
-     "behind": 18,
+     "behind": 17,
      "cycles": {
-      "8.4": 8,
-      "5.6": 8,
-      "7.4": 34,
-      "8.2": 30,
-      "7.3": 10,
-      "8.3": 50,
-      "8.1": 18,
-      "7.2": 11,
-      "5.2": 2,
+      "8.4": 7,
+      "5.6": 7,
+      "7.4": 25,
+      "8.2": 25,
+      "7.3": 9,
+      "8.3": 42,
+      "8.1": 12,
+      "7.2": 9,
       "7.1": 1,
-      "8.5": 12,
-      "8.0": 6,
+      "8.5": 11,
+      "8.0": 5,
       "5.3": 1,
-      "5.5": 2
+      "5.5": 1
      },
      "versions": {}
     },
     "wordpress": {
-     "sites": 347,
-     "versioned": 175,
+     "sites": 299,
+     "versioned": 150,
      "eol": 1,
-     "supported": 174,
+     "supported": 149,
      "unknown": 0,
-     "behind": 25,
+     "behind": 21,
      "cycles": {
-      "7.1": 106,
+      "7.2": 58,
       "6.4": 4,
+      "7.1": 32,
       "6.1": 1,
       "5.1": 1,
-      "7.0": 16,
+      "7.0": 14,
       "6.0": 5,
+      "6.8": 9,
       "5.9": 1,
-      "6.9": 7,
+      "6.9": 6,
       "5.2": 1,
-      "6.6": 5,
-      "6.8": 8,
+      "6.6": 4,
       "5.8": 2,
-      "5.5": 2,
       "5.4": 1,
-      "4.8": 1,
-      "6.7": 3,
       "4.9": 1,
+      "6.7": 2,
       "6.5": 3,
       "5.3": 2,
-      "6.3": 2,
-      "6.2": 2,
+      "6.3": 1,
+      "6.2": 1,
       "2.9": 1
      },
      "versions": {}
     },
     "litespeed": {
-     "sites": 116,
+     "sites": 90,
      "versioned": 0,
      "eol": 0,
      "supported": 0,
@@ -678,14 +675,14 @@
      "versions": {}
     },
     "apache": {
-     "sites": 361,
-     "versioned": 32,
+     "sites": 334,
+     "versioned": 29,
      "eol": 1,
-     "supported": 30,
+     "supported": 27,
      "unknown": 1,
-     "behind": 28,
+     "behind": 24,
      "cycles": {
-      "2.4": 30,
+      "2.4": 27,
       "2.0": 1
      },
      "versions": {}
@@ -707,7 +704,7 @@
      "versions": {}
     },
     "nextjs": {
-     "sites": 39,
+     "sites": 40,
      "versioned": 0,
      "eol": 0,
      "supported": 0,
@@ -717,7 +714,7 @@
      "versions": {}
     },
     "express": {
-     "sites": 9,
+     "sites": 8,
      "versioned": 0,
      "eol": 0,
      "supported": 0,
@@ -727,25 +724,23 @@
      "versions": {}
     },
     "openresty": {
-     "sites": 9,
-     "versioned": 1,
+     "sites": 34,
+     "versioned": 26,
      "eol": 0,
      "supported": 0,
-     "unknown": 1,
+     "unknown": 26,
      "behind": 0,
      "cycles": {},
      "versions": {}
     },
     "drupal": {
-     "sites": 4,
-     "versioned": 4,
-     "eol": 1,
+     "sites": 2,
+     "versioned": 2,
+     "eol": 0,
      "supported": 0,
-     "unknown": 3,
-     "behind": 1,
-     "cycles": {
-      "7": 1
-     },
+     "unknown": 2,
+     "behind": 0,
+     "cycles": {},
      "versions": {}
     },
     "typo3": {
@@ -765,20 +760,20 @@
      "announced": 0
     },
     "CVE-2026-109619": {
-     "exposed": 92,
-     "announced": 192
+     "exposed": 71,
+     "announced": 154
     },
     "CVE-2026-109618": {
-     "exposed": 70,
-     "announced": 192
+     "exposed": 53,
+     "announced": 154
     },
     "CVE-2026-34486": {
      "exposed": 0,
      "announced": 0
     },
     "CVE-2024-38475": {
-     "exposed": 21,
-     "announced": 31
+     "exposed": 18,
+     "announced": 28
     },
     "CVE-2025-24813": {
      "exposed": 0,
@@ -786,7 +781,7 @@
     },
     "CVE-2024-4577": {
      "exposed": 1,
-     "announced": 193
+     "announced": 155
     },
     "CVE-2023-23752": {
      "exposed": 0,
@@ -809,8 +804,8 @@
      "announced": 0
     },
     "CVE-2012-1823": {
-     "exposed": 3,
-     "announced": 193
+     "exposed": 1,
+     "announced": 155
     },
     "CVE-2020-1938": {
      "exposed": 0,
@@ -822,98 +817,98 @@
     },
     "CVE-2021-42013": {
      "exposed": 0,
-     "announced": 31
+     "announced": 28
     },
     "CVE-2021-41773": {
      "exposed": 0,
-     "announced": 31
+     "announced": 28
     },
     "CVE-2019-0211": {
-     "exposed": 3,
-     "announced": 31
+     "exposed": 1,
+     "announced": 28
     },
     "CVE-2018-7600": {
      "exposed": 0,
-     "announced": 3
+     "announced": 2
     },
     "CVE-2017-7269": {
      "exposed": 1,
-     "announced": 124
+     "announced": 111
     }
    },
    "site": {
     "support": [
-     142,
-     498
+     115,
+     432
     ],
     "patch": [
-     109,
-     498
+     105,
+     432
     ],
     "kev": [
-     114,
-     336
+     88,
+     282
     ]
    }
   },
   "SA": {
-   "live": 7879,
-   "sites": 7195,
+   "live": 7863,
+   "sites": 6904,
    "announce": {
-    "server": 5936,
-    "version": 2374,
-    "platform": 1427,
-    "cms": 2050,
-    "front": 3131
+    "server": 5827,
+    "version": 2194,
+    "platform": 1178,
+    "cms": 1772,
+    "front": 3163
    },
    "fronts": {
-    "cloudflare": 2963,
+    "cloudflare": 3019,
     "kestrel": 31,
-    "sucuri": 23,
+    "sucuri": 21,
     "s3": 20,
-    "microsoft-httpapi": 10,
-    "caddy": 46,
+    "microsoft-httpapi": 8,
+    "caddy": 27,
     "google": 15,
     "aws-elb": 10,
     "cloudfront": 5,
-    "akamai": 3,
+    "akamai": 2,
     "azure": 2,
     "envoy": 2,
     "varnish": 1
    },
    "products": {
     "apache": {
-     "sites": 1035,
-     "versioned": 69,
+     "sites": 953,
+     "versioned": 70,
      "eol": 1,
-     "supported": 63,
+     "supported": 64,
      "unknown": 5,
-     "behind": 44,
+     "behind": 45,
      "cycles": {
-      "2.4": 63,
+      "2.4": 64,
       "2.2": 1
      },
      "versions": {}
     },
     "php": {
-     "sites": 843,
-     "versioned": 843,
-     "eol": 183,
-     "supported": 660,
+     "sites": 625,
+     "versioned": 625,
+     "eol": 153,
+     "supported": 472,
      "unknown": 0,
-     "behind": 37,
+     "behind": 31,
      "cycles": {
       "5.4": 2,
-      "8.4": 78,
-      "8.2": 233,
-      "8.5": 69,
-      "8.1": 46,
-      "8.3": 279,
+      "8.2": 173,
+      "8.1": 36,
+      "8.3": 195,
+      "8.5": 52,
       "5.6": 8,
-      "7.4": 69,
-      "7.3": 28,
-      "8.0": 15,
-      "7.2": 9,
+      "7.3": 24,
+      "7.4": 56,
+      "8.4": 51,
+      "8.0": 13,
+      "7.2": 8,
       "5.3": 1,
       "7.1": 2,
       "8.6": 1,
@@ -923,48 +918,49 @@
      "versions": {}
     },
     "wordpress": {
-     "sites": 1966,
-     "versioned": 1124,
+     "sites": 1689,
+     "versioned": 969,
      "eol": 0,
-     "supported": 1124,
+     "supported": 969,
      "unknown": 0,
-     "behind": 76,
+     "behind": 50,
      "cycles": {
-      "7.1": 921,
-      "6.9": 41,
-      "6.8": 40,
-      "6.7": 12,
-      "6.6": 15,
-      "7.0": 54,
+      "7.2": 719,
+      "7.1": 108,
+      "6.8": 31,
+      "6.7": 5,
+      "6.6": 13,
+      "6.9": 31,
+      "7.0": 32,
       "5.2": 1,
-      "6.2": 6,
+      "6.2": 2,
       "5.6": 2,
       "5.3": 2,
-      "6.3": 5,
-      "6.0": 5,
+      "6.3": 4,
+      "6.0": 3,
       "6.1": 3,
       "5.5": 3,
       "6.5": 2,
       "4.7": 1,
-      "4.9": 2,
-      "6.4": 5,
-      "5.8": 3,
+      "4.9": 1,
+      "6.4": 3,
+      "5.8": 2,
       "5.1": 1
      },
      "versions": {}
     },
-    "litespeed": {
-     "sites": 561,
-     "versioned": 0,
+    "openresty": {
+     "sites": 155,
+     "versioned": 131,
      "eol": 0,
      "supported": 0,
-     "unknown": 0,
+     "unknown": 131,
      "behind": 0,
      "cycles": {},
      "versions": {}
     },
     "nextjs": {
-     "sites": 156,
+     "sites": 145,
      "versioned": 0,
      "eol": 0,
      "supported": 0,
@@ -974,64 +970,65 @@
      "versions": {}
     },
     "iis": {
-     "sites": 382,
-     "versioned": 382,
-     "eol": 9,
-     "supported": 373,
+     "sites": 369,
+     "versioned": 369,
+     "eol": 7,
+     "supported": 362,
      "unknown": 0,
      "behind": 0,
      "cycles": {
-      "10.0": 373,
-      "8.5": 8,
+      "10.0": 362,
+      "8.5": 6,
       "6.0": 1
      },
      "versions": {}
     },
     "aspnet": {
-     "sites": 417,
-     "versioned": 88,
+     "sites": 401,
+     "versioned": 80,
      "eol": 0,
      "supported": 0,
-     "unknown": 88,
+     "unknown": 80,
      "behind": 0,
      "cycles": {},
      "versions": {}
     },
     "nginx": {
-     "sites": 803,
-     "versioned": 249,
-     "eol": 153,
-     "supported": 96,
+     "sites": 754,
+     "versioned": 244,
+     "eol": 147,
+     "supported": 97,
      "unknown": 0,
-     "behind": 119,
+     "behind": 120,
      "cycles": {
-      "1.27": 7,
-      "1.31": 83,
-      "1.18": 57,
-      "1.14": 8,
-      "1.30": 13,
-      "1.24": 48,
+      "1.27": 6,
+      "1.31": 85,
+      "1.14": 7,
+      "1.18": 52,
+      "1.24": 47,
       "1.28": 13,
       "1.26": 8,
-      "1.20": 4,
-      "1.29": 4,
-      "1.22": 3,
+      "1.30": 12,
+      "1.20": 5,
+      "1.29": 3,
+      "1.22": 4,
+      "1.21": 1,
       "1.25": 1
      },
      "versions": {}
     },
-    "openresty": {
-     "sites": 24,
-     "versioned": 1,
+    "litespeed": {
+     "sites": 433,
+     "versioned": 0,
      "eol": 0,
      "supported": 0,
-     "unknown": 1,
+     "unknown": 0,
      "behind": 0,
      "cycles": {},
      "versions": {}
     },
     "joomla": {
-     "sites": 8,
+     "sites": 9,
      "versioned": 0,
      "eol": 0,
      "supported": 0,
@@ -1041,14 +1038,14 @@
      "versions": {}
     },
     "drupal": {
-     "sites": 79,
-     "versioned": 59,
-     "eol": 10,
+     "sites": 76,
+     "versioned": 56,
+     "eol": 7,
      "supported": 0,
      "unknown": 49,
-     "behind": 10,
+     "behind": 7,
      "cycles": {
-      "7": 10
+      "7": 7
      },
      "versions": {}
     },
@@ -1069,7 +1066,7 @@
      "versions": {}
     },
     "express": {
-     "sites": 26,
+     "sites": 21,
      "versioned": 0,
      "eol": 0,
      "supported": 0,
@@ -1085,12 +1082,12 @@
      "announced": 0
     },
     "CVE-2026-109619": {
-     "exposed": 189,
-     "announced": 843
+     "exposed": 159,
+     "announced": 625
     },
     "CVE-2026-109618": {
-     "exposed": 166,
-     "announced": 843
+     "exposed": 137,
+     "announced": 625
     },
     "CVE-2026-34486": {
      "exposed": 0,
@@ -1098,7 +1095,7 @@
     },
     "CVE-2024-38475": {
      "exposed": 33,
-     "announced": 64
+     "announced": 65
     },
     "CVE-2025-24813": {
      "exposed": 0,
@@ -1106,7 +1103,7 @@
     },
     "CVE-2024-4577": {
      "exposed": 2,
-     "announced": 843
+     "announced": 625
     },
     "CVE-2023-23752": {
      "exposed": 0,
@@ -1130,7 +1127,7 @@
     },
     "CVE-2012-1823": {
      "exposed": 1,
-     "announced": 843
+     "announced": 625
     },
     "CVE-2020-1938": {
      "exposed": 0,
@@ -1142,15 +1139,15 @@
     },
     "CVE-2021-42013": {
      "exposed": 0,
-     "announced": 64
+     "announced": 65
     },
     "CVE-2021-41773": {
      "exposed": 0,
-     "announced": 64
+     "announced": 65
     },
     "CVE-2019-0211": {
      "exposed": 3,
-     "announced": 64
+     "announced": 65
     },
     "CVE-2018-7600": {
      "exposed": 0,
@@ -1158,43 +1155,43 @@
     },
     "CVE-2017-7269": {
      "exposed": 1,
-     "announced": 382
+     "announced": 369
     }
    },
    "site": {
     "support": [
-     350,
-     2304
+     309,
+     1996
     ],
     "patch": [
-     273,
-     2304
+     242,
+     1996
     ],
     "kev": [
-     218,
-     1310
+     188,
+     1080
     ]
    }
   },
   "AE": {
-   "live": 1156,
-   "sites": 817,
+   "live": 1154,
+   "sites": 789,
    "announce": {
-    "server": 443,
-    "version": 154,
-    "platform": 98,
-    "cms": 129,
+    "server": 434,
+    "version": 140,
+    "platform": 84,
+    "cms": 109,
     "front": 184
    },
    "fronts": {
-    "cloudflare": 155,
+    "cloudflare": 156,
     "envoy": 1,
     "sucuri": 6,
-    "cloudfront": 2,
     "microsoft-httpapi": 1,
     "akamai": 6,
     "s3": 2,
     "azure": 5,
+    "cloudfront": 1,
     "aws-elb": 2,
     "caddy": 3,
     "google": 1
@@ -1202,28 +1199,28 @@
    "products": {
     "apache": {
      "sites": 89,
-     "versioned": 13,
+     "versioned": 12,
      "eol": 0,
-     "supported": 12,
+     "supported": 11,
      "unknown": 1,
-     "behind": 12,
+     "behind": 11,
      "cycles": {
-      "2.4": 12
+      "2.4": 11
      },
      "versions": {}
     },
     "nginx": {
-     "sites": 98,
-     "versioned": 21,
-     "eol": 12,
+     "sites": 91,
+     "versioned": 20,
+     "eol": 11,
      "supported": 9,
      "unknown": 0,
-     "behind": 10,
+     "behind": 11,
      "cycles": {
       "1.31": 7,
       "1.30": 2,
       "1.18": 4,
-      "1.24": 5,
+      "1.24": 4,
       "1.28": 1,
       "1.20": 1,
       "1.21": 1
@@ -1231,7 +1228,7 @@
      "versions": {}
     },
     "litespeed": {
-     "sites": 39,
+     "sites": 33,
      "versioned": 0,
      "eol": 0,
      "supported": 0,
@@ -1241,42 +1238,43 @@
      "versions": {}
     },
     "php": {
-     "sites": 50,
-     "versioned": 50,
-     "eol": 18,
-     "supported": 32,
+     "sites": 40,
+     "versioned": 40,
+     "eol": 14,
+     "supported": 26,
      "unknown": 0,
      "behind": 6,
      "cycles": {
       "7.0": 1,
       "8.0": 2,
-      "8.5": 3,
-      "8.1": 4,
       "8.4": 4,
-      "7.4": 6,
-      "8.2": 14,
-      "8.3": 11,
+      "7.4": 4,
+      "8.2": 13,
+      "8.3": 8,
       "7.3": 3,
+      "8.5": 1,
+      "8.1": 2,
       "5.6": 1,
       "7.2": 1
      },
      "versions": {}
     },
     "wordpress": {
-     "sites": 120,
-     "versioned": 65,
+     "sites": 100,
+     "versioned": 53,
      "eol": 1,
-     "supported": 64,
+     "supported": 52,
      "unknown": 0,
-     "behind": 16,
+     "behind": 13,
      "cycles": {
       "5.6": 1,
-      "7.1": 42,
+      "7.2": 16,
+      "7.1": 17,
       "7.0": 5,
-      "6.8": 6,
       "6.5": 2,
       "6.6": 1,
       "5.3": 1,
+      "6.8": 3,
       "6.4": 1,
       "6.9": 1,
       "6.7": 2,
@@ -1297,20 +1295,20 @@
      "versions": {}
     },
     "iis": {
-     "sites": 31,
-     "versioned": 31,
+     "sites": 26,
+     "versioned": 26,
      "eol": 1,
-     "supported": 30,
+     "supported": 25,
      "unknown": 0,
      "behind": 0,
      "cycles": {
-      "10.0": 30,
+      "10.0": 25,
       "8.5": 1
      },
      "versions": {}
     },
     "nextjs": {
-     "sites": 16,
+     "sites": 17,
      "versioned": 0,
      "eol": 0,
      "supported": 0,
@@ -1320,11 +1318,21 @@
      "versions": {}
     },
     "aspnet": {
-     "sites": 33,
-     "versioned": 5,
+     "sites": 28,
+     "versioned": 4,
      "eol": 0,
      "supported": 0,
-     "unknown": 5,
+     "unknown": 4,
+     "behind": 0,
+     "cycles": {},
+     "versions": {}
+    },
+    "openresty": {
+     "sites": 11,
+     "versioned": 9,
+     "eol": 0,
+     "supported": 0,
+     "unknown": 9,
      "behind": 0,
      "cycles": {},
      "versions": {}
@@ -1340,27 +1348,16 @@
      "versions": {}
     },
     "openssl": {
-     "sites": 4,
-     "versioned": 4,
+     "sites": 3,
+     "versioned": 3,
      "eol": 3,
-     "supported": 1,
-     "unknown": 0,
-     "behind": 2,
-     "cycles": {
-      "1.0.2": 2,
-      "3.1": 1,
-      "3.5": 1
-     },
-     "versions": {}
-    },
-    "openresty": {
-     "sites": 2,
-     "versioned": 0,
-     "eol": 0,
      "supported": 0,
      "unknown": 0,
-     "behind": 0,
-     "cycles": {},
+     "behind": 1,
+     "cycles": {
+      "1.0.2": 2,
+      "3.1": 1
+     },
      "versions": {}
     },
     "express": {
@@ -1380,12 +1377,12 @@
      "announced": 0
     },
     "CVE-2026-109619": {
-     "exposed": 22,
-     "announced": 50
+     "exposed": 18,
+     "announced": 40
     },
     "CVE-2026-109618": {
-     "exposed": 19,
-     "announced": 50
+     "exposed": 15,
+     "announced": 40
     },
     "CVE-2026-34486": {
      "exposed": 0,
@@ -1393,7 +1390,7 @@
     },
     "CVE-2024-38475": {
      "exposed": 9,
-     "announced": 11
+     "announced": 10
     },
     "CVE-2025-24813": {
      "exposed": 0,
@@ -1401,7 +1398,7 @@
     },
     "CVE-2024-4577": {
      "exposed": 2,
-     "announced": 50
+     "announced": 40
     },
     "CVE-2023-23752": {
      "exposed": 0,
@@ -1413,7 +1410,7 @@
     },
     "CVE-2014-0160": {
      "exposed": 0,
-     "announced": 4
+     "announced": 3
     },
     "CVE-2017-12617": {
      "exposed": 0,
@@ -1425,7 +1422,7 @@
     },
     "CVE-2012-1823": {
      "exposed": 0,
-     "announced": 50
+     "announced": 40
     },
     "CVE-2020-1938": {
      "exposed": 0,
@@ -1437,15 +1434,15 @@
     },
     "CVE-2021-42013": {
      "exposed": 0,
-     "announced": 11
+     "announced": 10
     },
     "CVE-2021-41773": {
      "exposed": 0,
-     "announced": 11
+     "announced": 10
     },
     "CVE-2019-0211": {
      "exposed": 0,
-     "announced": 11
+     "announced": 10
     },
     "CVE-2018-7600": {
      "exposed": 0,
@@ -1453,50 +1450,50 @@
     },
     "CVE-2017-7269": {
      "exposed": 0,
-     "announced": 31
+     "announced": 26
     }
    },
    "site": {
     "support": [
-     33,
-     147
+     28,
+     124
     ],
     "patch": [
-     41,
-     147
+     38,
+     124
     ],
     "kev": [
-     28,
-     94
+     24,
+     78
     ]
    }
   },
   "QA": {
-   "live": 2018,
-   "sites": 1651,
+   "live": 2024,
+   "sites": 1613,
    "announce": {
-    "server": 1229,
-    "version": 478,
-    "platform": 285,
-    "cms": 441,
-    "front": 359
+    "server": 1212,
+    "version": 440,
+    "platform": 236,
+    "cms": 385,
+    "front": 358
    },
    "fronts": {
-    "cloudflare": 288,
+    "cloudflare": 289,
     "sucuri": 22,
-    "caddy": 7,
+    "caddy": 5,
     "azure": 8,
-    "google": 5,
+    "google": 4,
     "varnish": 9,
     "akamai": 9,
+    "microsoft-httpapi": 3,
     "kestrel": 2,
-    "microsoft-httpapi": 2,
     "cloudfront": 5,
     "aws-elb": 2
    },
    "products": {
     "litespeed": {
-     "sites": 167,
+     "sites": 149,
      "versioned": 0,
      "eol": 0,
      "supported": 0,
@@ -1506,49 +1503,46 @@
      "versions": {}
     },
     "wordpress": {
-     "sites": 402,
-     "versioned": 200,
+     "sites": 350,
+     "versioned": 165,
      "eol": 1,
-     "supported": 199,
+     "supported": 164,
      "unknown": 0,
-     "behind": 37,
+     "behind": 26,
      "cycles": {
-      "7.1": 127,
-      "6.1": 3,
+      "7.2": 77,
+      "7.1": 32,
       "5.7": 1,
-      "5.2": 1,
       "6.7": 6,
-      "7.0": 22,
-      "5.3": 1,
-      "4.9": 3,
-      "6.8": 12,
-      "6.9": 9,
-      "6.6": 4,
+      "7.0": 19,
+      "4.9": 4,
+      "6.8": 10,
+      "6.6": 2,
       "4.5": 1,
       "6.5": 1,
+      "6.9": 3,
       "5.8": 1,
       "6.4": 2,
       "5.9": 1,
+      "6.1": 2,
       "6.0": 1,
-      "5.4": 2,
-      "4.8": 1,
+      "5.4": 1,
       "6.2": 1
      },
      "versions": {}
     },
     "nginx": {
-     "sites": 288,
-     "versioned": 83,
-     "eol": 26,
-     "supported": 57,
+     "sites": 277,
+     "versioned": 86,
+     "eol": 24,
+     "supported": 62,
      "unknown": 0,
-     "behind": 55,
+     "behind": 64,
      "cycles": {
-      "1.31": 45,
-      "1.24": 10,
+      "1.31": 50,
+      "1.24": 9,
       "1.18": 9,
       "1.30": 12,
-      "1.25": 1,
       "1.28": 2,
       "1.26": 3,
       "1.22": 1
@@ -1556,41 +1550,41 @@
      "versions": {}
     },
     "apache": {
-     "sites": 354,
-     "versioned": 32,
+     "sites": 344,
+     "versioned": 31,
      "eol": 1,
-     "supported": 29,
+     "supported": 28,
      "unknown": 2,
-     "behind": 21,
+     "behind": 29,
      "cycles": {
-      "2.4": 29,
+      "2.4": 28,
       "2.2": 1
      },
      "versions": {}
     },
     "php": {
-     "sites": 217,
-     "versioned": 216,
-     "eol": 71,
-     "supported": 145,
+     "sites": 173,
+     "versioned": 172,
+     "eol": 55,
+     "supported": 117,
      "unknown": 0,
-     "behind": 17,
+     "behind": 14,
      "cycles": {
-      "8.3": 64,
-      "8.2": 48,
-      "7.3": 8,
-      "8.5": 11,
+      "8.3": 48,
+      "8.2": 41,
+      "7.3": 5,
+      "8.5": 8,
       "8.0": 16,
-      "8.4": 22,
-      "7.4": 26,
-      "8.1": 14,
-      "5.6": 4,
-      "7.2": 3
+      "8.4": 20,
+      "7.4": 19,
+      "5.6": 3,
+      "7.2": 3,
+      "8.1": 9
      },
      "versions": {}
     },
     "nextjs": {
-     "sites": 22,
+     "sites": 20,
      "versioned": 0,
      "eol": 0,
      "supported": 0,
@@ -1627,11 +1621,11 @@
      "versions": {}
     },
     "aspnet": {
-     "sites": 44,
-     "versioned": 11,
+     "sites": 39,
+     "versioned": 9,
      "eol": 0,
      "supported": 0,
-     "unknown": 11,
+     "unknown": 9,
      "behind": 0,
      "cycles": {},
      "versions": {}
@@ -1647,11 +1641,11 @@
      "versions": {}
     },
     "openresty": {
-     "sites": 21,
-     "versioned": 0,
+     "sites": 44,
+     "versioned": 23,
      "eol": 0,
      "supported": 0,
-     "unknown": 0,
+     "unknown": 23,
      "behind": 0,
      "cycles": {},
      "versions": {}
@@ -1667,11 +1661,11 @@
      "versions": {}
     },
     "drupal": {
-     "sites": 31,
-     "versioned": 28,
+     "sites": 29,
+     "versioned": 26,
      "eol": 2,
      "supported": 0,
-     "unknown": 26,
+     "unknown": 24,
      "behind": 2,
      "cycles": {
       "7": 2
@@ -1679,7 +1673,7 @@
      "versions": {}
     },
     "joomla": {
-     "sites": 9,
+     "sites": 7,
      "versioned": 0,
      "eol": 0,
      "supported": 0,
@@ -1695,20 +1689,20 @@
      "announced": 0
     },
     "CVE-2026-109619": {
-     "exposed": 73,
-     "announced": 216
+     "exposed": 57,
+     "announced": 172
     },
     "CVE-2026-109618": {
-     "exposed": 66,
-     "announced": 216
+     "exposed": 51,
+     "announced": 172
     },
     "CVE-2026-34486": {
      "exposed": 0,
      "announced": 0
     },
     "CVE-2024-38475": {
-     "exposed": 16,
-     "announced": 30
+     "exposed": 15,
+     "announced": 29
     },
     "CVE-2025-24813": {
      "exposed": 0,
@@ -1716,7 +1710,7 @@
     },
     "CVE-2024-4577": {
      "exposed": 0,
-     "announced": 216
+     "announced": 172
     },
     "CVE-2023-23752": {
      "exposed": 0,
@@ -1740,7 +1734,7 @@
     },
     "CVE-2012-1823": {
      "exposed": 0,
-     "announced": 216
+     "announced": 172
     },
     "CVE-2020-1938": {
      "exposed": 0,
@@ -1752,19 +1746,19 @@
     },
     "CVE-2021-42013": {
      "exposed": 0,
-     "announced": 30
+     "announced": 29
     },
     "CVE-2021-41773": {
      "exposed": 0,
-     "announced": 30
+     "announced": 29
     },
     "CVE-2019-0211": {
      "exposed": 2,
-     "announced": 30
+     "announced": 29
     },
     "CVE-2018-7600": {
      "exposed": 0,
-     "announced": 26
+     "announced": 24
     },
     "CVE-2017-7269": {
      "exposed": 0,
@@ -1773,94 +1767,91 @@
    },
    "site": {
     "support": [
-     103,
-     460
+     85,
+     400
     ],
     "patch": [
-     126,
-     460
+     131,
+     400
     ],
     "kev": [
-     86,
-     289
+     71,
+     246
     ]
    }
   },
   "BH": {
    "live": 732,
-   "sites": 484,
+   "sites": 470,
    "announce": {
-    "server": 397,
-    "version": 110,
-    "platform": 68,
-    "cms": 100,
-    "front": 208
+    "server": 382,
+    "version": 97,
+    "platform": 55,
+    "cms": 88,
+    "front": 204
    },
    "fronts": {
     "caddy": 2,
-    "cloudflare": 91,
-    "aws-elb": 60,
+    "cloudflare": 90,
+    "aws-elb": 58,
     "s3": 10,
     "sucuri": 3,
-    "cloudfront": 27,
+    "cloudfront": 25,
     "akamai": 5,
     "microsoft-httpapi": 3,
     "google": 2,
-    "kestrel": 3,
+    "kestrel": 4,
     "azure": 2
    },
    "products": {
     "apache": {
-     "sites": 91,
-     "versioned": 12,
+     "sites": 88,
+     "versioned": 11,
      "eol": 0,
-     "supported": 11,
+     "supported": 10,
      "unknown": 1,
      "behind": 9,
      "cycles": {
-      "2.4": 11
+      "2.4": 10
      },
      "versions": {}
     },
     "php": {
-     "sites": 40,
-     "versioned": 40,
-     "eol": 12,
-     "supported": 28,
+     "sites": 30,
+     "versioned": 30,
+     "eol": 8,
+     "supported": 22,
      "unknown": 0,
      "behind": 6,
      "cycles": {
-      "8.3": 11,
+      "8.3": 9,
       "5.6": 2,
-      "8.2": 5,
-      "7.4": 4,
-      "8.5": 10,
-      "8.0": 1,
-      "7.2": 1,
+      "7.4": 2,
+      "8.5": 8,
       "8.4": 2,
+      "8.2": 3,
       "8.1": 3,
       "7.3": 1
      },
      "versions": {}
     },
     "wordpress": {
-     "sites": 89,
-     "versioned": 36,
+     "sites": 77,
+     "versioned": 29,
      "eol": 0,
-     "supported": 36,
+     "supported": 29,
      "unknown": 0,
-     "behind": 12,
+     "behind": 9,
      "cycles": {
-      "7.1": 18,
-      "7.0": 2,
-      "6.9": 5,
+      "7.2": 11,
+      "6.9": 4,
       "6.8": 4,
+      "7.1": 4,
       "5.2": 1,
       "5.0": 1,
       "5.5": 1,
-      "6.2": 1,
       "4.9": 2,
-      "6.4": 1
+      "7.0": 1
      },
      "versions": {}
     },
@@ -1875,7 +1866,7 @@
      "versions": {}
     },
     "litespeed": {
-     "sites": 19,
+     "sites": 14,
      "versioned": 0,
      "eol": 0,
      "supported": 0,
@@ -1897,42 +1888,51 @@
      "versions": {}
     },
     "nginx": {
-     "sites": 51,
-     "versioned": 11,
-     "eol": 4,
+     "sites": 49,
+     "versioned": 12,
+     "eol": 5,
      "supported": 7,
      "unknown": 0,
-     "behind": 7,
+     "behind": 8,
      "cycles": {
       "1.31": 5,
       "1.30": 2,
       "1.26": 1,
       "1.18": 1,
-      "1.24": 1,
+      "1.24": 2,
       "1.15": 1
      },
      "versions": {}
     },
+    "openresty": {
+     "sites": 8,
+     "versioned": 4,
+     "eol": 0,
+     "supported": 0,
+     "unknown": 4,
+     "behind": 0,
+     "cycles": {},
+     "versions": {}
+    },
     "iis": {
-     "sites": 23,
-     "versioned": 23,
-     "eol": 2,
-     "supported": 21,
+     "sites": 19,
+     "versioned": 19,
+     "eol": 1,
+     "supported": 18,
      "unknown": 0,
      "behind": 0,
      "cycles": {
-      "10.0": 21,
-      "7.5": 1,
-      "8.5": 1
+      "10.0": 18,
+      "7.5": 1
      },
      "versions": {}
     },
     "aspnet": {
-     "sites": 23,
-     "versioned": 8,
+     "sites": 20,
+     "versioned": 6,
      "eol": 0,
      "supported": 0,
-     "unknown": 8,
+     "unknown": 6,
      "behind": 0,
      "cycles": {},
      "versions": {}
@@ -1940,24 +1940,13 @@
     "openssl": {
      "sites": 2,
      "versioned": 2,
-     "eol": 1,
-     "supported": 1,
+     "eol": 0,
+     "supported": 2,
      "unknown": 0,
      "behind": 2,
      "cycles": {
-      "3.0": 1,
-      "3.5": 1
+      "3.5": 2
      },
-     "versions": {}
-    },
-    "openresty": {
-     "sites": 5,
-     "versioned": 0,
-     "eol": 0,
-     "supported": 0,
-     "unknown": 0,
-     "behind": 0,
-     "cycles": {},
      "versions": {}
     },
     "express": {
@@ -1997,12 +1986,12 @@
      "announced": 0
     },
     "CVE-2026-109619": {
-     "exposed": 15,
-     "announced": 40
+     "exposed": 11,
+     "announced": 30
     },
     "CVE-2026-109618": {
-     "exposed": 12,
-     "announced": 40
+     "exposed": 9,
+     "announced": 30
     },
     "CVE-2026-34486": {
      "exposed": 0,
@@ -2018,7 +2007,7 @@
     },
     "CVE-2024-4577": {
      "exposed": 0,
-     "announced": 40
+     "announced": 30
     },
     "CVE-2023-23752": {
      "exposed": 0,
@@ -2042,7 +2031,7 @@
     },
     "CVE-2012-1823": {
      "exposed": 0,
-     "announced": 40
+     "announced": 30
     },
     "CVE-2020-1938": {
      "exposed": 0,
@@ -2070,36 +2059,36 @@
     },
     "CVE-2017-7269": {
      "exposed": 0,
-     "announced": 23
+     "announced": 19
     }
    },
    "site": {
     "support": [
-     19,
-     104
+     15,
+     87
     ],
     "patch": [
-     31,
-     104
+     28,
+     87
     ],
     "kev": [
-     15,
-     75
+     12,
+     61
     ]
    }
   },
   "OM": {
-   "live": 835,
-   "sites": 640,
+   "live": 834,
+   "sites": 614,
    "announce": {
-    "server": 451,
-    "version": 204,
-    "platform": 151,
-    "cms": 136,
-    "front": 105
+    "server": 434,
+    "version": 179,
+    "platform": 125,
+    "cms": 120,
+    "front": 106
    },
    "fronts": {
-    "cloudflare": 82,
+    "cloudflare": 83,
     "akamai": 3,
     "azure": 1,
     "google": 4,
@@ -2112,26 +2101,24 @@
    },
    "products": {
     "nginx": {
-     "sites": 122,
-     "versioned": 35,
-     "eol": 16,
+     "sites": 113,
+     "versioned": 29,
+     "eol": 10,
      "supported": 19,
      "unknown": 0,
-     "behind": 19,
+     "behind": 22,
      "cycles": {
       "1.30": 9,
       "1.31": 10,
-      "1.24": 10,
-      "1.25": 1,
-      "1.14": 2,
+      "1.24": 7,
       "1.29": 1,
       "1.26": 1,
-      "1.22": 1
+      "1.14": 1
      },
      "versions": {}
     },
     "apache": {
-     "sites": 120,
+     "sites": 117,
      "versioned": 11,
      "eol": 1,
      "supported": 10,
@@ -2144,21 +2131,20 @@
      "versions": {}
     },
     "iis": {
-     "sites": 53,
-     "versioned": 53,
-     "eol": 3,
+     "sites": 51,
+     "versioned": 51,
+     "eol": 1,
      "supported": 50,
      "unknown": 0,
      "behind": 0,
      "cycles": {
       "10.0": 50,
-      "8.5": 2,
-      "7.5": 1
+      "8.5": 1
      },
      "versions": {}
     },
     "aspnet": {
-     "sites": 52,
+     "sites": 51,
      "versioned": 13,
      "eol": 0,
      "supported": 0,
@@ -2168,81 +2154,49 @@
      "versions": {}
     },
     "php": {
-     "sites": 82,
-     "versioned": 82,
-     "eol": 27,
-     "supported": 55,
+     "sites": 59,
+     "versioned": 59,
+     "eol": 18,
+     "supported": 41,
      "unknown": 0,
      "behind": 5,
      "cycles": {
-      "8.3": 24,
-      "7.4": 11,
-      "8.5": 7,
-      "8.2": 12,
-      "8.4": 12,
-      "8.1": 8,
-      "8.0": 2,
-      "7.3": 4,
+      "8.3": 17,
+      "7.4": 9,
+      "8.5": 6,
+      "8.2": 8,
+      "8.4": 10,
+      "7.3": 3,
       "7.2": 1,
+      "8.1": 3,
+      "8.0": 1,
       "5.6": 1
      },
      "versions": {}
     },
     "wordpress": {
-     "sites": 130,
-     "versioned": 58,
+     "sites": 116,
+     "versioned": 48,
      "eol": 1,
-     "supported": 57,
+     "supported": 47,
      "unknown": 0,
-     "behind": 9,
+     "behind": 7,
      "cycles": {
-      "7.1": 40,
-      "6.8": 4,
-      "6.9": 4,
-      "7.0": 5,
+      "7.2": 26,
+      "6.8": 3,
+      "6.9": 3,
+      "7.1": 8,
+      "7.0": 3,
       "5.9": 1,
-      "6.3": 1,
       "6.7": 1,
+      "5.8": 1,
       "4.9": 1,
       "3.3": 1
      },
      "versions": {}
     },
     "litespeed": {
-     "sites": 47,
-     "versioned": 0,
-     "eol": 0,
-     "supported": 0,
-     "unknown": 0,
-     "behind": 0,
-     "cycles": {},
-     "versions": {}
-    },
-    "openssl": {
-     "sites": 5,
-     "versioned": 5,
-     "eol": 5,
-     "supported": 0,
-     "unknown": 0,
-     "behind": 0,
-     "cycles": {
-      "1.0.2": 4,
-      "1.1.1": 1
-     },
-     "versions": {}
-    },
-    "nextjs": {
-     "sites": 14,
-     "versioned": 0,
-     "eol": 0,
-     "supported": 0,
-     "unknown": 0,
-     "behind": 0,
-     "cycles": {},
-     "versions": {}
-    },
-    "joomla": {
-     "sites": 2,
+     "sites": 38,
      "versioned": 0,
      "eol": 0,
      "supported": 0,
@@ -2261,22 +2215,44 @@
      "cycles": {},
      "versions": {}
     },
+    "openssl": {
+     "sites": 4,
+     "versioned": 4,
+     "eol": 4,
+     "supported": 0,
+     "unknown": 0,
+     "behind": 0,
+     "cycles": {
+      "1.0.2": 4
+     },
+     "versions": {}
+    },
+    "openresty": {
+     "sites": 9,
+     "versioned": 5,
+     "eol": 0,
+     "supported": 0,
+     "unknown": 5,
+     "behind": 0,
+     "cycles": {},
+     "versions": {}
+    },
+    "nextjs": {
+     "sites": 12,
+     "versioned": 0,
+     "eol": 0,
+     "supported": 0,
+     "unknown": 0,
+     "behind": 0,
+     "cycles": {},
+     "versions": {}
+    },
     "drupal": {
      "sites": 3,
      "versioned": 3,
      "eol": 0,
      "supported": 0,
      "unknown": 3,
-     "behind": 0,
-     "cycles": {},
-     "versions": {}
-    },
-    "openresty": {
-     "sites": 4,
-     "versioned": 0,
-     "eol": 0,
-     "supported": 0,
-     "unknown": 0,
      "behind": 0,
      "cycles": {},
      "versions": {}
@@ -2298,19 +2274,19 @@
      "announced": 0
     },
     "CVE-2026-109619": {
-     "exposed": 27,
-     "announced": 82
+     "exposed": 18,
+     "announced": 59
     },
     "CVE-2026-109618": {
-     "exposed": 25,
-     "announced": 82
+     "exposed": 16,
+     "announced": 59
     },
     "CVE-2026-34486": {
      "exposed": 0,
      "announced": 0
     },
     "CVE-2024-38475": {
-     "exposed": 7,
+     "exposed": 8,
      "announced": 11
     },
     "CVE-2025-24813": {
@@ -2319,7 +2295,7 @@
     },
     "CVE-2024-4577": {
      "exposed": 0,
-     "announced": 82
+     "announced": 59
     },
     "CVE-2023-23752": {
      "exposed": 0,
@@ -2331,7 +2307,7 @@
     },
     "CVE-2014-0160": {
      "exposed": 0,
-     "announced": 5
+     "announced": 4
     },
     "CVE-2017-12617": {
      "exposed": 0,
@@ -2343,7 +2319,7 @@
     },
     "CVE-2012-1823": {
      "exposed": 0,
-     "announced": 82
+     "announced": 59
     },
     "CVE-2020-1938": {
      "exposed": 0,
@@ -2371,21 +2347,21 @@
     },
     "CVE-2017-7269": {
      "exposed": 0,
-     "announced": 53
+     "announced": 51
     }
    },
    "site": {
     "support": [
-     49,
-     201
+     33,
+     171
     ],
     "patch": [
-     43,
-     201
+     44,
+     171
     ],
     "kev": [
-     32,
-     143
+     24,
+     119
     ]
    }
   }
@@ -3433,7 +3409,7 @@
    {
     "cycle": "2.4",
     "eol": false,
-    "latest": "2.4.71",
+    "latest": "2.4.72",
     "support": null
    },
    {
@@ -3459,13 +3435,13 @@
    {
     "cycle": "1.31",
     "eol": false,
-    "latest": "1.31.10",
+    "latest": "1.31.11",
     "support": null
    },
    {
     "cycle": "1.30",
     "eol": false,
-    "latest": "1.30.8",
+    "latest": "1.30.9",
     "support": null
    },
    {
@@ -3845,7 +3821,7 @@
    {
     "cycle": "16",
     "eol": "2027-10-22",
-    "latest": "16.5.0",
+    "latest": "16.5.1",
     "support": "2026-10-22"
    },
    {
@@ -3893,10 +3869,16 @@
   ],
   "wordpress": [
    {
+    "cycle": "7.2",
+    "eol": false,
+    "latest": "7.2",
+    "support": true
+   },
+   {
     "cycle": "7.1",
     "eol": false,
     "latest": "7.1.5",
-    "support": true
+    "support": "2026-12-08"
    },
    {
     "cycle": "7.0",
@@ -4231,6 +4213,18 @@
   ],
   "drupal": [
    {
+    "cycle": "12.0",
+    "eol": "2027-08-18",
+    "latest": "12.0.0",
+    "support": "2027-06-11"
+   },
+   {
+    "cycle": "11.5",
+    "eol": "2027-08-18",
+    "latest": "11.5.0",
+    "support": "2027-06-10"
+   },
+   {
     "cycle": "11.4",
     "eol": "2027-04-21",
     "latest": "11.4.14",
@@ -4238,13 +4232,13 @@
    },
    {
     "cycle": "11.3",
-    "eol": "2026-12-09",
+    "eol": "2026-12-11",
     "latest": "11.3.23",
     "support": "2026-06-16"
    },
    {
     "cycle": "10.6",
-    "eol": "2026-12-09",
+    "eol": "2026-12-11",
     "latest": "10.6.23",
     "support": "2026-06-16"
    },
@@ -4387,13 +4381,13 @@
    {
     "cycle": "14",
     "eol": "2029-06-30",
-    "latest": "14.3.12",
+    "latest": "14.3.13",
     "support": "2027-12-31"
    },
    {
     "cycle": "13",
     "eol": "2027-12-31",
-    "latest": "13.4.40",
+    "latest": "13.4.41",
     "support": "2026-06-30"
    },
    {
@@ -4437,19 +4431,19 @@
  "sources": {
   "kev": {
    "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
-   "fetched": "2026-12-07T13:21:23.938Z",
-   "version": "2026.12.04",
-   "released": "2026-12-04T18:49:17.5459Z",
-   "count": 1814
+   "fetched": "2026-12-14T19:13:16.694Z",
+   "version": "2026.12.11",
+   "released": "2026-12-11T20:18:40.5654Z",
+   "count": 1826
   },
   "nvd": {
    "url": "https://nvd.nist.gov/",
-   "fetched": "2026-12-07T13:21:23.938Z",
+   "fetched": "2026-12-14T19:13:16.694Z",
    "asked": 0
   },
   "eol": {
    "url": "https://endoflife.date/",
-   "fetched": "2026-12-07T13:21:23.938Z",
+   "fetched": "2026-12-14T19:13:16.694Z",
    "products": 10
   }
  },
@@ -6027,6 +6021,154 @@
     "kev": [
      493,
      2247
+    ]
+   }
+  },
+  {
+   "date": "2026-12-14",
+   "run": "issue",
+   "sites": 12224,
+   "live": 14782,
+   "kev": {
+    "CVE-2026-125160": [
+     0,
+     0
+    ],
+    "CVE-2026-109619": [
+     334,
+     1080
+    ],
+    "CVE-2026-109618": [
+     281,
+     1080
+    ],
+    "CVE-2026-34486": [
+     0,
+     0
+    ],
+    "CVE-2024-38475": [
+     84,
+     153
+    ],
+    "CVE-2025-24813": [
+     0,
+     0
+    ],
+    "CVE-2024-4577": [
+     5,
+     1081
+    ],
+    "CVE-2023-23752": [
+     0,
+     0
+    ],
+    "CVE-2016-8735": [
+     0,
+     0
+    ],
+    "CVE-2014-0160": [
+     0,
+     35
+    ],
+    "CVE-2017-12617": [
+     0,
+     0
+    ],
+    "CVE-2017-12615": [
+     0,
+     0
+    ],
+    "CVE-2012-1823": [
+     2,
+     1081
+    ],
+    "CVE-2020-1938": [
+     0,
+     0
+    ],
+    "CVE-2020-13671": [
+     0,
+     66
+    ],
+    "CVE-2021-42013": [
+     0,
+     153
+    ],
+    "CVE-2021-41773": [
+     0,
+     153
+    ],
+    "CVE-2019-0211": [
+     6,
+     153
+    ],
+    "CVE-2018-7600": [
+     0,
+     87
+    ],
+    "CVE-2017-7269": [
+     2,
+     615
+    ]
+   },
+   "eol": {
+    "apache": [
+     4,
+     164
+    ],
+    "php": [
+     318,
+     1081
+    ],
+    "wordpress": [
+     4,
+     1414
+    ],
+    "iis": [
+     17,
+     615
+    ],
+    "nginx": [
+     234,
+     469
+    ],
+    "nextjs": [
+     0,
+     0
+    ],
+    "openssl": [
+     26,
+     35
+    ],
+    "joomla": [
+     0,
+     0
+    ],
+    "drupal": [
+     10,
+     100
+    ],
+    "tomcat": [
+     0,
+     0
+    ],
+    "typo3": [
+     0,
+     0
+    ]
+   },
+   "site": {
+    "support": [
+     585,
+     3210
+    ],
+    "patch": [
+     588,
+     3210
+    ],
+    "kev": [
+     407,
+     1866
     ]
    }
   }
