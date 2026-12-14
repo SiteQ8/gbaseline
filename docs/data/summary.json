@@ -1,25 +1,25 @@
 {
  "schema": "summary/1",
- "date": "2026-12-07",
+ "date": "2026-12-14",
  "inventory": {
   "GCC": {
    "all": {
-    "discovered": 21356,
-    "live": 14798,
-    "retired": 6101,
-    "broken": 457
+    "discovered": 21357,
+    "live": 14782,
+    "retired": 6120,
+    "broken": 455
    },
    "government": {
     "discovered": 2837,
-    "live": 1845,
-    "retired": 945,
-    "broken": 47
+    "live": 1848,
+    "retired": 943,
+    "broken": 46
    },
    "education": {
     "discovered": 2901,
-    "live": 1916,
+    "live": 1915,
     "retired": 942,
-    "broken": 43
+    "broken": 44
    },
    "health": {
     "discovered": 400,
@@ -28,35 +28,35 @@
     "broken": 7
    },
    "business": {
-    "discovered": 8189,
-    "live": 5749,
-    "retired": 2201,
-    "broken": 239
+    "discovered": 8190,
+    "live": 5746,
+    "retired": 2208,
+    "broken": 236
    },
    "nonprofit": {
     "discovered": 5938,
-    "live": 4537,
-    "retired": 1319,
-    "broken": 82
+    "live": 4525,
+    "retired": 1330,
+    "broken": 83
    },
    "network": {
     "discovered": 1091,
-    "live": 546,
-    "retired": 506,
+    "live": 543,
+    "retired": 509,
     "broken": 39
    }
   },
   "KW": {
    "all": {
     "discovered": 3475,
-    "live": 2179,
-    "retired": 1213,
-    "broken": 83
+    "live": 2175,
+    "retired": 1218,
+    "broken": 82
    },
    "government": {
     "discovered": 153,
-    "live": 141,
-    "retired": 5,
+    "live": 140,
+    "retired": 6,
     "broken": 7
    },
    "education": {
@@ -73,9 +73,9 @@
    },
    "business": {
     "discovered": 3017,
-    "live": 1810,
-    "retired": 1137,
-    "broken": 70
+    "live": 1807,
+    "retired": 1141,
+    "broken": 69
    },
    "nonprofit": {
     "discovered": 140,
@@ -92,22 +92,22 @@
   },
   "SA": {
    "all": {
-    "discovered": 11461,
-    "live": 7880,
-    "retired": 3418,
-    "broken": 163
+    "discovered": 11462,
+    "live": 7864,
+    "retired": 3434,
+    "broken": 164
    },
    "government": {
     "discovered": 1079,
     "live": 393,
-    "retired": 671,
-    "broken": 15
+    "retired": 672,
+    "broken": 14
    },
    "education": {
     "discovered": 2098,
     "live": 1268,
-    "retired": 801,
-    "broken": 29
+    "retired": 800,
+    "broken": 30
    },
    "health": {
     "discovered": 394,
@@ -116,29 +116,29 @@
     "broken": 7
    },
    "business": {
-    "discovered": 1273,
-    "live": 1227,
-    "retired": 39,
+    "discovered": 1274,
+    "live": 1226,
+    "retired": 41,
     "broken": 7
    },
    "nonprofit": {
     "discovered": 5612,
-    "live": 4297,
-    "retired": 1242,
-    "broken": 73
+    "live": 4285,
+    "retired": 1253,
+    "broken": 74
    },
    "network": {
     "discovered": 1005,
-    "live": 493,
-    "retired": 480,
+    "live": 490,
+    "retired": 483,
     "broken": 32
    }
   },
   "AE": {
    "all": {
     "discovered": 1529,
-    "live": 1156,
-    "retired": 355,
+    "live": 1154,
+    "retired": 357,
     "broken": 18
    },
    "government": {
@@ -149,8 +149,8 @@
    },
    "education": {
     "discovered": 272,
-    "live": 216,
-    "retired": 52,
+    "live": 215,
+    "retired": 53,
     "broken": 4
    },
    "health": {
@@ -161,8 +161,8 @@
    },
    "business": {
     "discovered": 351,
-    "live": 218,
-    "retired": 129,
+    "live": 217,
+    "retired": 130,
     "broken": 4
    },
    "nonprofit": {
@@ -181,20 +181,20 @@
   "QA": {
    "all": {
     "discovered": 2894,
-    "live": 2016,
-    "retired": 756,
-    "broken": 122
+    "live": 2023,
+    "retired": 751,
+    "broken": 120
    },
    "government": {
     "discovered": 242,
-    "live": 196,
-    "retired": 40,
+    "live": 200,
+    "retired": 36,
     "broken": 6
    },
    "education": {
     "discovered": 94,
-    "live": 79,
-    "retired": 13,
+    "live": 80,
+    "retired": 12,
     "broken": 2
    },
    "health": {
@@ -205,9 +205,9 @@
    },
    "business": {
     "discovered": 2431,
-    "live": 1643,
+    "live": 1645,
     "retired": 679,
-    "broken": 109
+    "broken": 107
    },
    "nonprofit": {
     "discovered": 91,
@@ -269,8 +269,8 @@
   "OM": {
    "all": {
     "discovered": 1157,
-    "live": 835,
-    "retired": 272,
+    "live": 834,
+    "retired": 273,
     "broken": 50
    },
    "government": {
@@ -281,8 +281,8 @@
    },
    "education": {
     "discovered": 238,
-    "live": 180,
-    "retired": 54,
+    "live": 179,
+    "retired": 55,
     "broken": 4
    },
    "health": {
@@ -315,35 +315,35 @@
   "dmarc": {
    "GCC": {
     "all": {
-     "pass": 2956,
-     "fail": 11833,
+     "pass": 2970,
+     "fail": 11806,
      "na": 0,
-     "unknown": 466,
+     "unknown": 461,
      "levels": {
-      "none": 3805,
-      "missing": 7841,
-      "quarantine": 1242,
-      "reject": 1714,
-      "multiple": 54,
-      "dns-broken": 457,
-      "resolvers-disagree": 4,
-      "partial": 119,
-      "dns-error": 5,
-      "invalid": 14
+      "none": 3810,
+      "missing": 7810,
+      "quarantine": 1254,
+      "reject": 1716,
+      "multiple": 55,
+      "dns-broken": 455,
+      "resolvers-disagree": 3,
+      "partial": 117,
+      "invalid": 14,
+      "dns-error": 3
      }
     },
     "government": {
-     "pass": 680,
+     "pass": 683,
      "fail": 1163,
      "na": 0,
-     "unknown": 49,
+     "unknown": 48,
      "levels": {
-      "none": 255,
-      "reject": 460,
-      "missing": 850,
-      "quarantine": 220,
+      "none": 256,
+      "reject": 461,
+      "missing": 849,
+      "quarantine": 222,
       "partial": 51,
-      "dns-broken": 47,
+      "dns-broken": 46,
       "invalid": 3,
       "multiple": 4,
       "dns-error": 2
@@ -351,17 +351,17 @@
     },
     "education": {
      "pass": 389,
-     "fail": 1525,
+     "fail": 1524,
      "na": 0,
-     "unknown": 45,
+     "unknown": 46,
      "levels": {
-      "missing": 977,
-      "none": 514,
-      "reject": 191,
-      "quarantine": 198,
-      "dns-broken": 43,
+      "missing": 976,
+      "none": 515,
+      "reject": 190,
+      "quarantine": 199,
+      "dns-broken": 44,
       "resolvers-disagree": 2,
-      "partial": 20,
+      "partial": 19,
       "multiple": 9,
       "invalid": 5
      }
@@ -381,80 +381,79 @@
      }
     },
     "business": {
-     "pass": 1493,
-     "fail": 4252,
+     "pass": 1502,
+     "fail": 4243,
      "na": 0,
-     "unknown": 243,
+     "unknown": 237,
      "levels": {
-      "missing": 2942,
-      "quarantine": 631,
-      "none": 1251,
-      "reject": 862,
-      "multiple": 20,
-      "dns-broken": 239,
-      "partial": 36,
-      "dns-error": 3,
+      "missing": 2926,
+      "quarantine": 639,
+      "none": 1258,
+      "reject": 863,
+      "multiple": 21,
+      "dns-broken": 236,
+      "partial": 35,
       "invalid": 3,
       "resolvers-disagree": 1
      }
     },
     "nonprofit": {
      "pass": 278,
-     "fail": 4259,
+     "fail": 4247,
      "na": 0,
-     "unknown": 82,
+     "unknown": 83,
      "levels": {
-      "missing": 2633,
-      "none": 1598,
-      "reject": 131,
+      "missing": 2625,
+      "none": 1594,
+      "reject": 130,
       "multiple": 21,
-      "dns-broken": 82,
-      "quarantine": 147,
+      "dns-broken": 83,
+      "quarantine": 148,
       "partial": 4,
       "invalid": 3
      }
     },
     "network": {
-     "pass": 83,
-     "fail": 462,
+     "pass": 85,
+     "fail": 457,
      "na": 0,
      "unknown": 40,
      "levels": {
       "none": 132,
-      "missing": 325,
+      "missing": 320,
       "quarantine": 38,
-      "reject": 45,
+      "reject": 47,
       "dns-broken": 39,
-      "resolvers-disagree": 1,
+      "dns-error": 1,
       "partial": 5
      }
     }
    },
    "KW": {
     "all": {
-     "pass": 539,
-     "fail": 1637,
+     "pass": 540,
+     "fail": 1632,
      "na": 0,
-     "unknown": 86,
+     "unknown": 85,
      "levels": {
-      "missing": 1145,
-      "quarantine": 274,
-      "reject": 265,
-      "none": 472,
+      "missing": 1138,
+      "quarantine": 276,
+      "reject": 264,
+      "none": 475,
       "multiple": 7,
       "resolvers-disagree": 3,
-      "dns-broken": 83,
-      "partial": 9,
+      "dns-broken": 82,
+      "partial": 8,
       "invalid": 4
      }
     },
     "government": {
      "pass": 49,
-     "fail": 92,
+     "fail": 91,
      "na": 0,
      "unknown": 7,
      "levels": {
-      "missing": 76,
+      "missing": 75,
       "quarantine": 37,
       "none": 16,
       "reject": 12,
@@ -462,15 +461,15 @@
      }
     },
     "education": {
-     "pass": 37,
-     "fail": 83,
+     "pass": 36,
+     "fail": 84,
      "na": 0,
      "unknown": 3,
      "levels": {
       "missing": 59,
-      "none": 24,
+      "none": 25,
       "resolvers-disagree": 2,
-      "quarantine": 22,
+      "quarantine": 21,
       "reject": 15,
       "dns-broken": 1
      }
@@ -483,18 +482,18 @@
      "levels": {}
     },
     "business": {
-     "pass": 437,
-     "fail": 1372,
+     "pass": 439,
+     "fail": 1367,
      "na": 0,
-     "unknown": 71,
+     "unknown": 70,
      "levels": {
-      "missing": 952,
-      "quarantine": 204,
-      "reject": 233,
-      "none": 402,
+      "missing": 946,
+      "quarantine": 207,
+      "reject": 232,
+      "none": 404,
       "multiple": 6,
-      "dns-broken": 70,
-      "partial": 9,
+      "dns-broken": 69,
+      "partial": 8,
       "invalid": 3,
       "resolvers-disagree": 1
      }
@@ -529,52 +528,51 @@
    },
    "SA": {
     "all": {
-     "pass": 1172,
-     "fail": 6704,
+     "pass": 1182,
+     "fail": 6680,
      "na": 0,
-     "unknown": 167,
+     "unknown": 166,
      "levels": {
-      "missing": 4162,
-      "none": 2418,
-      "reject": 743,
-      "quarantine": 429,
-      "multiple": 31,
-      "dns-broken": 163,
-      "partial": 84,
+      "missing": 4146,
+      "none": 2410,
+      "reject": 745,
+      "quarantine": 437,
+      "multiple": 32,
+      "dns-broken": 164,
+      "partial": 83,
       "invalid": 9,
-      "resolvers-disagree": 1,
-      "dns-error": 3
-     }
-    },
-    "government": {
-     "pass": 268,
-     "fail": 123,
-     "na": 0,
-     "unknown": 17,
-     "levels": {
-      "reject": 246,
-      "partial": 44,
-      "none": 24,
-      "dns-broken": 15,
-      "invalid": 3,
-      "quarantine": 22,
-      "missing": 51,
-      "multiple": 1,
       "dns-error": 2
      }
     },
-    "education": {
-     "pass": 187,
-     "fail": 1081,
+    "government": {
+     "pass": 270,
+     "fail": 122,
      "na": 0,
-     "unknown": 29,
+     "unknown": 15,
      "levels": {
-      "missing": 664,
-      "none": 396,
-      "reject": 103,
-      "quarantine": 84,
-      "partial": 10,
-      "dns-broken": 29,
+      "reject": 247,
+      "partial": 44,
+      "none": 23,
+      "dns-broken": 14,
+      "invalid": 3,
+      "quarantine": 23,
+      "missing": 51,
+      "multiple": 1,
+      "dns-error": 1
+     }
+    },
+    "education": {
+     "pass": 188,
+     "fail": 1080,
+     "na": 0,
+     "unknown": 30,
+     "levels": {
+      "missing": 665,
+      "none": 395,
+      "reject": 101,
+      "quarantine": 87,
+      "partial": 9,
+      "dns-broken": 30,
       "invalid": 5,
       "multiple": 6
      }
@@ -594,63 +592,62 @@
      }
     },
     "business": {
-     "pass": 382,
-     "fail": 844,
+     "pass": 387,
+     "fail": 839,
      "na": 0,
-     "unknown": 8,
+     "unknown": 7,
      "levels": {
-      "missing": 541,
-      "none": 279,
-      "reject": 214,
-      "quarantine": 168,
+      "missing": 537,
+      "none": 277,
+      "reject": 216,
+      "quarantine": 171,
       "dns-broken": 7,
       "partial": 20,
-      "multiple": 4,
-      "dns-error": 1
+      "multiple": 5
      }
     },
     "nonprofit": {
      "pass": 231,
-     "fail": 4066,
+     "fail": 4054,
      "na": 0,
-     "unknown": 73,
+     "unknown": 74,
      "levels": {
-      "none": 1540,
-      "missing": 2502,
-      "reject": 116,
+      "none": 1536,
+      "missing": 2494,
+      "reject": 115,
       "multiple": 20,
-      "dns-broken": 73,
-      "quarantine": 115,
+      "dns-broken": 74,
+      "quarantine": 116,
       "partial": 3,
       "invalid": 1
      }
     },
     "network": {
-     "pass": 71,
-     "fail": 421,
+     "pass": 73,
+     "fail": 416,
      "na": 0,
      "unknown": 33,
      "levels": {
       "none": 124,
-      "missing": 293,
+      "missing": 288,
       "quarantine": 32,
-      "reject": 39,
+      "reject": 41,
       "dns-broken": 32,
-      "resolvers-disagree": 1,
+      "dns-error": 1,
       "partial": 4
      }
     }
    },
    "AE": {
     "all": {
-     "pass": 340,
-     "fail": 816,
+     "pass": 341,
+     "fail": 813,
      "na": 0,
      "unknown": 18,
      "levels": {
-      "none": 254,
-      "missing": 547,
-      "reject": 162,
+      "none": 258,
+      "missing": 540,
+      "reject": 163,
       "quarantine": 178,
       "partial": 12,
       "multiple": 3,
@@ -658,30 +655,30 @@
      }
     },
     "government": {
-     "pass": 193,
-     "fail": 490,
+     "pass": 194,
+     "fail": 489,
      "na": 0,
      "unknown": 10,
      "levels": {
-      "none": 149,
-      "missing": 336,
+      "none": 151,
+      "missing": 333,
       "quarantine": 114,
-      "reject": 79,
+      "reject": 80,
       "dns-broken": 10,
       "partial": 5
      }
     },
     "education": {
      "pass": 87,
-     "fail": 129,
+     "fail": 128,
      "na": 0,
      "unknown": 4,
      "levels": {
       "reject": 41,
-      "none": 43,
+      "none": 44,
       "quarantine": 46,
       "partial": 5,
-      "missing": 80,
+      "missing": 78,
       "multiple": 1,
       "dns-broken": 4
      }
@@ -695,12 +692,12 @@
     },
     "business": {
      "pass": 51,
-     "fail": 167,
+     "fail": 166,
      "na": 0,
      "unknown": 4,
      "levels": {
-      "missing": 113,
-      "none": 52,
+      "missing": 111,
+      "none": 53,
       "reject": 36,
       "dns-broken": 4,
       "quarantine": 15,
@@ -735,42 +732,43 @@
    },
    "QA": {
     "all": {
-     "pass": 454,
-     "fail": 1560,
+     "pass": 456,
+     "fail": 1566,
      "na": 0,
-     "unknown": 124,
+     "unknown": 121,
      "levels": {
-      "missing": 1090,
-      "quarantine": 220,
-      "reject": 234,
-      "none": 458,
-      "dns-broken": 122,
-      "dns-error": 2,
+      "missing": 1092,
+      "quarantine": 223,
+      "reject": 233,
+      "none": 462,
+      "dns-broken": 120,
       "partial": 6,
-      "multiple": 6
+      "multiple": 6,
+      "dns-error": 1
      }
     },
     "government": {
      "pass": 60,
-     "fail": 136,
+     "fail": 139,
      "na": 0,
-     "unknown": 6,
+     "unknown": 7,
      "levels": {
-      "missing": 113,
+      "missing": 116,
       "none": 22,
-      "reject": 30,
+      "reject": 29,
       "dns-broken": 6,
-      "quarantine": 30,
+      "quarantine": 31,
+      "dns-error": 1,
       "partial": 1
      }
     },
     "education": {
      "pass": 18,
-     "fail": 61,
+     "fail": 62,
      "na": 0,
      "unknown": 2,
      "levels": {
-      "missing": 47,
+      "missing": 48,
       "none": 13,
       "partial": 1,
       "quarantine": 9,
@@ -786,17 +784,16 @@
      "levels": {}
     },
     "business": {
-     "pass": 350,
-     "fail": 1291,
+     "pass": 352,
+     "fail": 1293,
      "na": 0,
-     "unknown": 111,
+     "unknown": 107,
      "levels": {
-      "quarantine": 163,
+      "quarantine": 165,
       "reject": 187,
-      "missing": 876,
-      "none": 405,
-      "dns-broken": 109,
-      "dns-error": 2,
+      "missing": 874,
+      "none": 409,
+      "dns-broken": 107,
       "partial": 4,
       "multiple": 6
      }
@@ -835,11 +832,11 @@
      "na": 0,
      "unknown": 21,
      "levels": {
-      "missing": 454,
+      "missing": 453,
       "reject": 107,
       "quarantine": 70,
       "dns-broken": 21,
-      "none": 90,
+      "none": 91,
       "partial": 5,
       "multiple": 5,
       "invalid": 1
@@ -888,10 +885,10 @@
      "na": 0,
      "unknown": 15,
      "levels": {
-      "missing": 207,
+      "missing": 206,
       "reject": 91,
       "quarantine": 48,
-      "none": 61,
+      "none": 62,
       "partial": 3,
       "multiple": 2,
       "dns-broken": 15
@@ -923,14 +920,14 @@
    "OM": {
     "all": {
      "pass": 274,
-     "fail": 561,
+     "fail": 560,
      "na": 0,
      "unknown": 50,
      "levels": {
-      "missing": 443,
-      "reject": 203,
-      "none": 113,
-      "quarantine": 71,
+      "missing": 441,
+      "reject": 204,
+      "none": 114,
+      "quarantine": 70,
       "dns-broken": 50,
       "partial": 3,
       "multiple": 2
@@ -952,13 +949,13 @@
     },
     "education": {
      "pass": 45,
-     "fail": 135,
+     "fail": 134,
      "na": 0,
      "unknown": 4,
      "levels": {
-      "missing": 104,
-      "quarantine": 26,
-      "reject": 19,
+      "missing": 103,
+      "quarantine": 25,
+      "reject": 20,
       "none": 27,
       "partial": 3,
       "dns-broken": 4,
@@ -980,9 +977,9 @@
      "na": 0,
      "unknown": 34,
      "levels": {
-      "missing": 253,
+      "missing": 252,
       "reject": 101,
-      "none": 52,
+      "none": 53,
       "dns-broken": 34,
       "quarantine": 33
      }
@@ -1017,36 +1014,36 @@
   "spf": {
    "GCC": {
     "all": {
-     "pass": 10456,
-     "fail": 4333,
+     "pass": 10454,
+     "fail": 4318,
      "na": 0,
-     "unknown": 466,
+     "unknown": 465,
      "levels": {
       "strict": 5059,
-      "soft": 5397,
-      "missing": 3663,
+      "soft": 5395,
+      "missing": 3650,
       "invalid": 53,
-      "too-many-lookups": 161,
-      "multiple": 182,
-      "error": 120,
-      "neutral": 100,
-      "dns-broken": 457,
+      "too-many-lookups": 163,
+      "multiple": 178,
+      "error": 121,
+      "neutral": 99,
+      "dns-broken": 455,
       "no-all": 49,
       "open": 5,
-      "dns-error": 9
+      "dns-error": 10
      }
     },
     "government": {
-     "pass": 1268,
-     "fail": 575,
+     "pass": 1269,
+     "fail": 577,
      "na": 0,
-     "unknown": 49,
+     "unknown": 48,
      "levels": {
-      "strict": 967,
+      "strict": 968,
       "soft": 301,
-      "missing": 525,
+      "missing": 527,
       "error": 19,
-      "dns-broken": 47,
+      "dns-broken": 46,
       "neutral": 5,
       "multiple": 17,
       "too-many-lookups": 3,
@@ -1056,18 +1053,18 @@
      }
     },
     "education": {
-     "pass": 1442,
-     "fail": 473,
+     "pass": 1440,
+     "fail": 474,
      "na": 0,
-     "unknown": 44,
+     "unknown": 45,
      "levels": {
-      "soft": 760,
-      "missing": 365,
-      "strict": 682,
-      "multiple": 38,
-      "dns-broken": 43,
+      "soft": 759,
+      "missing": 366,
+      "strict": 681,
+      "multiple": 37,
+      "dns-broken": 44,
       "error": 18,
-      "too-many-lookups": 29,
+      "too-many-lookups": 30,
       "neutral": 10,
       "open": 1,
       "dns-error": 1,
@@ -1076,37 +1073,37 @@
      }
     },
     "health": {
-     "pass": 153,
-     "fail": 51,
+     "pass": 154,
+     "fail": 50,
      "na": 0,
      "unknown": 8,
      "levels": {
-      "strict": 68,
+      "strict": 69,
       "missing": 34,
       "dns-broken": 7,
       "error": 1,
       "soft": 85,
-      "multiple": 6,
+      "multiple": 5,
       "too-many-lookups": 8,
       "invalid": 2,
       "dns-error": 1
      }
     },
     "business": {
-     "pass": 4163,
-     "fail": 1583,
+     "pass": 4164,
+     "fail": 1579,
      "na": 0,
-     "unknown": 242,
+     "unknown": 239,
      "levels": {
-      "missing": 1284,
-      "strict": 2331,
-      "soft": 1832,
+      "missing": 1277,
+      "strict": 2328,
+      "soft": 1836,
       "invalid": 23,
       "too-many-lookups": 72,
-      "error": 59,
-      "multiple": 69,
+      "error": 60,
+      "multiple": 71,
       "no-all": 28,
-      "dns-broken": 239,
+      "dns-broken": 236,
       "dns-error": 3,
       "neutral": 47,
       "open": 1
@@ -1114,87 +1111,87 @@
     },
     "nonprofit": {
      "pass": 3075,
-     "fail": 1460,
+     "fail": 1448,
      "na": 0,
-     "unknown": 84,
+     "unknown": 85,
      "levels": {
       "invalid": 19,
-      "soft": 2188,
-      "missing": 1289,
-      "strict": 887,
-      "multiple": 44,
-      "neutral": 36,
+      "soft": 2186,
+      "missing": 1280,
+      "strict": 889,
+      "multiple": 41,
+      "neutral": 35,
       "error": 19,
-      "dns-broken": 82,
+      "dns-broken": 83,
       "open": 3,
-      "too-many-lookups": 42,
+      "too-many-lookups": 43,
       "no-all": 8,
       "dns-error": 2
      }
     },
     "network": {
-     "pass": 355,
-     "fail": 191,
+     "pass": 352,
+     "fail": 190,
      "na": 0,
-     "unknown": 39,
+     "unknown": 40,
      "levels": {
-      "soft": 231,
+      "soft": 228,
       "missing": 166,
       "strict": 124,
       "too-many-lookups": 7,
       "dns-broken": 39,
       "no-all": 2,
-      "multiple": 8,
+      "multiple": 7,
       "neutral": 2,
       "error": 4,
+      "dns-error": 1,
       "invalid": 2
      }
     }
    },
    "KW": {
     "all": {
-     "pass": 1577,
-     "fail": 600,
+     "pass": 1580,
+     "fail": 593,
      "na": 0,
-     "unknown": 85,
+     "unknown": 84,
      "levels": {
       "strict": 861,
-      "missing": 477,
-      "soft": 716,
-      "multiple": 32,
+      "missing": 470,
+      "soft": 719,
+      "multiple": 31,
       "invalid": 9,
       "no-all": 12,
-      "error": 27,
+      "dns-broken": 82,
+      "error": 28,
       "too-many-lookups": 16,
       "dns-error": 2,
-      "dns-broken": 83,
       "neutral": 26,
       "open": 1
      }
     },
     "government": {
      "pass": 112,
-     "fail": 29,
+     "fail": 28,
      "na": 0,
      "unknown": 7,
      "levels": {
       "strict": 88,
-      "missing": 23,
       "soft": 24,
+      "missing": 22,
       "neutral": 3,
       "multiple": 3,
       "dns-broken": 7
      }
     },
     "education": {
-     "pass": 103,
-     "fail": 18,
+     "pass": 104,
+     "fail": 17,
      "na": 0,
      "unknown": 2,
      "levels": {
-      "soft": 32,
+      "soft": 33,
       "strict": 71,
-      "multiple": 1,
       "missing": 13,
       "dns-broken": 1,
       "dns-error": 1,
@@ -1210,20 +1207,20 @@
      "levels": {}
     },
     "business": {
-     "pass": 1290,
-     "fail": 519,
+     "pass": 1292,
+     "fail": 514,
      "na": 0,
-     "unknown": 71,
+     "unknown": 70,
      "levels": {
       "strict": 673,
-      "missing": 418,
-      "soft": 617,
+      "missing": 412,
+      "soft": 619,
       "invalid": 8,
       "no-all": 11,
-      "error": 21,
+      "dns-broken": 69,
+      "error": 22,
       "too-many-lookups": 16,
       "dns-error": 1,
-      "dns-broken": 70,
       "multiple": 23,
       "neutral": 21,
       "open": 1
@@ -1260,34 +1257,34 @@
    },
    "SA": {
     "all": {
-     "pass": 5659,
-     "fail": 2215,
+     "pass": 5651,
+     "fail": 2206,
      "na": 0,
-     "unknown": 169,
+     "unknown": 171,
      "levels": {
-      "soft": 3357,
-      "strict": 2302,
+      "soft": 3350,
+      "missing": 1895,
       "invalid": 20,
-      "missing": 1900,
-      "neutral": 51,
+      "strict": 2301,
+      "neutral": 50,
       "error": 41,
-      "dns-broken": 163,
-      "too-many-lookups": 85,
-      "multiple": 88,
+      "dns-broken": 164,
+      "too-many-lookups": 86,
+      "multiple": 84,
       "open": 4,
       "no-all": 26,
-      "dns-error": 6
+      "dns-error": 7
      }
     },
     "government": {
      "pass": 347,
      "fail": 44,
      "na": 0,
-     "unknown": 17,
+     "unknown": 16,
      "levels": {
       "strict": 318,
       "missing": 40,
-      "dns-broken": 15,
+      "dns-broken": 14,
       "soft": 29,
       "multiple": 2,
       "dns-error": 2,
@@ -1296,16 +1293,16 @@
      }
     },
     "education": {
-     "pass": 955,
-     "fail": 313,
+     "pass": 954,
+     "fail": 314,
      "na": 0,
-     "unknown": 29,
+     "unknown": 30,
      "levels": {
       "soft": 543,
-      "missing": 242,
-      "multiple": 25,
-      "strict": 412,
-      "dns-broken": 29,
+      "missing": 244,
+      "multiple": 24,
+      "strict": 411,
+      "dns-broken": 30,
       "error": 9,
       "too-many-lookups": 20,
       "neutral": 9,
@@ -1315,76 +1312,77 @@
      }
     },
     "health": {
-     "pass": 152,
-     "fail": 49,
+     "pass": 153,
+     "fail": 48,
      "na": 0,
      "unknown": 8,
      "levels": {
-      "strict": 68,
+      "strict": 69,
       "missing": 33,
       "dns-broken": 7,
       "error": 1,
       "soft": 84,
-      "multiple": 5,
+      "multiple": 4,
       "too-many-lookups": 8,
       "invalid": 2,
       "dns-error": 1
      }
     },
     "business": {
-     "pass": 968,
-     "fail": 258,
+     "pass": 963,
+     "fail": 262,
      "na": 0,
      "unknown": 8,
      "levels": {
-      "strict": 606,
+      "missing": 207,
       "invalid": 4,
-      "soft": 362,
-      "missing": 205,
+      "strict": 603,
+      "soft": 360,
       "too-many-lookups": 11,
       "dns-broken": 7,
       "error": 10,
       "neutral": 7,
-      "multiple": 11,
+      "multiple": 13,
       "no-all": 10,
       "dns-error": 1
      }
     },
     "nonprofit": {
      "pass": 2911,
-     "fail": 1384,
+     "fail": 1372,
      "na": 0,
-     "unknown": 75,
+     "unknown": 76,
      "levels": {
-      "soft": 2121,
-      "missing": 1234,
-      "strict": 790,
-      "neutral": 33,
+      "soft": 2119,
+      "missing": 1225,
+      "strict": 792,
+      "neutral": 32,
       "error": 17,
-      "dns-broken": 73,
+      "dns-broken": 74,
       "open": 3,
-      "too-many-lookups": 41,
-      "multiple": 38,
+      "too-many-lookups": 42,
+      "multiple": 35,
       "no-all": 8,
       "invalid": 10,
       "dns-error": 2
      }
     },
     "network": {
-     "pass": 326,
-     "fail": 167,
+     "pass": 323,
+     "fail": 166,
      "na": 0,
-     "unknown": 32,
+     "unknown": 33,
      "levels": {
-      "soft": 218,
+      "soft": 215,
       "missing": 146,
       "strict": 108,
       "too-many-lookups": 5,
       "dns-broken": 32,
       "no-all": 2,
       "neutral": 2,
-      "multiple": 7,
+      "multiple": 6,
       "error": 3,
+      "dns-error": 1,
       "invalid": 2
      }
     }
@@ -1392,12 +1390,12 @@
    "AE": {
     "all": {
      "pass": 779,
-     "fail": 377,
+     "fail": 375,
      "na": 0,
      "unknown": 18,
      "levels": {
       "strict": 489,
-      "missing": 325,
+      "missing": 323,
       "soft": 290,
       "too-many-lookups": 8,
       "error": 16,
@@ -1428,7 +1426,7 @@
     },
     "education": {
      "pass": 162,
-     "fail": 54,
+     "fail": 53,
      "na": 0,
      "unknown": 4,
      "levels": {
@@ -1437,7 +1435,7 @@
       "strict": 93,
       "too-many-lookups": 3,
       "multiple": 5,
-      "missing": 41,
+      "missing": 40,
       "dns-broken": 4,
       "invalid": 2,
       "no-all": 1
@@ -1452,14 +1450,14 @@
     },
     "business": {
      "pass": 152,
-     "fail": 66,
+     "fail": 65,
      "na": 0,
      "unknown": 4,
      "levels": {
       "soft": 73,
       "strict": 79,
       "too-many-lookups": 1,
-      "missing": 50,
+      "missing": 49,
       "dns-broken": 4,
       "multiple": 7,
       "invalid": 4,
@@ -1493,34 +1491,34 @@
    },
    "QA": {
     "all": {
-     "pass": 1426,
-     "fail": 589,
+     "pass": 1429,
+     "fail": 593,
      "na": 0,
-     "unknown": 123,
+     "unknown": 121,
      "levels": {
       "invalid": 11,
-      "soft": 639,
-      "strict": 787,
-      "missing": 484,
-      "too-many-lookups": 38,
+      "soft": 641,
+      "strict": 788,
+      "missing": 487,
+      "too-many-lookups": 39,
       "error": 17,
       "multiple": 18,
-      "dns-broken": 122,
+      "dns-broken": 120,
       "neutral": 14,
       "no-all": 7,
       "dns-error": 1
      }
     },
     "government": {
-     "pass": 118,
-     "fail": 78,
+     "pass": 119,
+     "fail": 81,
      "na": 0,
      "unknown": 6,
      "levels": {
       "soft": 34,
-      "strict": 84,
+      "strict": 85,
       "dns-broken": 6,
-      "missing": 72,
+      "missing": 75,
       "error": 2,
       "multiple": 1,
       "no-all": 1,
@@ -1529,16 +1527,16 @@
      }
     },
     "education": {
-     "pass": 47,
-     "fail": 32,
+     "pass": 46,
+     "fail": 34,
      "na": 0,
      "unknown": 2,
      "levels": {
-      "missing": 25,
+      "missing": 26,
       "strict": 28,
       "error": 1,
-      "soft": 19,
-      "too-many-lookups": 3,
+      "soft": 18,
+      "too-many-lookups": 4,
       "multiple": 2,
       "dns-broken": 2,
       "no-all": 1
@@ -1552,18 +1550,18 @@
      "levels": {}
     },
     "business": {
-     "pass": 1199,
-     "fail": 443,
+     "pass": 1202,
+     "fail": 442,
      "na": 0,
-     "unknown": 110,
+     "unknown": 108,
      "levels": {
-      "soft": 572,
+      "soft": 575,
       "strict": 627,
-      "missing": 363,
+      "missing": 362,
       "too-many-lookups": 33,
       "error": 14,
       "multiple": 14,
-      "dns-broken": 109,
+      "dns-broken": 107,
       "neutral": 12,
       "no-all": 5,
       "invalid": 2,
@@ -1697,15 +1695,15 @@
    "OM": {
     "all": {
      "pass": 587,
-     "fail": 248,
+     "fail": 247,
      "na": 0,
      "unknown": 50,
      "levels": {
-      "missing": 213,
+      "missing": 211,
       "strict": 327,
       "soft": 260,
       "dns-broken": 50,
-      "multiple": 15,
+      "multiple": 16,
       "no-all": 1,
       "neutral": 1,
       "too-many-lookups": 8,
@@ -1728,18 +1726,18 @@
      }
     },
     "education": {
-     "pass": 137,
+     "pass": 136,
      "fail": 43,
      "na": 0,
      "unknown": 4,
      "levels": {
-      "missing": 33,
-      "soft": 84,
+      "missing": 32,
+      "soft": 83,
       "strict": 53,
       "neutral": 1,
       "dns-broken": 4,
       "too-many-lookups": 3,
-      "multiple": 4,
+      "multiple": 5,
       "error": 2
      }
     },
@@ -1755,14 +1753,14 @@
      }
     },
     "business": {
-     "pass": 296,
-     "fail": 143,
+     "pass": 297,
+     "fail": 142,
      "na": 0,
      "unknown": 34,
      "levels": {
-      "missing": 123,
+      "missing": 122,
       "strict": 195,
-      "soft": 101,
+      "soft": 102,
       "dns-broken": 34,
       "multiple": 8,
       "no-all": 1,
@@ -1801,50 +1799,49 @@
    "GCC": {
     "all": {
      "pass": 54,
-     "fail": 11609,
-     "na": 3129,
+     "fail": 11593,
+     "na": 3127,
      "unknown": 463,
      "levels": {
-      "missing": 11505,
-      "no-mail": 3129,
-      "dns-broken": 457,
+      "missing": 11488,
+      "no-mail": 3127,
+      "dns-error": 8,
+      "dns-broken": 455,
       "policy-unreachable": 34,
+      "testing": 69,
       "enforce": 54,
-      "testing": 68,
-      "dns-error": 6,
       "none": 1,
       "policy-invalid": 1
      }
     },
     "government": {
      "pass": 29,
-     "fail": 1315,
-     "na": 499,
-     "unknown": 49,
+     "fail": 1313,
+     "na": 502,
+     "unknown": 50,
      "levels": {
-      "missing": 1265,
-      "no-mail": 499,
+      "missing": 1263,
+      "dns-error": 4,
+      "no-mail": 502,
       "policy-unreachable": 11,
-      "dns-broken": 47,
+      "dns-broken": 46,
       "enforce": 29,
       "testing": 38,
-      "dns-error": 2,
       "none": 1
      }
     },
     "education": {
      "pass": 8,
-     "fail": 1690,
-     "na": 217,
+     "fail": 1688,
+     "na": 219,
      "unknown": 44,
      "levels": {
-      "missing": 1674,
-      "no-mail": 217,
-      "dns-broken": 43,
+      "missing": 1672,
+      "no-mail": 219,
+      "dns-broken": 44,
       "policy-unreachable": 7,
       "testing": 8,
       "enforce": 8,
-      "dns-error": 1,
       "policy-invalid": 1
      }
     },
@@ -1863,27 +1860,27 @@
     "business": {
      "pass": 14,
      "fail": 4543,
-     "na": 1189,
-     "unknown": 242,
+     "na": 1186,
+     "unknown": 239,
      "levels": {
-      "no-mail": 1189,
-      "missing": 4512,
-      "dns-broken": 239,
+      "no-mail": 1186,
+      "missing": 4511,
+      "dns-broken": 236,
+      "testing": 19,
       "enforce": 14,
-      "testing": 18,
       "dns-error": 3,
       "policy-unreachable": 13
      }
     },
     "nonprofit": {
      "pass": 1,
-     "fail": 3468,
-     "na": 1068,
-     "unknown": 82,
+     "fail": 3460,
+     "na": 1064,
+     "unknown": 83,
      "levels": {
-      "missing": 3465,
-      "no-mail": 1068,
-      "dns-broken": 82,
+      "missing": 3457,
+      "no-mail": 1064,
+      "dns-broken": 83,
       "testing": 1,
       "enforce": 1,
       "policy-unreachable": 2
@@ -1891,14 +1888,15 @@
     },
     "network": {
      "pass": 2,
-     "fail": 409,
+     "fail": 405,
      "na": 135,
-     "unknown": 39,
+     "unknown": 40,
      "levels": {
-      "missing": 406,
+      "missing": 402,
       "no-mail": 135,
       "dns-broken": 39,
       "testing": 3,
+      "dns-error": 1,
       "enforce": 2
      }
     }
@@ -1906,13 +1904,13 @@
    "KW": {
     "all": {
      "pass": 3,
-     "fail": 1764,
-     "na": 412,
-     "unknown": 83,
+     "fail": 1763,
+     "na": 409,
+     "unknown": 82,
      "levels": {
-      "missing": 1760,
-      "no-mail": 412,
-      "dns-broken": 83,
+      "missing": 1759,
+      "no-mail": 409,
+      "dns-broken": 82,
       "enforce": 3,
       "policy-unreachable": 3,
       "testing": 1
@@ -1921,11 +1919,11 @@
     "government": {
      "pass": 0,
      "fail": 123,
-     "na": 18,
+     "na": 17,
      "unknown": 7,
      "levels": {
       "missing": 123,
-      "no-mail": 18,
+      "no-mail": 17,
       "dns-broken": 7
      }
     },
@@ -1950,13 +1948,13 @@
     },
     "business": {
      "pass": 3,
-     "fail": 1435,
-     "na": 372,
-     "unknown": 70,
+     "fail": 1434,
+     "na": 370,
+     "unknown": 69,
      "levels": {
-      "missing": 1432,
-      "no-mail": 372,
-      "dns-broken": 70,
+      "missing": 1431,
+      "no-mail": 370,
+      "dns-broken": 69,
       "enforce": 3,
       "policy-unreachable": 2,
       "testing": 1
@@ -1987,40 +1985,40 @@
    "SA": {
     "all": {
      "pass": 5,
-     "fail": 6351,
-     "na": 1519,
-     "unknown": 168,
+     "fail": 6334,
+     "na": 1517,
+     "unknown": 172,
      "levels": {
-      "missing": 6335,
-      "no-mail": 1519,
-      "dns-broken": 163,
+      "missing": 6318,
+      "no-mail": 1517,
+      "dns-error": 8,
+      "dns-broken": 164,
       "policy-unreachable": 11,
-      "dns-error": 5,
       "testing": 5,
       "enforce": 5
      }
     },
     "government": {
      "pass": 0,
-     "fail": 353,
+     "fail": 351,
      "na": 38,
-     "unknown": 17,
+     "unknown": 18,
      "levels": {
-      "missing": 353,
-      "dns-broken": 15,
-      "no-mail": 38,
-      "dns-error": 2
+      "dns-error": 4,
+      "missing": 351,
+      "dns-broken": 14,
+      "no-mail": 38
      }
     },
     "education": {
      "pass": 1,
-     "fail": 1118,
-     "na": 149,
-     "unknown": 29,
+     "fail": 1117,
+     "na": 150,
+     "unknown": 30,
      "levels": {
-      "missing": 1115,
-      "no-mail": 149,
-      "dns-broken": 29,
+      "missing": 1114,
+      "no-mail": 150,
+      "dns-broken": 30,
       "policy-unreachable": 2,
       "enforce": 1,
       "testing": 1
@@ -2040,12 +2038,12 @@
     },
     "business": {
      "pass": 2,
-     "fail": 1059,
-     "na": 163,
+     "fail": 1057,
+     "na": 164,
      "unknown": 10,
      "levels": {
-      "missing": 1051,
-      "no-mail": 163,
+      "missing": 1049,
+      "no-mail": 164,
       "dns-broken": 7,
       "dns-error": 3,
       "testing": 2,
@@ -2055,26 +2053,27 @@
     },
     "nonprofit": {
      "pass": 0,
-     "fail": 3267,
-     "na": 1030,
-     "unknown": 73,
+     "fail": 3259,
+     "na": 1026,
+     "unknown": 74,
      "levels": {
-      "missing": 3265,
-      "no-mail": 1030,
-      "dns-broken": 73,
+      "missing": 3257,
+      "no-mail": 1026,
+      "dns-broken": 74,
       "policy-unreachable": 2
      }
     },
     "network": {
      "pass": 2,
-     "fail": 373,
+     "fail": 369,
      "na": 118,
-     "unknown": 32,
+     "unknown": 33,
      "levels": {
-      "missing": 371,
+      "missing": 367,
       "no-mail": 118,
       "dns-broken": 32,
       "testing": 2,
+      "dns-error": 1,
       "enforce": 2
      }
     }
@@ -2082,11 +2081,11 @@
    "AE": {
     "all": {
      "pass": 9,
-     "fail": 856,
+     "fail": 854,
      "na": 291,
      "unknown": 18,
      "levels": {
-      "missing": 838,
+      "missing": 836,
       "no-mail": 291,
       "policy-unreachable": 8,
       "dns-broken": 18,
@@ -2111,11 +2110,11 @@
     },
     "education": {
      "pass": 2,
-     "fail": 187,
+     "fail": 186,
      "na": 27,
      "unknown": 4,
      "levels": {
-      "missing": 181,
+      "missing": 180,
       "testing": 3,
       "no-mail": 27,
       "policy-unreachable": 2,
@@ -2133,12 +2132,12 @@
     },
     "business": {
      "pass": 0,
-     "fail": 158,
+     "fail": 157,
      "na": 60,
      "unknown": 4,
      "levels": {
       "no-mail": 60,
-      "missing": 156,
+      "missing": 155,
       "dns-broken": 4,
       "policy-unreachable": 2
      }
@@ -2167,13 +2166,13 @@
    "QA": {
     "all": {
      "pass": 3,
-     "fail": 1550,
-     "na": 463,
-     "unknown": 122,
+     "fail": 1553,
+     "na": 467,
+     "unknown": 120,
      "levels": {
-      "missing": 1540,
-      "no-mail": 463,
-      "dns-broken": 122,
+      "missing": 1543,
+      "no-mail": 467,
+      "dns-broken": 120,
       "testing": 8,
       "enforce": 3,
       "policy-unreachable": 2
@@ -2182,12 +2181,12 @@
     "government": {
      "pass": 2,
      "fail": 119,
-     "na": 75,
+     "na": 79,
      "unknown": 6,
      "levels": {
       "missing": 117,
       "dns-broken": 6,
-      "no-mail": 75,
+      "no-mail": 79,
       "enforce": 2,
       "testing": 1,
       "policy-unreachable": 1
@@ -2196,11 +2195,11 @@
     "education": {
      "pass": 0,
      "fail": 63,
-     "na": 16,
+     "na": 17,
      "unknown": 2,
      "levels": {
       "missing": 63,
-      "no-mail": 16,
+      "no-mail": 17,
       "dns-broken": 2
      }
     },
@@ -2213,13 +2212,13 @@
     },
     "business": {
      "pass": 1,
-     "fail": 1291,
-     "na": 351,
-     "unknown": 109,
+     "fail": 1294,
+     "na": 350,
+     "unknown": 107,
      "levels": {
-      "missing": 1284,
-      "no-mail": 351,
-      "dns-broken": 109,
+      "missing": 1287,
+      "no-mail": 350,
+      "dns-broken": 107,
       "testing": 6,
       "enforce": 1,
       "policy-unreachable": 1
@@ -2252,17 +2251,16 @@
    "BH": {
     "all": {
      "pass": 1,
-     "fail": 481,
+     "fail": 482,
      "na": 249,
-     "unknown": 22,
+     "unknown": 21,
      "levels": {
       "no-mail": 249,
       "missing": 477,
       "dns-broken": 21,
+      "testing": 4,
       "policy-unreachable": 1,
-      "testing": 3,
-      "enforce": 1,
-      "dns-error": 1
+      "enforce": 1
      }
     },
     "government": {
@@ -2279,14 +2277,13 @@
     },
     "education": {
      "pass": 0,
-     "fail": 44,
+     "fail": 45,
      "na": 6,
-     "unknown": 4,
+     "unknown": 3,
      "levels": {
-      "missing": 44,
+      "missing": 45,
       "dns-broken": 3,
-      "no-mail": 6,
-      "dns-error": 1
+      "no-mail": 6
      }
     },
     "health": {
@@ -2303,9 +2300,9 @@
      "unknown": 15,
      "levels": {
       "no-mail": 119,
-      "missing": 289,
+      "missing": 288,
+      "testing": 3,
       "policy-unreachable": 1,
-      "testing": 2,
       "dns-broken": 15,
       "enforce": 1
      }
@@ -2335,11 +2332,11 @@
     "all": {
      "pass": 33,
      "fail": 607,
-     "na": 195,
+     "na": 194,
      "unknown": 50,
      "levels": {
       "missing": 555,
-      "no-mail": 195,
+      "no-mail": 194,
       "dns-broken": 50,
       "enforce": 33,
       "testing": 42,
@@ -2364,11 +2361,11 @@
     },
     "education": {
      "pass": 5,
-     "fail": 162,
+     "fail": 161,
      "na": 13,
      "unknown": 4,
      "levels": {
-      "missing": 156,
+      "missing": 155,
       "testing": 4,
       "no-mail": 13,
       "dns-broken": 4,
@@ -2387,12 +2384,12 @@
     },
     "business": {
      "pass": 7,
-     "fail": 308,
-     "na": 124,
+     "fail": 309,
+     "na": 123,
      "unknown": 34,
      "levels": {
-      "missing": 300,
-      "no-mail": 124,
+      "missing": 301,
+      "no-mail": 123,
       "dns-broken": 34,
       "enforce": 7,
       "testing": 7,
@@ -2428,40 +2425,40 @@
   "tls_rpt": {
    "GCC": {
     "all": {
-     "pass": 151,
-     "fail": 11510,
-     "na": 3129,
-     "unknown": 465,
+     "pass": 152,
+     "fail": 11494,
+     "na": 3127,
+     "unknown": 464,
      "levels": {
-      "missing": 11510,
-      "no-mail": 3129,
-      "dns-broken": 457,
-      "present": 151,
-      "dns-error": 8
+      "missing": 11494,
+      "no-mail": 3127,
+      "dns-error": 9,
+      "dns-broken": 455,
+      "present": 152
      }
     },
     "government": {
      "pass": 76,
-     "fail": 1266,
-     "na": 499,
+     "fail": 1265,
+     "na": 502,
      "unknown": 51,
      "levels": {
-      "missing": 1266,
-      "no-mail": 499,
+      "missing": 1265,
+      "dns-error": 5,
+      "no-mail": 502,
       "present": 76,
-      "dns-broken": 47,
-      "dns-error": 4
+      "dns-broken": 46
      }
     },
     "education": {
      "pass": 22,
-     "fail": 1677,
-     "na": 217,
-     "unknown": 43,
+     "fail": 1674,
+     "na": 219,
+     "unknown": 44,
      "levels": {
-      "missing": 1677,
-      "no-mail": 217,
-      "dns-broken": 43,
+      "missing": 1674,
+      "no-mail": 219,
+      "dns-broken": 44,
       "present": 22
      }
     },
@@ -2477,64 +2474,65 @@
      }
     },
     "business": {
-     "pass": 45,
+     "pass": 46,
      "fail": 4511,
-     "na": 1189,
-     "unknown": 243,
+     "na": 1186,
+     "unknown": 239,
      "levels": {
-      "no-mail": 1189,
+      "no-mail": 1186,
       "missing": 4511,
-      "dns-broken": 239,
-      "dns-error": 4,
-      "present": 45
+      "dns-broken": 236,
+      "present": 46,
+      "dns-error": 3
      }
     },
     "nonprofit": {
      "pass": 3,
-     "fail": 3466,
-     "na": 1068,
-     "unknown": 82,
+     "fail": 3458,
+     "na": 1064,
+     "unknown": 83,
      "levels": {
-      "missing": 3466,
-      "no-mail": 1068,
-      "dns-broken": 82,
+      "missing": 3458,
+      "no-mail": 1064,
+      "dns-broken": 83,
       "present": 3
      }
     },
     "network": {
      "pass": 5,
-     "fail": 406,
+     "fail": 402,
      "na": 135,
-     "unknown": 39,
+     "unknown": 40,
      "levels": {
-      "missing": 406,
+      "missing": 402,
       "no-mail": 135,
       "dns-broken": 39,
-      "present": 5
+      "present": 5,
+      "dns-error": 1
      }
     }
    },
    "KW": {
     "all": {
      "pass": 5,
-     "fail": 1762,
-     "na": 412,
-     "unknown": 83,
+     "fail": 1761,
+     "na": 409,
+     "unknown": 82,
      "levels": {
-      "missing": 1762,
-      "no-mail": 412,
-      "dns-broken": 83,
+      "missing": 1761,
+      "no-mail": 409,
+      "dns-broken": 82,
       "present": 5
      }
     },
     "government": {
      "pass": 0,
      "fail": 123,
-     "na": 18,
+     "na": 17,
      "unknown": 7,
      "levels": {
       "missing": 123,
-      "no-mail": 18,
+      "no-mail": 17,
       "dns-broken": 7
      }
     },
@@ -2559,13 +2557,13 @@
     },
     "business": {
      "pass": 4,
-     "fail": 1434,
-     "na": 372,
-     "unknown": 70,
+     "fail": 1433,
+     "na": 370,
+     "unknown": 69,
      "levels": {
-      "missing": 1434,
-      "no-mail": 372,
-      "dns-broken": 70,
+      "missing": 1433,
+      "no-mail": 370,
+      "dns-broken": 69,
       "present": 4
      }
     },
@@ -2594,39 +2592,39 @@
    "SA": {
     "all": {
      "pass": 21,
-     "fail": 6333,
-     "na": 1519,
-     "unknown": 170,
+     "fail": 6317,
+     "na": 1517,
+     "unknown": 173,
      "levels": {
-      "missing": 6333,
-      "no-mail": 1519,
-      "dns-broken": 163,
-      "present": 21,
-      "dns-error": 7
+      "missing": 6317,
+      "no-mail": 1517,
+      "dns-error": 9,
+      "dns-broken": 164,
+      "present": 21
      }
     },
     "government": {
      "pass": 1,
-     "fail": 350,
+     "fail": 349,
      "na": 38,
      "unknown": 19,
      "levels": {
-      "missing": 350,
-      "dns-broken": 15,
+      "missing": 349,
+      "dns-error": 5,
+      "dns-broken": 14,
       "no-mail": 38,
-      "dns-error": 4,
       "present": 1
      }
     },
     "education": {
      "pass": 4,
-     "fail": 1115,
-     "na": 149,
-     "unknown": 29,
+     "fail": 1114,
+     "na": 150,
+     "unknown": 30,
      "levels": {
-      "missing": 1115,
-      "no-mail": 149,
-      "dns-broken": 29,
+      "missing": 1114,
+      "no-mail": 150,
+      "dns-broken": 30,
       "present": 4
      }
     },
@@ -2643,12 +2641,12 @@
     },
     "business": {
      "pass": 11,
-     "fail": 1050,
-     "na": 163,
+     "fail": 1048,
+     "na": 164,
      "unknown": 10,
      "levels": {
-      "missing": 1050,
-      "no-mail": 163,
+      "missing": 1048,
+      "no-mail": 164,
       "dns-broken": 7,
       "dns-error": 3,
       "present": 11
@@ -2656,37 +2654,38 @@
     },
     "nonprofit": {
      "pass": 1,
-     "fail": 3266,
-     "na": 1030,
-     "unknown": 73,
+     "fail": 3258,
+     "na": 1026,
+     "unknown": 74,
      "levels": {
-      "missing": 3266,
-      "no-mail": 1030,
-      "dns-broken": 73,
+      "missing": 3258,
+      "no-mail": 1026,
+      "dns-broken": 74,
       "present": 1
      }
     },
     "network": {
      "pass": 4,
-     "fail": 371,
+     "fail": 367,
      "na": 118,
-     "unknown": 32,
+     "unknown": 33,
      "levels": {
-      "missing": 371,
+      "missing": 367,
       "no-mail": 118,
       "dns-broken": 32,
-      "present": 4
+      "present": 4,
+      "dns-error": 1
      }
     }
    },
    "AE": {
     "all": {
      "pass": 22,
-     "fail": 843,
+     "fail": 841,
      "na": 291,
      "unknown": 18,
      "levels": {
-      "missing": 843,
+      "missing": 841,
       "no-mail": 291,
       "present": 22,
       "dns-broken": 18
@@ -2706,11 +2705,11 @@
     },
     "education": {
      "pass": 6,
-     "fail": 183,
+     "fail": 182,
      "na": 27,
      "unknown": 4,
      "levels": {
-      "missing": 183,
+      "missing": 182,
       "present": 6,
       "no-mail": 27,
       "dns-broken": 4
@@ -2725,12 +2724,12 @@
     },
     "business": {
      "pass": 1,
-     "fail": 157,
+     "fail": 156,
      "na": 60,
      "unknown": 4,
      "levels": {
       "no-mail": 60,
-      "missing": 157,
+      "missing": 156,
       "dns-broken": 4,
       "present": 1
      }
@@ -2759,37 +2758,36 @@
    "QA": {
     "all": {
      "pass": 13,
-     "fail": 1539,
-     "na": 463,
-     "unknown": 123,
+     "fail": 1543,
+     "na": 467,
+     "unknown": 120,
      "levels": {
-      "missing": 1539,
-      "no-mail": 463,
-      "dns-broken": 122,
-      "dns-error": 1,
+      "missing": 1543,
+      "no-mail": 467,
+      "dns-broken": 120,
       "present": 13
      }
     },
     "government": {
      "pass": 3,
      "fail": 118,
-     "na": 75,
+     "na": 79,
      "unknown": 6,
      "levels": {
       "missing": 118,
       "dns-broken": 6,
-      "no-mail": 75,
+      "no-mail": 79,
       "present": 3
      }
     },
     "education": {
      "pass": 0,
      "fail": 63,
-     "na": 16,
+     "na": 17,
      "unknown": 2,
      "levels": {
       "missing": 63,
-      "no-mail": 16,
+      "no-mail": 17,
       "dns-broken": 2
      }
     },
@@ -2802,14 +2800,13 @@
     },
     "business": {
      "pass": 9,
-     "fail": 1282,
-     "na": 351,
-     "unknown": 110,
+     "fail": 1286,
+     "na": 350,
+     "unknown": 107,
      "levels": {
-      "missing": 1282,
-      "no-mail": 351,
-      "dns-broken": 109,
-      "dns-error": 1,
+      "missing": 1286,
+      "no-mail": 350,
+      "dns-broken": 107,
       "present": 9
      }
     },
@@ -2839,15 +2836,15 @@
    },
    "BH": {
     "all": {
-     "pass": 6,
-     "fail": 477,
+     "pass": 7,
+     "fail": 476,
      "na": 249,
      "unknown": 21,
      "levels": {
       "no-mail": 249,
-      "missing": 477,
+      "missing": 476,
       "dns-broken": 21,
-      "present": 6
+      "present": 7
      }
     },
     "government": {
@@ -2881,14 +2878,14 @@
      "levels": {}
     },
     "business": {
-     "pass": 5,
-     "fail": 288,
+     "pass": 6,
+     "fail": 287,
      "na": 119,
      "unknown": 15,
      "levels": {
       "no-mail": 119,
-      "missing": 288,
-      "present": 5,
+      "missing": 287,
+      "present": 6,
       "dns-broken": 15
      }
     },
@@ -2917,11 +2914,11 @@
     "all": {
      "pass": 84,
      "fail": 556,
-     "na": 195,
+     "na": 194,
      "unknown": 50,
      "levels": {
       "missing": 556,
-      "no-mail": 195,
+      "no-mail": 194,
       "dns-broken": 50,
       "present": 84
      }
@@ -2940,11 +2937,11 @@
     },
     "education": {
      "pass": 11,
-     "fail": 156,
+     "fail": 155,
      "na": 13,
      "unknown": 4,
      "levels": {
-      "missing": 156,
+      "missing": 155,
       "present": 11,
       "no-mail": 13,
       "dns-broken": 4
@@ -2961,12 +2958,12 @@
     },
     "business": {
      "pass": 15,
-     "fail": 300,
-     "na": 124,
+     "fail": 301,
+     "na": 123,
      "unknown": 34,
      "levels": {
-      "missing": 300,
-      "no-mail": 124,
+      "missing": 301,
+      "no-mail": 123,
       "dns-broken": 34,
       "present": 15
      }
@@ -3000,41 +2997,41 @@
   "dnssec": {
    "GCC": {
     "all": {
-     "pass": 400,
-     "fail": 14398,
+     "pass": 403,
+     "fail": 14379,
      "na": 0,
-     "unknown": 457,
+     "unknown": 455,
      "levels": {
-      "chain-unavailable": 4255,
-      "unsigned": 10140,
-      "dns-broken": 457,
-      "validated": 400,
-      "bogus": 3
+      "chain-unavailable": 4260,
+      "unsigned": 10115,
+      "bogus": 4,
+      "dns-broken": 455,
+      "validated": 403
      }
     },
     "government": {
      "pass": 227,
-     "fail": 1618,
+     "fail": 1621,
      "na": 0,
-     "unknown": 47,
+     "unknown": 46,
      "levels": {
-      "chain-unavailable": 1311,
-      "unsigned": 306,
+      "chain-unavailable": 1315,
+      "unsigned": 304,
+      "bogus": 2,
       "validated": 227,
-      "dns-broken": 47,
-      "bogus": 1
+      "dns-broken": 46
      }
     },
     "education": {
-     "pass": 42,
-     "fail": 1874,
+     "pass": 47,
+     "fail": 1868,
      "na": 0,
-     "unknown": 43,
+     "unknown": 44,
      "levels": {
-      "unsigned": 1399,
-      "chain-unavailable": 475,
-      "dns-broken": 43,
-      "validated": 42
+      "unsigned": 1394,
+      "chain-unavailable": 474,
+      "dns-broken": 44,
+      "validated": 47
      }
     },
     "health": {
@@ -3050,63 +3047,63 @@
      }
     },
     "business": {
-     "pass": 77,
-     "fail": 5672,
+     "pass": 76,
+     "fail": 5670,
      "na": 0,
-     "unknown": 239,
+     "unknown": 236,
      "levels": {
-      "unsigned": 3371,
-      "chain-unavailable": 2300,
-      "dns-broken": 239,
-      "validated": 77,
+      "unsigned": 3368,
+      "chain-unavailable": 2301,
+      "dns-broken": 236,
+      "validated": 76,
       "bogus": 1
      }
     },
     "nonprofit": {
      "pass": 28,
-     "fail": 4509,
+     "fail": 4497,
      "na": 0,
-     "unknown": 82,
+     "unknown": 83,
      "levels": {
-      "chain-unavailable": 123,
-      "unsigned": 4385,
-      "dns-broken": 82,
-      "validated": 28,
-      "bogus": 1
+      "chain-unavailable": 124,
+      "unsigned": 4373,
+      "dns-broken": 83,
+      "validated": 28
      }
     },
     "network": {
-     "pass": 17,
-     "fail": 529,
+     "pass": 16,
+     "fail": 527,
      "na": 0,
      "unknown": 39,
      "levels": {
-      "unsigned": 486,
+      "unsigned": 483,
       "chain-unavailable": 43,
       "dns-broken": 39,
-      "validated": 17
+      "validated": 16,
+      "bogus": 1
      }
     }
    },
    "KW": {
     "all": {
      "pass": 7,
-     "fail": 2172,
+     "fail": 2168,
      "na": 0,
-     "unknown": 83,
+     "unknown": 82,
      "levels": {
-      "unsigned": 2172,
-      "dns-broken": 83,
+      "unsigned": 2168,
+      "dns-broken": 82,
       "validated": 7
      }
     },
     "government": {
      "pass": 0,
-     "fail": 141,
+     "fail": 140,
      "na": 0,
      "unknown": 7,
      "levels": {
-      "unsigned": 141,
+      "unsigned": 140,
       "dns-broken": 7
      }
     },
@@ -3129,12 +3126,12 @@
     },
     "business": {
      "pass": 6,
-     "fail": 1804,
+     "fail": 1801,
      "na": 0,
-     "unknown": 70,
+     "unknown": 69,
      "levels": {
-      "unsigned": 1804,
-      "dns-broken": 70,
+      "unsigned": 1801,
+      "dns-broken": 69,
       "validated": 6
      }
     },
@@ -3161,38 +3158,38 @@
    },
    "SA": {
     "all": {
-     "pass": 389,
-     "fail": 7491,
+     "pass": 392,
+     "fail": 7472,
      "na": 0,
-     "unknown": 163,
+     "unknown": 164,
      "levels": {
-      "unsigned": 7489,
-      "dns-broken": 163,
-      "validated": 389,
-      "bogus": 2
+      "unsigned": 7468,
+      "bogus": 4,
+      "dns-broken": 164,
+      "validated": 392
      }
     },
     "government": {
      "pass": 227,
      "fail": 166,
      "na": 0,
-     "unknown": 15,
+     "unknown": 14,
      "levels": {
-      "unsigned": 165,
+      "unsigned": 164,
+      "bogus": 2,
       "validated": 227,
-      "dns-broken": 15,
-      "bogus": 1
+      "dns-broken": 14
      }
     },
     "education": {
-     "pass": 41,
-     "fail": 1227,
+     "pass": 46,
+     "fail": 1222,
      "na": 0,
-     "unknown": 29,
+     "unknown": 30,
      "levels": {
-      "unsigned": 1227,
-      "validated": 41,
-      "dns-broken": 29
+      "unsigned": 1222,
+      "validated": 46,
+      "dns-broken": 30
      }
     },
     "health": {
@@ -3207,48 +3204,49 @@
      }
     },
     "business": {
-     "pass": 69,
+     "pass": 68,
      "fail": 1158,
      "na": 0,
      "unknown": 7,
      "levels": {
       "unsigned": 1157,
       "dns-broken": 7,
-      "validated": 69,
+      "validated": 68,
       "bogus": 1
      }
     },
     "nonprofit": {
      "pass": 26,
-     "fail": 4271,
+     "fail": 4259,
      "na": 0,
-     "unknown": 73,
+     "unknown": 74,
      "levels": {
-      "unsigned": 4271,
-      "dns-broken": 73,
+      "unsigned": 4259,
+      "dns-broken": 74,
       "validated": 26
      }
     },
     "network": {
-     "pass": 17,
-     "fail": 476,
+     "pass": 16,
+     "fail": 474,
      "na": 0,
      "unknown": 32,
      "levels": {
-      "unsigned": 476,
+      "unsigned": 473,
       "dns-broken": 32,
-      "validated": 17
+      "validated": 16,
+      "bogus": 1
      }
     }
    },
    "AE": {
     "all": {
      "pass": 0,
-     "fail": 1156,
+     "fail": 1154,
      "na": 0,
      "unknown": 18,
      "levels": {
-      "chain-unavailable": 1156,
+      "chain-unavailable": 1154,
       "dns-broken": 18
      }
     },
@@ -3264,11 +3262,11 @@
     },
     "education": {
      "pass": 0,
-     "fail": 216,
+     "fail": 215,
      "na": 0,
      "unknown": 4,
      "levels": {
-      "chain-unavailable": 216,
+      "chain-unavailable": 215,
       "dns-broken": 4
      }
     },
@@ -3281,11 +3279,11 @@
     },
     "business": {
      "pass": 0,
-     "fail": 218,
+     "fail": 217,
      "na": 0,
      "unknown": 4,
      "levels": {
-      "chain-unavailable": 218,
+      "chain-unavailable": 217,
       "dns-broken": 4
      }
     },
@@ -3311,32 +3309,31 @@
    "QA": {
     "all": {
      "pass": 0,
-     "fail": 2016,
+     "fail": 2023,
      "na": 0,
-     "unknown": 122,
+     "unknown": 120,
      "levels": {
-      "chain-unavailable": 2015,
-      "dns-broken": 122,
-      "bogus": 1
+      "chain-unavailable": 2023,
+      "dns-broken": 120
      }
     },
     "government": {
      "pass": 0,
-     "fail": 196,
+     "fail": 200,
      "na": 0,
      "unknown": 6,
      "levels": {
-      "chain-unavailable": 196,
+      "chain-unavailable": 200,
       "dns-broken": 6
      }
     },
     "education": {
      "pass": 0,
-     "fail": 79,
+     "fail": 80,
      "na": 0,
      "unknown": 2,
      "levels": {
-      "chain-unavailable": 79,
+      "chain-unavailable": 80,
       "dns-broken": 2
      }
     },
@@ -3349,12 +3346,12 @@
     },
     "business": {
      "pass": 0,
-     "fail": 1643,
+     "fail": 1645,
      "na": 0,
-     "unknown": 109,
+     "unknown": 107,
      "levels": {
-      "chain-unavailable": 1643,
-      "dns-broken": 109
+      "chain-unavailable": 1645,
+      "dns-broken": 107
      }
     },
     "nonprofit": {
@@ -3363,9 +3360,8 @@
      "na": 0,
      "unknown": 2,
      "levels": {
-      "chain-unavailable": 71,
-      "dns-broken": 2,
-      "bogus": 1
+      "chain-unavailable": 72,
+      "dns-broken": 2
      }
     },
     "network": {
@@ -3455,11 +3451,11 @@
    "OM": {
     "all": {
      "pass": 0,
-     "fail": 835,
+     "fail": 834,
      "na": 0,
      "unknown": 50,
      "levels": {
-      "chain-unavailable": 835,
+      "chain-unavailable": 834,
       "dns-broken": 50
      }
     },
@@ -3475,11 +3471,11 @@
     },
     "education": {
      "pass": 0,
-     "fail": 180,
+     "fail": 179,
      "na": 0,
      "unknown": 4,
      "levels": {
-      "chain-unavailable": 180,
+      "chain-unavailable": 179,
       "dns-broken": 4
      }
     },
@@ -3527,37 +3523,37 @@
   "caa": {
    "GCC": {
     "all": {
-     "pass": 280,
-     "fail": 14514,
+     "pass": 279,
+     "fail": 14497,
      "na": 0,
      "unknown": 461,
      "levels": {
-      "none": 14514,
-      "dns-broken": 457,
-      "own": 280,
-      "dns-error": 4
+      "none": 14497,
+      "dns-error": 6,
+      "dns-broken": 455,
+      "own": 279
      }
     },
     "government": {
      "pass": 53,
-     "fail": 1789,
+     "fail": 1791,
      "na": 0,
      "unknown": 50,
      "levels": {
-      "none": 1789,
+      "none": 1791,
+      "dns-error": 4,
       "own": 53,
-      "dns-broken": 47,
-      "dns-error": 3
+      "dns-broken": 46
      }
     },
     "education": {
      "pass": 32,
-     "fail": 1884,
+     "fail": 1883,
      "na": 0,
-     "unknown": 43,
+     "unknown": 44,
      "levels": {
-      "none": 1884,
-      "dns-broken": 43,
+      "none": 1883,
+      "dns-broken": 44,
       "own": 32
      }
     },
@@ -3572,59 +3568,60 @@
      }
     },
     "business": {
-     "pass": 131,
-     "fail": 5617,
+     "pass": 130,
+     "fail": 5615,
      "na": 0,
-     "unknown": 240,
+     "unknown": 237,
      "levels": {
-      "none": 5617,
-      "own": 131,
-      "dns-broken": 239,
+      "none": 5615,
+      "own": 130,
+      "dns-broken": 236,
       "dns-error": 1
      }
     },
     "nonprofit": {
      "pass": 47,
-     "fail": 4490,
+     "fail": 4478,
      "na": 0,
-     "unknown": 82,
+     "unknown": 83,
      "levels": {
-      "none": 4490,
-      "dns-broken": 82,
+      "none": 4478,
+      "dns-broken": 83,
       "own": 47
      }
     },
     "network": {
      "pass": 17,
-     "fail": 529,
+     "fail": 525,
      "na": 0,
-     "unknown": 39,
+     "unknown": 40,
      "levels": {
-      "none": 529,
+      "none": 525,
       "own": 17,
-      "dns-broken": 39
+      "dns-broken": 39,
+      "dns-error": 1
      }
     }
    },
    "KW": {
     "all": {
-     "pass": 57,
-     "fail": 2122,
+     "pass": 56,
+     "fail": 2119,
      "na": 0,
-     "unknown": 83,
+     "unknown": 82,
      "levels": {
-      "none": 2122,
-      "dns-broken": 83,
-      "own": 57
+      "none": 2119,
+      "dns-broken": 82,
+      "own": 56
      }
     },
     "government": {
      "pass": 4,
-     "fail": 137,
+     "fail": 136,
      "na": 0,
      "unknown": 7,
      "levels": {
-      "none": 137,
+      "none": 136,
       "own": 4,
       "dns-broken": 7
      }
@@ -3648,14 +3645,14 @@
      "levels": {}
     },
     "business": {
-     "pass": 50,
-     "fail": 1760,
+     "pass": 49,
+     "fail": 1758,
      "na": 0,
-     "unknown": 70,
+     "unknown": 69,
      "levels": {
-      "none": 1760,
-      "dns-broken": 70,
-      "own": 50
+      "none": 1758,
+      "dns-broken": 69,
+      "own": 49
      }
     },
     "nonprofit": {
@@ -3683,36 +3680,36 @@
    "SA": {
     "all": {
      "pass": 151,
-     "fail": 7725,
+     "fail": 7707,
      "na": 0,
-     "unknown": 167,
+     "unknown": 170,
      "levels": {
-      "none": 7725,
-      "dns-broken": 163,
-      "own": 151,
-      "dns-error": 4
+      "none": 7707,
+      "dns-error": 6,
+      "dns-broken": 164,
+      "own": 151
      }
     },
     "government": {
      "pass": 34,
-     "fail": 356,
+     "fail": 355,
      "na": 0,
      "unknown": 18,
      "levels": {
-      "none": 356,
+      "dns-error": 4,
+      "none": 355,
       "own": 34,
-      "dns-broken": 15,
-      "dns-error": 3
+      "dns-broken": 14
      }
     },
     "education": {
      "pass": 22,
      "fail": 1246,
      "na": 0,
-     "unknown": 29,
+     "unknown": 30,
      "levels": {
       "none": 1246,
-      "dns-broken": 29,
+      "dns-broken": 30,
       "own": 22
      }
     },
@@ -3728,11 +3725,11 @@
     },
     "business": {
      "pass": 37,
-     "fail": 1189,
+     "fail": 1188,
      "na": 0,
      "unknown": 8,
      "levels": {
-      "none": 1189,
+      "none": 1188,
       "own": 37,
       "dns-broken": 7,
       "dns-error": 1
@@ -3740,35 +3737,36 @@
     },
     "nonprofit": {
      "pass": 43,
-     "fail": 4254,
+     "fail": 4242,
      "na": 0,
-     "unknown": 73,
+     "unknown": 74,
      "levels": {
-      "none": 4254,
-      "dns-broken": 73,
+      "none": 4242,
+      "dns-broken": 74,
       "own": 43
      }
     },
     "network": {
      "pass": 15,
-     "fail": 478,
+     "fail": 474,
      "na": 0,
-     "unknown": 32,
+     "unknown": 33,
      "levels": {
-      "none": 478,
+      "none": 474,
       "own": 15,
-      "dns-broken": 32
+      "dns-broken": 32,
+      "dns-error": 1
      }
     }
    },
    "AE": {
     "all": {
      "pass": 19,
-     "fail": 1137,
+     "fail": 1135,
      "na": 0,
      "unknown": 18,
      "levels": {
-      "none": 1137,
+      "none": 1135,
       "own": 19,
       "dns-broken": 18
      }
@@ -3786,11 +3784,11 @@
     },
     "education": {
      "pass": 2,
-     "fail": 214,
+     "fail": 213,
      "na": 0,
      "unknown": 4,
      "levels": {
-      "none": 214,
+      "none": 213,
       "own": 2,
       "dns-broken": 4
      }
@@ -3804,11 +3802,11 @@
     },
     "business": {
      "pass": 4,
-     "fail": 214,
+     "fail": 213,
      "na": 0,
      "unknown": 4,
      "levels": {
-      "none": 214,
+      "none": 213,
       "dns-broken": 4,
       "own": 4
      }
@@ -3836,33 +3834,33 @@
    "QA": {
     "all": {
      "pass": 32,
-     "fail": 1984,
+     "fail": 1991,
      "na": 0,
-     "unknown": 122,
+     "unknown": 120,
      "levels": {
-      "none": 1984,
-      "dns-broken": 122,
+      "none": 1991,
+      "dns-broken": 120,
       "own": 32
      }
     },
     "government": {
      "pass": 3,
-     "fail": 193,
+     "fail": 197,
      "na": 0,
      "unknown": 6,
      "levels": {
-      "none": 193,
+      "none": 197,
       "dns-broken": 6,
       "own": 3
      }
     },
     "education": {
      "pass": 1,
-     "fail": 78,
+     "fail": 79,
      "na": 0,
      "unknown": 2,
      "levels": {
-      "none": 78,
+      "none": 79,
       "dns-broken": 2,
       "own": 1
      }
@@ -3876,12 +3874,12 @@
     },
     "business": {
      "pass": 26,
-     "fail": 1617,
+     "fail": 1619,
      "na": 0,
-     "unknown": 109,
+     "unknown": 107,
      "levels": {
-      "none": 1617,
-      "dns-broken": 109,
+      "none": 1619,
+      "dns-broken": 107,
       "own": 26
      }
     },
@@ -3981,11 +3979,11 @@
    "OM": {
     "all": {
      "pass": 16,
-     "fail": 819,
+     "fail": 818,
      "na": 0,
      "unknown": 50,
      "levels": {
-      "none": 819,
+      "none": 818,
       "dns-broken": 50,
       "own": 16
      }
@@ -4002,11 +4000,11 @@
     },
     "education": {
      "pass": 4,
-     "fail": 176,
+     "fail": 175,
      "na": 0,
      "unknown": 4,
      "levels": {
-      "none": 176,
+      "none": 175,
       "dns-broken": 4,
       "own": 4
      }
@@ -4057,123 +4055,124 @@
   "https": {
    "GCC": {
     "all": {
-     "pass": 11463,
-     "fail": 1266,
-     "na": 1074,
-     "unknown": 1452,
+     "pass": 11362,
+     "fail": 1240,
+     "na": 1076,
+     "unknown": 1559,
      "levels": {
-      "handshake-failed": 397,
-      "valid": 11332,
-      "no-web": 1074,
-      "expired": 275,
-      "no-https": 41,
-      "unreachable": 995,
-      "name-mismatch": 531,
-      "self-signed": 22,
-      "dns-broken": 457,
-      "valid-incomplete-chain": 131
+      "handshake-failed": 401,
+      "valid": 11235,
+      "no-web": 1076,
+      "expired": 259,
+      "no-https": 42,
+      "unreachable": 1104,
+      "name-mismatch": 518,
+      "self-signed": 19,
+      "dns-broken": 455,
+      "valid-incomplete-chain": 127,
+      "untrusted": 1
      }
     },
     "government": {
-     "pass": 853,
-     "fail": 193,
-     "na": 324,
-     "unknown": 522,
+     "pass": 820,
+     "fail": 188,
+     "na": 328,
+     "unknown": 558,
      "levels": {
-      "handshake-failed": 86,
-      "no-web": 324,
-      "valid": 788,
-      "unreachable": 475,
-      "expired": 32,
-      "name-mismatch": 66,
-      "valid-incomplete-chain": 65,
-      "dns-broken": 47,
-      "no-https": 9
+      "handshake-failed": 83,
+      "no-web": 328,
+      "valid": 759,
+      "unreachable": 512,
+      "expired": 31,
+      "name-mismatch": 63,
+      "valid-incomplete-chain": 61,
+      "dns-broken": 46,
+      "no-https": 10,
+      "untrusted": 1
      }
     },
     "education": {
-     "pass": 1539,
-     "fail": 163,
-     "na": 124,
-     "unknown": 133,
+     "pass": 1532,
+     "fail": 161,
+     "na": 125,
+     "unknown": 141,
      "levels": {
-      "valid": 1516,
-      "unreachable": 90,
-      "handshake-failed": 53,
+      "valid": 1509,
+      "unreachable": 97,
+      "handshake-failed": 54,
       "name-mismatch": 62,
       "valid-incomplete-chain": 23,
-      "no-web": 124,
-      "dns-broken": 43,
-      "self-signed": 8,
-      "expired": 39,
+      "no-web": 125,
+      "dns-broken": 44,
+      "self-signed": 7,
+      "expired": 37,
       "no-https": 1
      }
     },
     "health": {
-     "pass": 155,
-     "fail": 15,
+     "pass": 151,
+     "fail": 13,
      "na": 15,
-     "unknown": 27,
+     "unknown": 33,
      "levels": {
       "no-web": 15,
-      "valid": 154,
+      "unreachable": 26,
+      "valid": 151,
       "dns-broken": 7,
-      "handshake-failed": 6,
+      "handshake-failed": 5,
       "name-mismatch": 3,
-      "expired": 6,
-      "unreachable": 20,
-      "valid-incomplete-chain": 1
+      "expired": 5
      }
     },
     "business": {
-     "pass": 4265,
-     "fail": 721,
-     "na": 452,
-     "unknown": 550,
+     "pass": 4226,
+     "fail": 714,
+     "na": 453,
+     "unknown": 589,
      "levels": {
-      "no-web": 452,
-      "handshake-failed": 221,
-      "valid": 4235,
-      "expired": 153,
+      "no-web": 453,
+      "valid": 4194,
+      "expired": 141,
       "no-https": 29,
-      "name-mismatch": 310,
-      "unreachable": 311,
-      "self-signed": 8,
-      "dns-broken": 239,
-      "valid-incomplete-chain": 30
+      "name-mismatch": 311,
+      "unreachable": 353,
+      "handshake-failed": 227,
+      "self-signed": 6,
+      "dns-broken": 236,
+      "valid-incomplete-chain": 32
      }
     },
     "nonprofit": {
-     "pass": 4276,
-     "fail": 127,
-     "na": 82,
-     "unknown": 134,
+     "pass": 4257,
+     "fail": 119,
+     "na": 77,
+     "unknown": 155,
      "levels": {
-      "valid": 4266,
-      "unreachable": 52,
-      "handshake-failed": 23,
-      "dns-broken": 82,
-      "name-mismatch": 62,
-      "expired": 37,
-      "no-web": 82,
+      "valid": 4248,
+      "unreachable": 72,
+      "dns-broken": 83,
+      "name-mismatch": 53,
+      "expired": 38,
+      "no-web": 77,
       "no-https": 2,
-      "valid-incomplete-chain": 10,
+      "valid-incomplete-chain": 9,
+      "handshake-failed": 23,
       "self-signed": 3
      }
     },
     "network": {
-     "pass": 375,
-     "fail": 47,
-     "na": 77,
-     "unknown": 86,
+     "pass": 376,
+     "fail": 45,
+     "na": 78,
+     "unknown": 83,
      "levels": {
-      "valid": 373,
-      "no-web": 77,
-      "name-mismatch": 28,
+      "valid": 374,
+      "handshake-failed": 9,
+      "no-web": 78,
+      "name-mismatch": 26,
       "dns-broken": 39,
-      "unreachable": 47,
-      "handshake-failed": 8,
-      "expired": 8,
+      "unreachable": 44,
+      "expired": 7,
       "self-signed": 3,
       "valid-incomplete-chain": 2
      }
@@ -4181,52 +4180,52 @@
    },
    "KW": {
     "all": {
-     "pass": 1671,
-     "fail": 246,
+     "pass": 1655,
+     "fail": 244,
      "na": 140,
-     "unknown": 205,
+     "unknown": 218,
      "levels": {
-      "valid": 1657,
-      "expired": 63,
-      "name-mismatch": 99,
-      "unreachable": 122,
+      "valid": 1639,
+      "expired": 58,
+      "name-mismatch": 97,
+      "unreachable": 136,
       "no-web": 140,
-      "valid-incomplete-chain": 14,
-      "handshake-failed": 76,
+      "valid-incomplete-chain": 16,
+      "dns-broken": 82,
+      "handshake-failed": 83,
       "no-https": 5,
-      "dns-broken": 83,
-      "self-signed": 3
+      "self-signed": 1
      }
     },
     "government": {
-     "pass": 71,
-     "fail": 18,
-     "na": 15,
-     "unknown": 44,
+     "pass": 69,
+     "fail": 19,
+     "na": 14,
+     "unknown": 45,
      "levels": {
-      "valid": 66,
-      "no-web": 15,
-      "unreachable": 37,
+      "valid": 64,
+      "unreachable": 38,
       "valid-incomplete-chain": 5,
-      "handshake-failed": 8,
+      "handshake-failed": 9,
       "name-mismatch": 7,
+      "no-web": 14,
       "dns-broken": 7,
       "expired": 3
      }
     },
     "education": {
-     "pass": 97,
+     "pass": 95,
      "fail": 14,
      "na": 3,
-     "unknown": 9,
+     "unknown": 11,
      "levels": {
-      "valid": 93,
+      "valid": 91,
       "valid-incomplete-chain": 4,
       "handshake-failed": 8,
-      "unreachable": 8,
+      "unreachable": 10,
+      "expired": 3,
       "no-web": 3,
       "name-mismatch": 3,
-      "expired": 3,
       "dns-broken": 1
      }
     },
@@ -4238,35 +4237,35 @@
      "levels": {}
     },
     "business": {
-     "pass": 1419,
-     "fail": 205,
-     "na": 116,
-     "unknown": 140,
+     "pass": 1405,
+     "fail": 203,
+     "na": 117,
+     "unknown": 151,
      "levels": {
-      "valid": 1414,
-      "expired": 55,
-      "name-mismatch": 83,
-      "unreachable": 70,
-      "no-web": 116,
-      "handshake-failed": 60,
+      "valid": 1398,
+      "expired": 50,
+      "name-mismatch": 82,
+      "unreachable": 82,
+      "no-web": 117,
+      "dns-broken": 69,
+      "handshake-failed": 66,
       "no-https": 4,
-      "dns-broken": 70,
-      "valid-incomplete-chain": 5,
-      "self-signed": 3
+      "valid-incomplete-chain": 7,
+      "self-signed": 1
      }
     },
     "nonprofit": {
-     "pass": 79,
-     "fail": 8,
+     "pass": 81,
+     "fail": 7,
      "na": 4,
-     "unknown": 10,
+     "unknown": 9,
      "levels": {
-      "valid": 79,
+      "valid": 81,
       "dns-broken": 5,
       "no-https": 1,
-      "name-mismatch": 6,
+      "name-mismatch": 5,
       "no-web": 4,
-      "unreachable": 5,
+      "unreachable": 4,
       "expired": 1
      }
     },
@@ -4285,121 +4284,119 @@
    },
    "SA": {
     "all": {
-     "pass": 6794,
-     "fail": 414,
-     "na": 339,
-     "unknown": 496,
+     "pass": 6731,
+     "fail": 403,
+     "na": 336,
+     "unknown": 558,
      "levels": {
-      "valid": 6756,
-      "handshake-failed": 120,
-      "no-web": 339,
-      "unreachable": 333,
-      "name-mismatch": 174,
-      "expired": 104,
-      "dns-broken": 163,
+      "valid": 6696,
+      "handshake-failed": 123,
+      "no-web": 336,
+      "unreachable": 394,
+      "name-mismatch": 163,
+      "expired": 100,
+      "dns-broken": 164,
       "self-signed": 11,
-      "no-https": 5,
-      "valid-incomplete-chain": 38
+      "no-https": 6,
+      "valid-incomplete-chain": 35
      }
     },
     "government": {
-     "pass": 180,
-     "fail": 17,
-     "na": 53,
-     "unknown": 158,
+     "pass": 158,
+     "fail": 18,
+     "na": 54,
+     "unknown": 177,
      "levels": {
-      "no-web": 53,
-      "unreachable": 143,
-      "valid": 167,
-      "valid-incomplete-chain": 13,
-      "dns-broken": 15,
-      "handshake-failed": 7,
+      "no-web": 54,
+      "unreachable": 163,
+      "valid": 147,
+      "valid-incomplete-chain": 11,
+      "dns-broken": 14,
+      "handshake-failed": 8,
       "name-mismatch": 7,
-      "expired": 1,
-      "no-https": 2
+      "no-https": 3
      }
     },
     "education": {
-     "pass": 1045,
-     "fail": 102,
+     "pass": 1042,
+     "fail": 103,
      "na": 76,
-     "unknown": 74,
+     "unknown": 77,
      "levels": {
-      "valid": 1042,
-      "handshake-failed": 33,
+      "valid": 1039,
+      "handshake-failed": 36,
       "name-mismatch": 40,
       "no-web": 76,
       "self-signed": 5,
-      "expired": 23,
-      "dns-broken": 29,
-      "unreachable": 45,
+      "expired": 21,
+      "dns-broken": 30,
+      "unreachable": 47,
       "valid-incomplete-chain": 3,
       "no-https": 1
      }
     },
     "health": {
-     "pass": 152,
-     "fail": 15,
+     "pass": 148,
+     "fail": 13,
      "na": 15,
-     "unknown": 27,
+     "unknown": 33,
      "levels": {
       "no-web": 15,
-      "valid": 151,
+      "unreachable": 26,
+      "valid": 148,
       "dns-broken": 7,
-      "handshake-failed": 6,
+      "handshake-failed": 5,
       "name-mismatch": 3,
-      "expired": 6,
-      "unreachable": 20,
-      "valid-incomplete-chain": 1
+      "expired": 5
      }
     },
     "business": {
-     "pass": 969,
-     "fail": 139,
-     "na": 64,
-     "unknown": 62,
+     "pass": 959,
+     "fail": 135,
+     "na": 63,
+     "unknown": 76,
      "levels": {
-      "handshake-failed": 45,
-      "valid": 953,
-      "no-web": 64,
-      "expired": 39,
-      "name-mismatch": 52,
+      "valid": 942,
+      "no-web": 63,
+      "expired": 37,
+      "name-mismatch": 51,
+      "handshake-failed": 44,
       "dns-broken": 7,
       "no-https": 2,
-      "unreachable": 55,
-      "valid-incomplete-chain": 16,
+      "unreachable": 69,
+      "valid-incomplete-chain": 17,
       "self-signed": 1
      }
     },
     "nonprofit": {
-     "pass": 4093,
-     "fail": 103,
-     "na": 65,
-     "unknown": 109,
+     "pass": 4069,
+     "fail": 97,
+     "na": 61,
+     "unknown": 132,
      "levels": {
-      "valid": 4090,
-      "unreachable": 36,
+      "valid": 4067,
+      "unreachable": 58,
+      "dns-broken": 74,
+      "name-mismatch": 40,
+      "expired": 33,
+      "no-web": 61,
       "handshake-failed": 22,
-      "dns-broken": 73,
-      "name-mismatch": 48,
-      "expired": 31,
-      "no-web": 65,
       "self-signed": 2,
-      "valid-incomplete-chain": 3
+      "valid-incomplete-chain": 2
      }
     },
     "network": {
      "pass": 355,
-     "fail": 38,
-     "na": 66,
-     "unknown": 66,
+     "fail": 37,
+     "na": 67,
+     "unknown": 63,
      "levels": {
       "valid": 353,
-      "no-web": 66,
-      "name-mismatch": 24,
+      "handshake-failed": 8,
+      "no-web": 67,
+      "name-mismatch": 22,
       "dns-broken": 32,
-      "handshake-failed": 7,
-      "unreachable": 34,
+      "unreachable": 31,
       "self-signed": 3,
       "expired": 4,
       "valid-incomplete-chain": 2
@@ -4408,43 +4405,43 @@
    },
    "AE": {
     "all": {
-     "pass": 673,
-     "fail": 145,
+     "pass": 664,
+     "fail": 137,
      "na": 182,
-     "unknown": 174,
+     "unknown": 189,
      "levels": {
-      "handshake-failed": 83,
-      "unreachable": 156,
-      "valid": 653,
-      "expired": 20,
+      "handshake-failed": 77,
+      "unreachable": 171,
+      "valid": 645,
       "no-web": 182,
       "name-mismatch": 31,
-      "valid-incomplete-chain": 20,
+      "expired": 18,
+      "valid-incomplete-chain": 19,
       "dns-broken": 18,
       "no-https": 10,
       "self-signed": 1
      }
     },
     "government": {
-     "pass": 331,
-     "fail": 93,
+     "pass": 323,
+     "fail": 87,
      "na": 128,
-     "unknown": 141,
+     "unknown": 155,
      "levels": {
-      "handshake-failed": 58,
-      "unreachable": 131,
-      "expired": 13,
+      "handshake-failed": 54,
+      "unreachable": 145,
+      "valid": 307,
       "no-web": 128,
-      "valid": 314,
-      "name-mismatch": 15,
-      "valid-incomplete-chain": 17,
+      "expired": 12,
+      "name-mismatch": 14,
+      "valid-incomplete-chain": 16,
       "no-https": 7,
       "dns-broken": 10
      }
     },
     "education": {
      "pass": 157,
-     "fail": 18,
+     "fail": 17,
      "na": 26,
      "unknown": 19,
      "levels": {
@@ -4454,7 +4451,7 @@
       "no-web": 26,
       "expired": 4,
       "valid-incomplete-chain": 3,
-      "handshake-failed": 7,
+      "handshake-failed": 6,
       "dns-broken": 4,
       "self-signed": 1
      }
@@ -4467,18 +4464,18 @@
      "levels": {}
     },
     "business": {
-     "pass": 159,
-     "fail": 29,
+     "pass": 158,
+     "fail": 28,
      "na": 22,
-     "unknown": 12,
+     "unknown": 13,
      "levels": {
-      "valid": 159,
+      "valid": 158,
       "no-web": 22,
       "dns-broken": 4,
-      "handshake-failed": 16,
-      "name-mismatch": 8,
-      "expired": 3,
-      "unreachable": 8,
+      "handshake-failed": 15,
+      "name-mismatch": 9,
+      "expired": 2,
+      "unreachable": 9,
       "no-https": 2
      }
     },
@@ -4510,53 +4507,54 @@
    },
    "QA": {
     "all": {
-     "pass": 1382,
-     "fail": 280,
-     "na": 178,
-     "unknown": 298,
+     "pass": 1377,
+     "fail": 273,
+     "na": 182,
+     "unknown": 311,
      "levels": {
-      "valid": 1350,
-      "name-mismatch": 144,
-      "no-web": 178,
+      "valid": 1345,
+      "name-mismatch": 145,
+      "no-web": 182,
+      "handshake-failed": 64,
       "no-https": 20,
       "valid-incomplete-chain": 32,
-      "handshake-failed": 66,
-      "dns-broken": 122,
-      "unreachable": 176,
-      "expired": 47,
-      "self-signed": 3
+      "dns-broken": 120,
+      "unreachable": 191,
+      "expired": 40,
+      "self-signed": 3,
+      "untrusted": 1
      }
     },
     "government": {
      "pass": 80,
-     "fail": 18,
-     "na": 42,
-     "unknown": 62,
+     "fail": 17,
+     "na": 46,
+     "unknown": 63,
      "levels": {
-      "valid": 65,
-      "no-web": 42,
+      "valid": 64,
+      "no-web": 46,
       "dns-broken": 6,
-      "unreachable": 56,
-      "name-mismatch": 11,
-      "handshake-failed": 6,
-      "valid-incomplete-chain": 15,
+      "unreachable": 57,
+      "name-mismatch": 10,
+      "valid-incomplete-chain": 16,
+      "handshake-failed": 5,
+      "untrusted": 1,
       "expired": 1
      }
     },
     "education": {
-     "pass": 65,
-     "fail": 5,
-     "na": 1,
-     "unknown": 10,
+     "pass": 64,
+     "fail": 4,
+     "na": 2,
+     "unknown": 12,
      "levels": {
       "valid": 58,
-      "valid-incomplete-chain": 7,
-      "unreachable": 8,
+      "valid-incomplete-chain": 6,
+      "unreachable": 10,
       "name-mismatch": 3,
       "dns-broken": 2,
-      "no-web": 1,
-      "expired": 1,
-      "handshake-failed": 1
+      "no-web": 2,
+      "expired": 1
      }
     },
     "health": {
@@ -4567,49 +4565,49 @@
      "levels": {}
     },
     "business": {
-     "pass": 1183,
-     "fail": 240,
-     "na": 125,
-     "unknown": 204,
+     "pass": 1176,
+     "fail": 237,
+     "na": 124,
+     "unknown": 215,
      "levels": {
-      "valid": 1178,
-      "name-mismatch": 121,
-      "no-web": 125,
-      "no-https": 20,
+      "valid": 1171,
+      "name-mismatch": 123,
+      "no-web": 124,
       "handshake-failed": 59,
-      "dns-broken": 109,
-      "unreachable": 95,
+      "no-https": 20,
+      "dns-broken": 107,
+      "unreachable": 108,
       "valid-incomplete-chain": 5,
-      "expired": 38,
+      "expired": 33,
       "self-signed": 2
      }
     },
     "nonprofit": {
-     "pass": 47,
-     "fail": 10,
+     "pass": 49,
+     "fail": 9,
      "na": 7,
-     "unknown": 10,
+     "unknown": 9,
      "levels": {
-      "valid": 42,
+      "valid": 44,
       "valid-incomplete-chain": 5,
-      "unreachable": 8,
+      "unreachable": 7,
       "dns-broken": 2,
-      "expired": 4,
+      "expired": 3,
       "name-mismatch": 5,
       "no-web": 7,
       "self-signed": 1
      }
     },
     "network": {
-     "pass": 7,
-     "fail": 7,
+     "pass": 8,
+     "fail": 6,
      "na": 3,
      "unknown": 12,
      "levels": {
       "unreachable": 9,
-      "expired": 3,
+      "expired": 2,
       "no-web": 3,
-      "valid": 7,
+      "valid": 8,
       "dns-broken": 3,
       "name-mismatch": 4
      }
@@ -4617,49 +4615,49 @@
    },
    "BH": {
     "all": {
-     "pass": 409,
-     "fail": 75,
+     "pass": 402,
+     "fail": 78,
      "na": 101,
-     "unknown": 168,
+     "unknown": 172,
      "levels": {
       "no-web": 101,
-      "valid": 405,
-      "unreachable": 147,
+      "valid": 399,
+      "unreachable": 151,
       "name-mismatch": 32,
       "dns-broken": 21,
-      "expired": 13,
-      "handshake-failed": 27,
-      "self-signed": 3,
-      "valid-incomplete-chain": 4
+      "expired": 15,
+      "handshake-failed": 29,
+      "self-signed": 2,
+      "valid-incomplete-chain": 3
      }
     },
     "government": {
-     "pass": 86,
-     "fail": 19,
+     "pass": 84,
+     "fail": 20,
      "na": 56,
-     "unknown": 89,
+     "unknown": 90,
      "levels": {
-      "unreachable": 88,
-      "valid": 83,
+      "unreachable": 89,
+      "valid": 82,
       "no-web": 56,
       "dns-broken": 1,
-      "name-mismatch": 13,
+      "name-mismatch": 12,
       "handshake-failed": 3,
-      "expired": 3,
-      "valid-incomplete-chain": 3
+      "expired": 5,
+      "valid-incomplete-chain": 2
      }
     },
     "education": {
      "pass": 41,
-     "fail": 2,
+     "fail": 1,
      "na": 4,
-     "unknown": 7,
+     "unknown": 8,
      "levels": {
-      "unreachable": 4,
+      "unreachable": 5,
       "valid": 41,
       "dns-broken": 3,
       "no-web": 4,
-      "self-signed": 2
+      "self-signed": 1
      }
     },
     "health": {
@@ -4670,17 +4668,17 @@
      "levels": {}
     },
     "business": {
-     "pass": 267,
-     "fail": 54,
+     "pass": 262,
+     "fail": 57,
      "na": 39,
-     "unknown": 67,
+     "unknown": 69,
      "levels": {
       "no-web": 39,
-      "valid": 266,
-      "unreachable": 52,
-      "name-mismatch": 19,
+      "valid": 261,
+      "unreachable": 54,
+      "name-mismatch": 20,
       "expired": 10,
-      "handshake-failed": 24,
+      "handshake-failed": 26,
       "dns-broken": 15,
       "self-signed": 1,
       "valid-incomplete-chain": 1
@@ -4710,52 +4708,52 @@
    },
    "OM": {
     "all": {
-     "pass": 534,
-     "fail": 106,
-     "na": 134,
+     "pass": 533,
+     "fail": 105,
+     "na": 135,
      "unknown": 111,
      "levels": {
       "valid": 511,
       "no-https": 1,
       "self-signed": 1,
       "unreachable": 61,
-      "no-web": 134,
+      "no-web": 135,
       "dns-broken": 50,
-      "name-mismatch": 51,
+      "name-mismatch": 50,
       "expired": 28,
       "handshake-failed": 25,
-      "valid-incomplete-chain": 23
+      "valid-incomplete-chain": 22
      }
     },
     "government": {
-     "pass": 105,
-     "fail": 28,
+     "pass": 106,
+     "fail": 27,
      "na": 30,
      "unknown": 28,
      "levels": {
-      "valid": 93,
+      "valid": 95,
       "name-mismatch": 13,
-      "expired": 11,
-      "valid-incomplete-chain": 12,
+      "expired": 10,
+      "valid-incomplete-chain": 11,
+      "unreachable": 20,
       "dns-broken": 8,
       "no-web": 30,
-      "unreachable": 20,
       "handshake-failed": 4
      }
     },
     "education": {
-     "pass": 134,
+     "pass": 133,
      "fail": 22,
      "na": 14,
      "unknown": 14,
      "levels": {
       "unreachable": 10,
-      "valid": 128,
+      "valid": 126,
       "expired": 8,
       "no-web": 14,
       "dns-broken": 4,
       "name-mismatch": 10,
-      "valid-incomplete-chain": 6,
+      "valid-incomplete-chain": 7,
       "handshake-failed": 4
      }
     },
@@ -4769,33 +4767,33 @@
      }
     },
     "business": {
-     "pass": 268,
+     "pass": 266,
      "fail": 54,
-     "na": 86,
+     "na": 88,
      "unknown": 65,
      "levels": {
-      "valid": 265,
+      "valid": 264,
       "no-https": 1,
       "self-signed": 1,
-      "no-web": 86,
+      "no-web": 88,
       "dns-broken": 34,
-      "name-mismatch": 27,
+      "name-mismatch": 26,
       "handshake-failed": 17,
       "unreachable": 31,
-      "expired": 8,
-      "valid-incomplete-chain": 3
+      "expired": 9,
+      "valid-incomplete-chain": 2
      }
     },
     "nonprofit": {
-     "pass": 21,
+     "pass": 22,
      "fail": 2,
-     "na": 2,
+     "na": 1,
      "unknown": 1,
      "levels": {
-      "valid": 19,
-      "no-web": 2,
+      "valid": 20,
       "expired": 1,
       "dns-broken": 1,
+      "no-web": 1,
       "valid-incomplete-chain": 2,
       "name-mismatch": 1
      }
@@ -4816,112 +4814,112 @@
   "redirect": {
    "GCC": {
     "all": {
-     "pass": 9692,
-     "fail": 2468,
-     "na": 1074,
-     "unknown": 2021,
+     "pass": 9581,
+     "fail": 2472,
+     "na": 1076,
+     "unknown": 2108,
      "levels": {
-      "redirects-https": 9635,
-      "no-web": 1074,
-      "serves-http": 2192,
-      "unreachable": 997,
-      "redirects-http": 276,
-      "http-error": 567,
-      "dns-broken": 457,
-      "closed": 57
+      "redirects-https": 9526,
+      "no-web": 1076,
+      "serves-http": 2209,
+      "unreachable": 1110,
+      "redirects-http": 263,
+      "http-error": 543,
+      "dns-broken": 455,
+      "closed": 55
      }
     },
     "government": {
-     "pass": 629,
-     "fail": 168,
-     "na": 324,
-     "unknown": 771,
+     "pass": 603,
+     "fail": 162,
+     "na": 328,
+     "unknown": 801,
      "levels": {
-      "redirects-https": 594,
-      "no-web": 324,
-      "unreachable": 476,
-      "http-error": 248,
-      "serves-http": 153,
+      "redirects-https": 568,
+      "no-web": 328,
+      "unreachable": 517,
+      "http-error": 238,
+      "serves-http": 149,
       "closed": 35,
-      "dns-broken": 47,
-      "redirects-http": 15
+      "dns-broken": 46,
+      "redirects-http": 13
      }
     },
     "education": {
-     "pass": 1287,
-     "fail": 343,
-     "na": 124,
-     "unknown": 205,
+     "pass": 1275,
+     "fail": 351,
+     "na": 125,
+     "unknown": 208,
      "levels": {
-      "redirects-https": 1281,
-      "serves-http": 304,
-      "unreachable": 90,
-      "http-error": 72,
-      "no-web": 124,
-      "dns-broken": 43,
-      "redirects-http": 39,
-      "closed": 6
+      "redirects-https": 1270,
+      "serves-http": 313,
+      "unreachable": 97,
+      "http-error": 67,
+      "no-web": 125,
+      "dns-broken": 44,
+      "redirects-http": 38,
+      "closed": 5
      }
     },
     "health": {
-     "pass": 120,
-     "fail": 40,
+     "pass": 122,
+     "fail": 38,
      "na": 15,
      "unknown": 37,
      "levels": {
       "no-web": 15,
-      "http-error": 10,
-      "redirects-https": 120,
+      "unreachable": 26,
+      "redirects-https": 122,
       "dns-broken": 7,
-      "serves-http": 37,
-      "redirects-http": 3,
-      "unreachable": 20
+      "serves-http": 35,
+      "http-error": 4,
+      "redirects-http": 3
      }
     },
     "business": {
-     "pass": 3656,
+     "pass": 3611,
      "fail": 1149,
-     "na": 452,
-     "unknown": 731,
+     "na": 453,
+     "unknown": 769,
      "levels": {
-      "no-web": 452,
-      "serves-http": 1010,
-      "redirects-https": 3643,
-      "unreachable": 312,
-      "redirects-http": 139,
-      "http-error": 180,
-      "dns-broken": 239,
+      "no-web": 453,
+      "serves-http": 1015,
+      "redirects-https": 3598,
+      "unreachable": 354,
+      "redirects-http": 134,
+      "http-error": 179,
+      "dns-broken": 236,
       "closed": 13
      }
     },
     "nonprofit": {
-     "pass": 3710,
-     "fail": 646,
-     "na": 82,
-     "unknown": 181,
+     "pass": 3681,
+     "fail": 650,
+     "na": 77,
+     "unknown": 200,
      "levels": {
-      "redirects-https": 3708,
-      "unreachable": 52,
-      "serves-http": 580,
-      "redirects-http": 66,
-      "dns-broken": 82,
-      "http-error": 47,
-      "closed": 2,
-      "no-web": 82
+      "redirects-https": 3680,
+      "unreachable": 72,
+      "serves-http": 590,
+      "redirects-http": 60,
+      "dns-broken": 83,
+      "http-error": 45,
+      "no-web": 77,
+      "closed": 1
      }
     },
     "network": {
-     "pass": 290,
+     "pass": 289,
      "fail": 122,
-     "na": 77,
-     "unknown": 96,
+     "na": 78,
+     "unknown": 93,
      "levels": {
-      "serves-http": 108,
-      "redirects-https": 289,
-      "no-web": 77,
-      "redirects-http": 14,
+      "serves-http": 107,
+      "redirects-https": 288,
+      "no-web": 78,
+      "redirects-http": 15,
       "dns-broken": 39,
-      "unreachable": 47,
+      "unreachable": 44,
       "http-error": 10,
       "closed": 1
      }
@@ -4929,47 +4927,47 @@
    },
    "KW": {
     "all": {
-     "pass": 1404,
-     "fail": 433,
+     "pass": 1391,
+     "fail": 432,
      "na": 140,
-     "unknown": 285,
+     "unknown": 294,
      "levels": {
-      "redirects-https": 1397,
-      "serves-http": 367,
-      "http-error": 79,
-      "redirects-http": 66,
-      "unreachable": 123,
+      "redirects-https": 1384,
+      "serves-http": 377,
+      "http-error": 76,
+      "redirects-http": 55,
+      "unreachable": 136,
       "no-web": 140,
-      "dns-broken": 83,
+      "dns-broken": 82,
       "closed": 7
      }
     },
     "government": {
-     "pass": 60,
+     "pass": 59,
      "fail": 16,
-     "na": 15,
-     "unknown": 57,
+     "na": 14,
+     "unknown": 58,
      "levels": {
       "http-error": 13,
-      "no-web": 15,
-      "redirects-https": 58,
-      "unreachable": 37,
+      "redirects-https": 57,
+      "unreachable": 38,
       "serves-http": 14,
+      "no-web": 14,
       "dns-broken": 7,
       "redirects-http": 2,
       "closed": 2
      }
     },
     "education": {
-     "pass": 80,
-     "fail": 23,
+     "pass": 78,
+     "fail": 24,
      "na": 3,
-     "unknown": 17,
+     "unknown": 18,
      "levels": {
-      "redirects-https": 79,
-      "serves-http": 21,
-      "unreachable": 8,
-      "http-error": 8,
+      "redirects-https": 77,
+      "serves-http": 22,
+      "unreachable": 10,
+      "http-error": 7,
       "no-web": 3,
       "redirects-http": 2,
       "dns-broken": 1,
@@ -4984,34 +4982,34 @@
      "levels": {}
     },
     "business": {
-     "pass": 1208,
-     "fail": 363,
-     "na": 116,
-     "unknown": 193,
+     "pass": 1196,
+     "fail": 362,
+     "na": 117,
+     "unknown": 201,
      "levels": {
-      "redirects-https": 1204,
-      "serves-http": 310,
-      "http-error": 52,
-      "redirects-http": 53,
-      "unreachable": 71,
-      "no-web": 116,
-      "dns-broken": 70,
+      "redirects-https": 1192,
+      "serves-http": 319,
+      "http-error": 50,
+      "redirects-http": 43,
+      "unreachable": 82,
+      "no-web": 117,
+      "dns-broken": 69,
       "closed": 4
      }
     },
     "nonprofit": {
-     "pass": 52,
-     "fail": 30,
+     "pass": 54,
+     "fail": 29,
      "na": 4,
-     "unknown": 15,
+     "unknown": 14,
      "levels": {
       "serves-http": 21,
-      "redirects-http": 9,
+      "redirects-http": 8,
       "dns-broken": 5,
-      "redirects-https": 52,
+      "redirects-https": 54,
       "no-web": 4,
       "http-error": 5,
-      "unreachable": 5
+      "unreachable": 4
      }
     },
     "network": {
@@ -5030,112 +5028,112 @@
    },
    "SA": {
     "all": {
-     "pass": 5771,
-     "fail": 1228,
-     "na": 339,
-     "unknown": 705,
+     "pass": 5712,
+     "fail": 1231,
+     "na": 336,
+     "unknown": 749,
      "levels": {
-      "redirects-https": 5756,
-      "serves-http": 1108,
-      "no-web": 339,
-      "unreachable": 333,
-      "redirects-http": 120,
-      "http-error": 209,
-      "dns-broken": 163,
-      "closed": 15
+      "redirects-https": 5698,
+      "serves-http": 1115,
+      "no-web": 336,
+      "unreachable": 397,
+      "http-error": 188,
+      "dns-broken": 164,
+      "redirects-http": 116,
+      "closed": 14
      }
     },
     "government": {
-     "pass": 116,
-     "fail": 18,
-     "na": 53,
-     "unknown": 221,
+     "pass": 102,
+     "fail": 17,
+     "na": 54,
+     "unknown": 234,
      "levels": {
-      "no-web": 53,
-      "unreachable": 143,
-      "redirects-https": 111,
-      "serves-http": 17,
-      "dns-broken": 15,
-      "http-error": 63,
-      "closed": 5,
+      "no-web": 54,
+      "unreachable": 166,
+      "redirects-https": 96,
+      "serves-http": 16,
+      "dns-broken": 14,
+      "closed": 6,
+      "http-error": 54,
       "redirects-http": 1
      }
     },
     "education": {
-     "pass": 860,
-     "fail": 258,
+     "pass": 854,
+     "fail": 264,
      "na": 76,
-     "unknown": 103,
+     "unknown": 104,
      "levels": {
-      "redirects-https": 858,
-      "serves-http": 229,
+      "redirects-https": 853,
+      "serves-http": 236,
       "no-web": 76,
-      "http-error": 29,
-      "dns-broken": 29,
-      "unreachable": 45,
-      "redirects-http": 29,
-      "closed": 2
+      "http-error": 27,
+      "dns-broken": 30,
+      "redirects-http": 28,
+      "unreachable": 47,
+      "closed": 1
      }
     },
     "health": {
-     "pass": 118,
-     "fail": 39,
+     "pass": 120,
+     "fail": 37,
      "na": 15,
      "unknown": 37,
      "levels": {
       "no-web": 15,
-      "http-error": 10,
-      "redirects-https": 118,
+      "unreachable": 26,
+      "redirects-https": 120,
       "dns-broken": 7,
-      "serves-http": 36,
-      "redirects-http": 3,
-      "unreachable": 20
+      "serves-http": 34,
+      "http-error": 4,
+      "redirects-http": 3
      }
     },
     "business": {
-     "pass": 847,
-     "fail": 194,
-     "na": 64,
-     "unknown": 129,
+     "pass": 840,
+     "fail": 189,
+     "na": 63,
+     "unknown": 141,
      "levels": {
-      "serves-http": 176,
-      "redirects-https": 842,
-      "no-web": 64,
-      "http-error": 67,
+      "serves-http": 171,
+      "redirects-https": 835,
+      "no-web": 63,
+      "http-error": 65,
       "dns-broken": 7,
-      "unreachable": 55,
+      "unreachable": 69,
       "redirects-http": 18,
       "closed": 5
      }
     },
     "nonprofit": {
-     "pass": 3561,
-     "fail": 603,
-     "na": 65,
-     "unknown": 141,
+     "pass": 3528,
+     "fail": 608,
+     "na": 61,
+     "unknown": 162,
      "levels": {
-      "redirects-https": 3559,
-      "unreachable": 36,
-      "serves-http": 548,
-      "redirects-http": 55,
-      "dns-broken": 73,
-      "closed": 2,
-      "http-error": 32,
-      "no-web": 65
+      "redirects-https": 3527,
+      "unreachable": 58,
+      "serves-http": 557,
+      "dns-broken": 74,
+      "http-error": 30,
+      "redirects-http": 51,
+      "no-web": 61,
+      "closed": 1
      }
     },
     "network": {
-     "pass": 269,
+     "pass": 268,
      "fail": 116,
-     "na": 66,
-     "unknown": 74,
+     "na": 67,
+     "unknown": 71,
      "levels": {
-      "serves-http": 102,
-      "redirects-https": 268,
-      "no-web": 66,
-      "redirects-http": 14,
+      "serves-http": 101,
+      "redirects-https": 267,
+      "no-web": 67,
+      "redirects-http": 15,
       "dns-broken": 32,
-      "unreachable": 34,
+      "unreachable": 31,
       "http-error": 8,
       "closed": 1
      }
@@ -5143,46 +5141,46 @@
    },
    "AE": {
     "all": {
-     "pass": 571,
-     "fail": 139,
+     "pass": 557,
+     "fail": 136,
      "na": 182,
-     "unknown": 282,
+     "unknown": 297,
      "levels": {
-      "redirects-https": 565,
-      "unreachable": 156,
-      "serves-http": 127,
+      "redirects-https": 551,
+      "unreachable": 172,
+      "serves-http": 125,
       "no-web": 182,
-      "http-error": 108,
+      "http-error": 107,
       "dns-broken": 18,
-      "redirects-http": 12,
-      "closed": 6
+      "closed": 6,
+      "redirects-http": 11
      }
     },
     "government": {
-     "pass": 270,
-     "fail": 71,
+     "pass": 261,
+     "fail": 65,
      "na": 128,
-     "unknown": 224,
+     "unknown": 239,
      "levels": {
-      "redirects-https": 266,
-      "unreachable": 131,
+      "redirects-https": 257,
+      "unreachable": 146,
       "no-web": 128,
       "http-error": 83,
-      "serves-http": 61,
-      "redirects-http": 10,
+      "serves-http": 57,
       "dns-broken": 10,
-      "closed": 4
+      "closed": 4,
+      "redirects-http": 8
      }
     },
     "education": {
-     "pass": 136,
+     "pass": 135,
      "fail": 21,
      "na": 26,
      "unknown": 37,
      "levels": {
       "unreachable": 15,
       "http-error": 18,
-      "redirects-https": 134,
+      "redirects-https": 133,
       "no-web": 26,
       "serves-http": 20,
       "dns-broken": 4,
@@ -5198,18 +5196,18 @@
      "levels": {}
     },
     "business": {
-     "pass": 140,
-     "fail": 43,
+     "pass": 136,
+     "fail": 46,
      "na": 22,
      "unknown": 17,
      "levels": {
-      "serves-http": 42,
-      "redirects-https": 140,
+      "serves-http": 44,
+      "redirects-https": 136,
       "no-web": 22,
       "dns-broken": 4,
-      "http-error": 5,
-      "unreachable": 8,
-      "redirects-http": 1
+      "unreachable": 9,
+      "http-error": 4,
+      "redirects-http": 2
      }
     },
     "nonprofit": {
@@ -5239,29 +5237,29 @@
    },
    "QA": {
     "all": {
-     "pass": 1190,
-     "fail": 404,
-     "na": 178,
-     "unknown": 366,
+     "pass": 1173,
+     "fail": 405,
+     "na": 182,
+     "unknown": 383,
      "levels": {
-      "redirects-https": 1186,
-      "serves-http": 350,
-      "no-web": 178,
-      "redirects-http": 54,
-      "dns-broken": 122,
-      "unreachable": 177,
-      "http-error": 67,
+      "redirects-https": 1169,
+      "serves-http": 348,
+      "no-web": 182,
+      "redirects-http": 57,
+      "dns-broken": 120,
+      "unreachable": 192,
+      "http-error": 71,
       "closed": 4
      }
     },
     "government": {
      "pass": 62,
      "fail": 4,
-     "na": 42,
+     "na": 46,
      "unknown": 94,
      "levels": {
       "redirects-https": 60,
-      "no-web": 42,
+      "no-web": 46,
       "dns-broken": 6,
       "http-error": 31,
       "unreachable": 57,
@@ -5270,18 +5268,18 @@
      }
     },
     "education": {
-     "pass": 62,
-     "fail": 5,
-     "na": 1,
-     "unknown": 13,
+     "pass": 61,
+     "fail": 4,
+     "na": 2,
+     "unknown": 15,
      "levels": {
-      "redirects-https": 62,
+      "redirects-https": 61,
       "http-error": 3,
       "redirects-http": 2,
-      "unreachable": 8,
+      "unreachable": 10,
       "dns-broken": 2,
-      "serves-http": 3,
-      "no-web": 1
+      "no-web": 2,
+      "serves-http": 2
      }
     },
     "health": {
@@ -5292,30 +5290,29 @@
      "levels": {}
     },
     "business": {
-     "pass": 1009,
-     "fail": 386,
-     "na": 125,
-     "unknown": 232,
+     "pass": 991,
+     "fail": 389,
+     "na": 124,
+     "unknown": 248,
      "levels": {
-      "redirects-https": 1007,
-      "serves-http": 335,
-      "no-web": 125,
-      "redirects-http": 51,
-      "dns-broken": 109,
-      "unreachable": 95,
-      "http-error": 28,
+      "redirects-https": 989,
+      "serves-http": 334,
+      "no-web": 124,
+      "redirects-http": 55,
+      "dns-broken": 107,
+      "unreachable": 109,
+      "http-error": 32,
       "closed": 2
      }
     },
     "nonprofit": {
-     "pass": 47,
-     "fail": 6,
+     "pass": 49,
+     "fail": 5,
      "na": 7,
-     "unknown": 14,
+     "unknown": 13,
      "levels": {
-      "redirects-https": 47,
-      "unreachable": 8,
-      "redirects-http": 1,
+      "redirects-https": 49,
+      "unreachable": 7,
       "dns-broken": 2,
       "http-error": 4,
       "serves-http": 5,
@@ -5339,17 +5336,17 @@
    },
    "BH": {
     "all": {
-     "pass": 303,
-     "fail": 141,
+     "pass": 301,
+     "fail": 144,
      "na": 101,
-     "unknown": 208,
+     "unknown": 207,
      "levels": {
       "no-web": 101,
-      "redirects-https": 292,
-      "unreachable": 147,
-      "serves-http": 130,
+      "redirects-https": 290,
+      "unreachable": 152,
+      "serves-http": 133,
       "redirects-http": 11,
-      "http-error": 40,
+      "http-error": 34,
       "dns-broken": 21,
       "closed": 11
      }
@@ -5360,25 +5357,25 @@
      "na": 56,
      "unknown": 103,
      "levels": {
-      "unreachable": 88,
+      "unreachable": 90,
       "serves-http": 49,
       "no-web": 56,
-      "http-error": 14,
+      "http-error": 12,
       "redirects-https": 32,
       "dns-broken": 1,
       "closed": 10
      }
     },
     "education": {
-     "pass": 36,
+     "pass": 37,
      "fail": 3,
      "na": 4,
-     "unknown": 11,
+     "unknown": 10,
      "levels": {
-      "unreachable": 4,
-      "http-error": 4,
+      "unreachable": 5,
+      "http-error": 2,
       "dns-broken": 3,
-      "redirects-https": 36,
+      "redirects-https": 37,
       "no-web": 4,
       "serves-http": 3
      }
@@ -5391,17 +5388,17 @@
      "levels": {}
     },
     "business": {
-     "pass": 214,
-     "fail": 88,
+     "pass": 211,
+     "fail": 91,
      "na": 39,
      "unknown": 86,
      "levels": {
       "no-web": 39,
-      "redirects-https": 213,
-      "unreachable": 52,
-      "serves-http": 77,
+      "redirects-https": 210,
+      "unreachable": 54,
+      "serves-http": 80,
       "redirects-http": 11,
-      "http-error": 19,
+      "http-error": 17,
       "dns-broken": 15,
       "closed": 1
      }
@@ -5432,47 +5429,47 @@
    },
    "OM": {
     "all": {
-     "pass": 453,
-     "fail": 123,
-     "na": 134,
-     "unknown": 175,
+     "pass": 447,
+     "fail": 124,
+     "na": 135,
+     "unknown": 178,
      "levels": {
-      "redirects-https": 439,
-      "http-error": 64,
+      "redirects-https": 434,
+      "http-error": 67,
       "unreachable": 61,
-      "no-web": 134,
+      "no-web": 135,
       "redirects-http": 13,
       "dns-broken": 50,
-      "serves-http": 110,
-      "closed": 14
+      "serves-http": 111,
+      "closed": 13
      }
     },
     "government": {
-     "pass": 79,
-     "fail": 10,
+     "pass": 77,
+     "fail": 11,
      "na": 30,
-     "unknown": 72,
+     "unknown": 73,
      "levels": {
-      "redirects-https": 67,
-      "http-error": 44,
-      "closed": 12,
-      "serves-http": 8,
+      "redirects-https": 66,
+      "http-error": 45,
+      "closed": 11,
+      "serves-http": 9,
+      "unreachable": 20,
       "dns-broken": 8,
       "no-web": 30,
-      "unreachable": 20,
       "redirects-http": 2
      }
     },
     "education": {
-     "pass": 113,
-     "fail": 33,
+     "pass": 110,
+     "fail": 35,
      "na": 14,
      "unknown": 24,
      "levels": {
       "unreachable": 10,
-      "redirects-https": 112,
+      "redirects-https": 109,
       "no-web": 14,
-      "serves-http": 28,
+      "serves-http": 30,
       "http-error": 10,
       "redirects-http": 5,
       "dns-broken": 4,
@@ -5490,32 +5487,32 @@
      }
     },
     "business": {
-     "pass": 238,
-     "fail": 75,
-     "na": 86,
-     "unknown": 74,
+     "pass": 237,
+     "fail": 72,
+     "na": 88,
+     "unknown": 76,
      "levels": {
-      "redirects-https": 237,
-      "http-error": 9,
-      "no-web": 86,
+      "redirects-https": 236,
+      "http-error": 11,
+      "no-web": 88,
       "redirects-http": 5,
       "dns-broken": 34,
-      "serves-http": 70,
+      "serves-http": 67,
       "unreachable": 31,
       "closed": 1
      }
     },
     "nonprofit": {
      "pass": 19,
-     "fail": 3,
-     "na": 2,
+     "fail": 4,
+     "na": 1,
      "unknown": 2,
      "levels": {
       "redirects-https": 19,
+      "serves-http": 3,
       "redirects-http": 1,
-      "no-web": 2,
       "dns-broken": 1,
-      "serves-http": 2,
+      "no-web": 1,
       "http-error": 1
      }
     },
@@ -5536,154 +5533,154 @@
   "hsts": {
    "GCC": {
     "all": {
-     "pass": 2256,
-     "fail": 10473,
-     "na": 1074,
-     "unknown": 1452,
+     "pass": 2231,
+     "fail": 10371,
+     "na": 1076,
+     "unknown": 1559,
      "levels": {
-      "no-https": 1266,
-      "one-year": 1583,
-      "no-web": 1074,
-      "missing": 8109,
-      "preload-ready": 673,
-      "short": 1037,
-      "unreachable": 995,
-      "dns-broken": 457,
-      "disabled": 61
+      "no-https": 1240,
+      "one-year": 1571,
+      "no-web": 1076,
+      "missing": 8043,
+      "preload-ready": 660,
+      "short": 1026,
+      "unreachable": 1104,
+      "dns-broken": 455,
+      "disabled": 62
      }
     },
     "government": {
-     "pass": 292,
-     "fail": 754,
-     "na": 324,
-     "unknown": 522,
+     "pass": 275,
+     "fail": 733,
+     "na": 328,
+     "unknown": 558,
      "levels": {
-      "no-https": 193,
-      "no-web": 324,
-      "missing": 407,
-      "unreachable": 475,
-      "preload-ready": 118,
-      "short": 143,
+      "no-https": 188,
+      "no-web": 328,
+      "missing": 399,
+      "unreachable": 512,
+      "preload-ready": 110,
+      "one-year": 165,
+      "short": 135,
       "disabled": 11,
-      "dns-broken": 47,
-      "one-year": 174
+      "dns-broken": 46
      }
     },
     "education": {
      "pass": 395,
-     "fail": 1307,
-     "na": 124,
-     "unknown": 133,
+     "fail": 1298,
+     "na": 125,
+     "unknown": 141,
      "levels": {
       "one-year": 288,
-      "missing": 1072,
-      "unreachable": 90,
+      "missing": 1062,
+      "unreachable": 97,
       "preload-ready": 107,
-      "no-https": 163,
-      "short": 70,
-      "no-web": 124,
-      "dns-broken": 43,
-      "disabled": 2
+      "no-https": 161,
+      "short": 72,
+      "no-web": 125,
+      "dns-broken": 44,
+      "disabled": 3
      }
     },
     "health": {
-     "pass": 29,
-     "fail": 141,
+     "pass": 26,
+     "fail": 138,
      "na": 15,
-     "unknown": 27,
+     "unknown": 33,
      "levels": {
       "no-web": 15,
-      "missing": 118,
+      "unreachable": 26,
+      "missing": 116,
       "dns-broken": 7,
-      "preload-ready": 12,
-      "no-https": 15,
-      "one-year": 17,
-      "short": 7,
-      "disabled": 1,
-      "unreachable": 20
+      "preload-ready": 11,
+      "no-https": 13,
+      "one-year": 15,
+      "short": 8,
+      "disabled": 1
      }
     },
     "business": {
      "pass": 891,
-     "fail": 4095,
-     "na": 452,
-     "unknown": 550,
+     "fail": 4049,
+     "na": 453,
+     "unknown": 589,
      "levels": {
-      "no-web": 452,
-      "no-https": 721,
-      "missing": 2935,
-      "one-year": 636,
-      "short": 413,
-      "unreachable": 311,
-      "preload-ready": 255,
-      "dns-broken": 239,
+      "no-web": 453,
+      "missing": 2902,
+      "no-https": 714,
+      "one-year": 638,
+      "short": 407,
+      "unreachable": 353,
+      "preload-ready": 253,
+      "dns-broken": 236,
       "disabled": 26
      }
     },
     "nonprofit": {
-     "pass": 559,
-     "fail": 3844,
-     "na": 82,
-     "unknown": 134,
+     "pass": 552,
+     "fail": 3824,
+     "na": 77,
+     "unknown": 155,
      "levels": {
-      "preload-ready": 156,
-      "unreachable": 52,
-      "missing": 3309,
-      "short": 389,
-      "one-year": 403,
-      "no-https": 127,
-      "dns-broken": 82,
+      "preload-ready": 155,
+      "unreachable": 72,
+      "missing": 3298,
+      "short": 388,
+      "one-year": 397,
+      "dns-broken": 83,
       "disabled": 19,
-      "no-web": 82
+      "no-https": 119,
+      "no-web": 77
      }
     },
     "network": {
-     "pass": 90,
-     "fail": 332,
-     "na": 77,
-     "unknown": 86,
+     "pass": 92,
+     "fail": 329,
+     "na": 78,
+     "unknown": 83,
      "levels": {
-      "missing": 268,
-      "no-web": 77,
-      "preload-ready": 25,
-      "one-year": 65,
-      "no-https": 47,
+      "missing": 266,
+      "no-https": 45,
+      "no-web": 78,
+      "preload-ready": 24,
+      "one-year": 68,
       "dns-broken": 39,
-      "unreachable": 47,
-      "short": 15,
+      "unreachable": 44,
+      "short": 16,
       "disabled": 2
      }
     }
    },
    "KW": {
     "all": {
-     "pass": 335,
-     "fail": 1582,
+     "pass": 334,
+     "fail": 1565,
      "na": 140,
-     "unknown": 205,
+     "unknown": 218,
      "levels": {
-      "missing": 1127,
-      "no-https": 246,
-      "short": 205,
+      "missing": 1110,
+      "no-https": 244,
+      "short": 207,
       "one-year": 248,
-      "preload-ready": 87,
-      "unreachable": 122,
+      "preload-ready": 86,
+      "unreachable": 136,
       "no-web": 140,
-      "dns-broken": 83,
+      "dns-broken": 82,
       "disabled": 4
      }
     },
     "government": {
      "pass": 15,
-     "fail": 74,
-     "na": 15,
-     "unknown": 44,
+     "fail": 73,
+     "na": 14,
+     "unknown": 45,
      "levels": {
-      "missing": 48,
-      "no-web": 15,
-      "unreachable": 37,
-      "short": 7,
-      "no-https": 18,
+      "missing": 47,
+      "unreachable": 38,
+      "short": 6,
+      "no-https": 19,
+      "no-web": 14,
       "one-year": 11,
       "dns-broken": 7,
       "disabled": 1,
@@ -5692,16 +5689,16 @@
     },
     "education": {
      "pass": 21,
-     "fail": 90,
+     "fail": 88,
      "na": 3,
-     "unknown": 9,
+     "unknown": 11,
      "levels": {
       "preload-ready": 9,
-      "short": 9,
+      "short": 10,
       "one-year": 12,
-      "missing": 67,
+      "missing": 64,
       "no-https": 14,
-      "unreachable": 8,
+      "unreachable": 10,
       "no-web": 3,
       "dns-broken": 1
      }
@@ -5714,34 +5711,34 @@
      "levels": {}
     },
     "business": {
-     "pass": 277,
-     "fail": 1347,
-     "na": 116,
-     "unknown": 140,
+     "pass": 276,
+     "fail": 1332,
+     "na": 117,
+     "unknown": 151,
      "levels": {
-      "missing": 956,
-      "no-https": 205,
-      "short": 183,
+      "missing": 941,
+      "no-https": 203,
+      "short": 185,
       "one-year": 207,
-      "unreachable": 70,
-      "no-web": 116,
-      "dns-broken": 70,
-      "preload-ready": 70,
+      "unreachable": 82,
+      "no-web": 117,
+      "dns-broken": 69,
+      "preload-ready": 69,
       "disabled": 3
      }
     },
     "nonprofit": {
      "pass": 19,
-     "fail": 68,
+     "fail": 69,
      "na": 4,
-     "unknown": 10,
+     "unknown": 9,
      "levels": {
-      "missing": 54,
+      "missing": 56,
       "dns-broken": 5,
-      "no-https": 8,
+      "no-https": 7,
       "one-year": 16,
       "no-web": 4,
-      "unreachable": 5,
+      "unreachable": 4,
       "preload-ready": 3,
       "short": 6
      }
@@ -5763,171 +5760,171 @@
    },
    "SA": {
     "all": {
-     "pass": 1201,
-     "fail": 6007,
-     "na": 339,
-     "unknown": 496,
+     "pass": 1183,
+     "fail": 5951,
+     "na": 336,
+     "unknown": 558,
      "levels": {
-      "one-year": 853,
-      "missing": 4958,
-      "no-https": 414,
-      "no-web": 339,
-      "preload-ready": 348,
-      "short": 590,
-      "unreachable": 333,
-      "dns-broken": 163,
+      "one-year": 844,
+      "missing": 4921,
+      "no-https": 403,
+      "no-web": 336,
+      "preload-ready": 339,
+      "short": 582,
+      "unreachable": 394,
+      "dns-broken": 164,
       "disabled": 45
      }
     },
     "government": {
-     "pass": 75,
-     "fail": 122,
-     "na": 53,
-     "unknown": 158,
+     "pass": 62,
+     "fail": 114,
+     "na": 54,
+     "unknown": 177,
      "levels": {
-      "no-web": 53,
-      "unreachable": 143,
+      "no-web": 54,
+      "unreachable": 163,
       "disabled": 6,
-      "missing": 66,
-      "dns-broken": 15,
-      "one-year": 49,
-      "no-https": 17,
-      "preload-ready": 26,
-      "short": 33
+      "missing": 60,
+      "dns-broken": 14,
+      "one-year": 40,
+      "no-https": 18,
+      "preload-ready": 22,
+      "short": 30
      }
     },
     "education": {
-     "pass": 282,
-     "fail": 865,
+     "pass": 286,
+     "fail": 859,
      "na": 76,
-     "unknown": 74,
+     "unknown": 77,
      "levels": {
-      "one-year": 215,
-      "missing": 722,
-      "no-https": 102,
+      "one-year": 219,
+      "missing": 715,
+      "no-https": 103,
       "preload-ready": 67,
       "no-web": 76,
-      "dns-broken": 29,
+      "dns-broken": 30,
       "short": 40,
-      "unreachable": 45,
+      "unreachable": 47,
       "disabled": 1
      }
     },
     "health": {
-     "pass": 29,
-     "fail": 138,
+     "pass": 26,
+     "fail": 135,
      "na": 15,
-     "unknown": 27,
+     "unknown": 33,
      "levels": {
       "no-web": 15,
-      "missing": 115,
+      "unreachable": 26,
+      "missing": 113,
       "dns-broken": 7,
-      "preload-ready": 12,
-      "no-https": 15,
-      "one-year": 17,
-      "short": 7,
-      "disabled": 1,
-      "unreachable": 20
+      "preload-ready": 11,
+      "no-https": 13,
+      "one-year": 15,
+      "short": 8,
+      "disabled": 1
      }
     },
     "business": {
      "pass": 222,
-     "fail": 886,
-     "na": 64,
-     "unknown": 62,
+     "fail": 872,
+     "na": 63,
+     "unknown": 76,
      "levels": {
-      "no-https": 139,
-      "one-year": 139,
-      "short": 116,
-      "missing": 615,
-      "no-web": 64,
+      "missing": 611,
+      "one-year": 141,
+      "short": 110,
+      "no-web": 63,
+      "no-https": 135,
       "dns-broken": 7,
-      "preload-ready": 83,
-      "unreachable": 55,
+      "preload-ready": 81,
+      "unreachable": 69,
       "disabled": 16
      }
     },
     "nonprofit": {
-     "pass": 512,
-     "fail": 3684,
-     "na": 65,
-     "unknown": 109,
+     "pass": 504,
+     "fail": 3662,
+     "na": 61,
+     "unknown": 132,
      "levels": {
-      "preload-ready": 140,
-      "unreachable": 36,
-      "missing": 3182,
-      "short": 380,
-      "one-year": 372,
-      "no-https": 103,
-      "dns-broken": 73,
+      "preload-ready": 139,
+      "unreachable": 58,
+      "missing": 3167,
+      "short": 379,
+      "one-year": 365,
+      "dns-broken": 74,
       "disabled": 19,
-      "no-web": 65
+      "no-https": 97,
+      "no-web": 61
      }
     },
     "network": {
-     "pass": 81,
-     "fail": 312,
-     "na": 66,
-     "unknown": 66,
+     "pass": 83,
+     "fail": 309,
+     "na": 67,
+     "unknown": 63,
      "levels": {
-      "missing": 258,
-      "no-web": 66,
-      "preload-ready": 20,
-      "one-year": 61,
-      "no-https": 38,
+      "missing": 255,
+      "no-https": 37,
+      "no-web": 67,
+      "preload-ready": 19,
+      "one-year": 64,
       "dns-broken": 32,
-      "unreachable": 34,
-      "short": 14,
+      "unreachable": 31,
+      "short": 15,
       "disabled": 2
      }
     }
    },
    "AE": {
     "all": {
-     "pass": 211,
-     "fail": 607,
+     "pass": 205,
+     "fail": 596,
      "na": 182,
-     "unknown": 174,
+     "unknown": 189,
      "levels": {
-      "no-https": 145,
-      "unreachable": 156,
+      "no-https": 137,
+      "unreachable": 171,
       "missing": 356,
-      "short": 106,
+      "short": 103,
       "no-web": 182,
-      "preload-ready": 89,
-      "one-year": 122,
+      "preload-ready": 85,
+      "one-year": 120,
       "dns-broken": 18
      }
     },
     "government": {
-     "pass": 128,
-     "fail": 296,
+     "pass": 124,
+     "fail": 286,
      "na": 128,
-     "unknown": 141,
+     "unknown": 155,
      "levels": {
-      "no-https": 93,
-      "unreachable": 131,
-      "no-web": 128,
-      "preload-ready": 63,
-      "short": 83,
+      "no-https": 87,
+      "unreachable": 145,
       "missing": 120,
+      "no-web": 128,
+      "preload-ready": 59,
       "one-year": 65,
+      "short": 79,
       "dns-broken": 10
      }
     },
     "education": {
-     "pass": 47,
-     "fail": 128,
+     "pass": 45,
+     "fail": 129,
      "na": 26,
      "unknown": 19,
      "levels": {
       "unreachable": 15,
-      "missing": 101,
-      "no-https": 18,
+      "missing": 102,
+      "no-https": 17,
       "no-web": 26,
-      "one-year": 27,
+      "one-year": 25,
+      "short": 10,
       "preload-ready": 20,
-      "short": 9,
       "dns-broken": 4
      }
     },
@@ -5940,17 +5937,17 @@
     },
     "business": {
      "pass": 29,
-     "fail": 159,
+     "fail": 157,
      "na": 22,
-     "unknown": 12,
+     "unknown": 13,
      "levels": {
-      "missing": 118,
+      "missing": 117,
       "short": 12,
       "no-web": 22,
       "dns-broken": 4,
-      "no-https": 29,
+      "no-https": 28,
       "one-year": 25,
-      "unreachable": 8,
+      "unreachable": 9,
       "preload-ready": 4
      }
     },
@@ -5983,53 +5980,53 @@
    },
    "QA": {
     "all": {
-     "pass": 279,
-     "fail": 1383,
-     "na": 178,
-     "unknown": 298,
+     "pass": 278,
+     "fail": 1372,
+     "na": 182,
+     "unknown": 311,
      "levels": {
-      "preload-ready": 95,
-      "one-year": 184,
-      "missing": 1013,
-      "no-https": 280,
-      "no-web": 178,
-      "short": 81,
-      "dns-broken": 122,
-      "unreachable": 176,
+      "preload-ready": 97,
+      "one-year": 181,
+      "missing": 1011,
+      "no-https": 273,
+      "no-web": 182,
+      "short": 79,
+      "dns-broken": 120,
+      "unreachable": 191,
       "disabled": 9
      }
     },
     "government": {
-     "pass": 23,
-     "fail": 75,
-     "na": 42,
-     "unknown": 62,
+     "pass": 21,
+     "fail": 76,
+     "na": 46,
+     "unknown": 63,
      "levels": {
-      "missing": 47,
-      "no-web": 42,
+      "missing": 49,
+      "no-web": 46,
       "dns-broken": 6,
       "preload-ready": 11,
-      "unreachable": 56,
-      "one-year": 12,
-      "no-https": 18,
+      "unreachable": 57,
+      "one-year": 10,
+      "no-https": 17,
       "short": 7,
       "disabled": 3
      }
     },
     "education": {
      "pass": 12,
-     "fail": 58,
-     "na": 1,
-     "unknown": 10,
+     "fail": 56,
+     "na": 2,
+     "unknown": 12,
      "levels": {
-      "missing": 49,
+      "missing": 48,
       "short": 4,
       "preload-ready": 6,
-      "unreachable": 8,
-      "no-https": 5,
+      "unreachable": 10,
+      "no-https": 4,
       "dns-broken": 2,
       "one-year": 6,
-      "no-web": 1
+      "no-web": 2
      }
     },
     "health": {
@@ -6041,33 +6038,33 @@
     },
     "business": {
      "pass": 222,
-     "fail": 1201,
-     "na": 125,
-     "unknown": 204,
+     "fail": 1191,
+     "na": 124,
+     "unknown": 215,
      "levels": {
-      "one-year": 157,
-      "missing": 887,
-      "no-https": 240,
-      "no-web": 125,
-      "preload-ready": 65,
-      "short": 68,
-      "dns-broken": 109,
-      "unreachable": 95,
+      "one-year": 155,
+      "missing": 882,
+      "no-https": 237,
+      "no-web": 124,
+      "preload-ready": 67,
+      "short": 66,
+      "dns-broken": 107,
+      "unreachable": 108,
       "disabled": 6
      }
     },
     "nonprofit": {
-     "pass": 19,
+     "pass": 20,
      "fail": 38,
      "na": 7,
-     "unknown": 10,
+     "unknown": 9,
      "levels": {
       "preload-ready": 12,
-      "missing": 27,
-      "unreachable": 8,
-      "one-year": 7,
+      "missing": 28,
+      "unreachable": 7,
+      "one-year": 8,
       "dns-broken": 2,
-      "no-https": 10,
+      "no-https": 9,
       "no-web": 7,
       "short": 1
      }
@@ -6079,9 +6076,9 @@
      "unknown": 12,
      "levels": {
       "unreachable": 9,
-      "no-https": 7,
+      "no-https": 6,
       "no-web": 3,
-      "missing": 3,
+      "missing": 4,
       "dns-broken": 3,
       "one-year": 2,
       "short": 1,
@@ -6092,49 +6089,49 @@
    "BH": {
     "all": {
      "pass": 80,
-     "fail": 404,
+     "fail": 400,
      "na": 101,
-     "unknown": 168,
+     "unknown": 172,
      "levels": {
       "no-web": 101,
-      "missing": 305,
-      "unreachable": 147,
-      "no-https": 75,
+      "missing": 298,
+      "unreachable": 151,
+      "no-https": 78,
       "dns-broken": 21,
-      "one-year": 63,
-      "preload-ready": 17,
+      "one-year": 64,
+      "preload-ready": 16,
       "short": 22,
       "disabled": 2
      }
     },
     "government": {
-     "pass": 11,
-     "fail": 94,
+     "pass": 12,
+     "fail": 92,
      "na": 56,
-     "unknown": 89,
+     "unknown": 90,
      "levels": {
-      "unreachable": 88,
-      "missing": 74,
+      "unreachable": 89,
+      "missing": 71,
       "no-web": 56,
       "dns-broken": 1,
-      "no-https": 19,
-      "one-year": 11,
+      "no-https": 20,
+      "one-year": 12,
       "disabled": 1
      }
     },
     "education": {
-     "pass": 4,
+     "pass": 3,
      "fail": 39,
      "na": 4,
-     "unknown": 7,
+     "unknown": 8,
      "levels": {
-      "unreachable": 4,
-      "missing": 35,
+      "unreachable": 5,
+      "missing": 36,
       "dns-broken": 3,
-      "one-year": 4,
+      "one-year": 3,
       "no-web": 4,
-      "no-https": 2,
       "disabled": 1,
+      "no-https": 1,
       "short": 1
      }
     },
@@ -6147,16 +6144,16 @@
     },
     "business": {
      "pass": 63,
-     "fail": 258,
+     "fail": 256,
      "na": 39,
-     "unknown": 67,
+     "unknown": 69,
      "levels": {
       "no-web": 39,
-      "missing": 183,
-      "unreachable": 52,
-      "no-https": 54,
-      "one-year": 47,
-      "preload-ready": 16,
+      "missing": 178,
+      "unreachable": 54,
+      "no-https": 57,
+      "one-year": 48,
+      "preload-ready": 15,
       "short": 21,
       "dns-broken": 15
      }
@@ -6187,52 +6184,53 @@
    },
    "OM": {
     "all": {
-     "pass": 150,
-     "fail": 490,
-     "na": 134,
+     "pass": 151,
+     "fail": 487,
+     "na": 135,
      "unknown": 111,
      "levels": {
-      "one-year": 113,
-      "no-https": 106,
-      "missing": 350,
+      "one-year": 114,
+      "no-https": 105,
+      "missing": 347,
       "unreachable": 61,
-      "no-web": 134,
+      "no-web": 135,
       "dns-broken": 50,
       "preload-ready": 37,
       "short": 33,
-      "disabled": 1
+      "disabled": 2
      }
     },
     "government": {
-     "pass": 40,
-     "fail": 93,
+     "pass": 41,
+     "fail": 92,
      "na": 30,
      "unknown": 28,
      "levels": {
       "missing": 52,
-      "no-https": 28,
-      "one-year": 26,
+      "no-https": 27,
+      "one-year": 27,
+      "unreachable": 20,
       "dns-broken": 8,
       "short": 13,
       "preload-ready": 14,
-      "no-web": 30,
-      "unreachable": 20
+      "no-web": 30
      }
     },
     "education": {
-     "pass": 29,
+     "pass": 28,
      "fail": 127,
      "na": 14,
      "unknown": 14,
      "levels": {
       "unreachable": 10,
-      "missing": 98,
+      "missing": 97,
       "no-https": 22,
-      "one-year": 24,
+      "one-year": 23,
       "no-web": 14,
       "short": 7,
       "preload-ready": 5,
-      "dns-broken": 4
+      "dns-broken": 4,
+      "disabled": 1
      }
     },
     "health": {
@@ -6245,15 +6243,15 @@
      }
     },
     "business": {
-     "pass": 78,
-     "fail": 244,
-     "na": 86,
+     "pass": 79,
+     "fail": 241,
+     "na": 88,
      "unknown": 65,
      "levels": {
-      "one-year": 61,
+      "one-year": 62,
       "no-https": 54,
-      "missing": 176,
-      "no-web": 86,
+      "missing": 173,
+      "no-web": 88,
       "dns-broken": 34,
       "preload-ready": 17,
       "short": 13,
@@ -6263,15 +6261,15 @@
     },
     "nonprofit": {
      "pass": 2,
-     "fail": 21,
-     "na": 2,
+     "fail": 22,
+     "na": 1,
      "unknown": 1,
      "levels": {
-      "missing": 19,
+      "missing": 20,
       "one-year": 2,
-      "no-web": 2,
       "no-https": 2,
-      "dns-broken": 1
+      "dns-broken": 1,
+      "no-web": 1
      }
     },
     "network": {
@@ -6291,143 +6289,143 @@
   "tls13": {
    "GCC": {
     "all": {
-     "pass": 11074,
-     "fail": 1655,
-     "na": 1074,
-     "unknown": 1452,
+     "pass": 11207,
+     "fail": 1395,
+     "na": 1076,
+     "unknown": 1559,
      "levels": {
-      "no-https": 438,
-      "supported": 11074,
-      "no-web": 1074,
-      "not-supported": 1217,
-      "unreachable": 995,
-      "dns-broken": 457
+      "no-https": 443,
+      "supported": 11207,
+      "no-web": 1076,
+      "not-supported": 952,
+      "unreachable": 1104,
+      "dns-broken": 455
      }
     },
     "government": {
-     "pass": 556,
-     "fail": 490,
-     "na": 324,
-     "unknown": 522,
+     "pass": 541,
+     "fail": 467,
+     "na": 328,
+     "unknown": 558,
      "levels": {
-      "no-https": 95,
-      "no-web": 324,
-      "supported": 556,
-      "unreachable": 475,
-      "not-supported": 395,
-      "dns-broken": 47
+      "no-https": 93,
+      "no-web": 328,
+      "supported": 541,
+      "unreachable": 512,
+      "not-supported": 374,
+      "dns-broken": 46
      }
     },
     "education": {
-     "pass": 1460,
-     "fail": 242,
-     "na": 124,
-     "unknown": 133,
+     "pass": 1492,
+     "fail": 201,
+     "na": 125,
+     "unknown": 141,
      "levels": {
-      "supported": 1460,
-      "unreachable": 90,
-      "no-https": 54,
-      "not-supported": 188,
-      "no-web": 124,
-      "dns-broken": 43
+      "supported": 1492,
+      "unreachable": 97,
+      "no-https": 55,
+      "not-supported": 146,
+      "no-web": 125,
+      "dns-broken": 44
      }
     },
     "health": {
      "pass": 151,
-     "fail": 19,
+     "fail": 13,
      "na": 15,
-     "unknown": 27,
+     "unknown": 33,
      "levels": {
       "no-web": 15,
+      "unreachable": 26,
       "supported": 151,
       "dns-broken": 7,
-      "not-supported": 13,
-      "no-https": 6,
-      "unreachable": 20
+      "not-supported": 8,
+      "no-https": 5
      }
     },
     "business": {
-     "pass": 4246,
-     "fail": 740,
-     "na": 452,
-     "unknown": 550,
+     "pass": 4376,
+     "fail": 564,
+     "na": 453,
+     "unknown": 589,
      "levels": {
-      "no-web": 452,
-      "no-https": 250,
-      "supported": 4246,
-      "not-supported": 490,
-      "unreachable": 311,
-      "dns-broken": 239
+      "no-web": 453,
+      "supported": 4376,
+      "no-https": 256,
+      "not-supported": 308,
+      "unreachable": 353,
+      "dns-broken": 236
      }
     },
     "nonprofit": {
-     "pass": 4267,
-     "fail": 136,
-     "na": 82,
-     "unknown": 134,
+     "pass": 4250,
+     "fail": 126,
+     "na": 77,
+     "unknown": 155,
      "levels": {
-      "not-supported": 111,
-      "supported": 4267,
-      "unreachable": 52,
-      "no-https": 25,
-      "dns-broken": 82,
-      "no-web": 82
+      "not-supported": 101,
+      "supported": 4250,
+      "unreachable": 72,
+      "dns-broken": 83,
+      "no-web": 77,
+      "no-https": 25
      }
     },
     "network": {
-     "pass": 394,
-     "fail": 28,
-     "na": 77,
-     "unknown": 86,
+     "pass": 397,
+     "fail": 24,
+     "na": 78,
+     "unknown": 83,
      "levels": {
-      "supported": 394,
-      "no-web": 77,
+      "supported": 397,
+      "no-https": 9,
+      "no-web": 78,
+      "not-supported": 15,
       "dns-broken": 39,
-      "unreachable": 47,
-      "no-https": 8,
-      "not-supported": 20
+      "unreachable": 44
      }
     }
    },
    "KW": {
     "all": {
-     "pass": 1653,
-     "fail": 264,
+     "pass": 1673,
+     "fail": 226,
      "na": 140,
-     "unknown": 205,
+     "unknown": 218,
      "levels": {
-      "supported": 1653,
-      "not-supported": 183,
-      "unreachable": 122,
+      "supported": 1673,
+      "not-supported": 138,
+      "unreachable": 136,
       "no-web": 140,
-      "no-https": 81,
-      "dns-broken": 83
+      "dns-broken": 82,
+      "no-https": 88
      }
     },
     "government": {
-     "pass": 61,
-     "fail": 28,
-     "na": 15,
-     "unknown": 44,
+     "pass": 59,
+     "fail": 29,
+     "na": 14,
+     "unknown": 45,
      "levels": {
-      "supported": 61,
-      "no-web": 15,
-      "unreachable": 37,
+      "supported": 59,
+      "unreachable": 38,
       "not-supported": 20,
-      "no-https": 8,
+      "no-https": 9,
+      "no-web": 14,
       "dns-broken": 7
      }
     },
     "education": {
-     "pass": 84,
-     "fail": 27,
+     "pass": 86,
+     "fail": 23,
      "na": 3,
-     "unknown": 9,
+     "unknown": 11,
      "levels": {
-      "supported": 84,
-      "not-supported": 19,
+      "supported": 86,
+      "not-supported": 15,
       "no-https": 8,
-      "unreachable": 8,
+      "unreachable": 10,
       "no-web": 3,
       "dns-broken": 1
      }
@@ -6440,186 +6438,186 @@
      "levels": {}
     },
     "business": {
-     "pass": 1427,
-     "fail": 197,
-     "na": 116,
-     "unknown": 140,
+     "pass": 1443,
+     "fail": 165,
+     "na": 117,
+     "unknown": 151,
      "levels": {
-      "supported": 1427,
-      "not-supported": 133,
-      "unreachable": 70,
-      "no-web": 116,
-      "no-https": 64,
-      "dns-broken": 70
+      "supported": 1443,
+      "not-supported": 95,
+      "unreachable": 82,
+      "no-web": 117,
+      "dns-broken": 69,
+      "no-https": 70
      }
     },
     "nonprofit": {
-     "pass": 77,
-     "fail": 10,
+     "pass": 80,
+     "fail": 8,
      "na": 4,
-     "unknown": 10,
+     "unknown": 9,
      "levels": {
-      "supported": 77,
+      "supported": 80,
       "dns-broken": 5,
       "no-https": 1,
       "no-web": 4,
-      "not-supported": 9,
-      "unreachable": 5
+      "not-supported": 7,
+      "unreachable": 4
      }
     },
     "network": {
-     "pass": 4,
-     "fail": 2,
+     "pass": 5,
+     "fail": 1,
      "na": 2,
      "unknown": 2,
      "levels": {
       "unreachable": 2,
       "no-web": 2,
-      "not-supported": 2,
-      "supported": 4
+      "not-supported": 1,
+      "supported": 5
      }
     }
    },
    "SA": {
     "all": {
-     "pass": 6639,
-     "fail": 569,
-     "na": 339,
-     "unknown": 496,
+     "pass": 6683,
+     "fail": 451,
+     "na": 336,
+     "unknown": 558,
      "levels": {
-      "supported": 6639,
-      "no-https": 125,
-      "no-web": 339,
-      "unreachable": 333,
-      "not-supported": 444,
-      "dns-broken": 163
+      "supported": 6683,
+      "no-https": 129,
+      "no-web": 336,
+      "unreachable": 394,
+      "not-supported": 322,
+      "dns-broken": 164
      }
     },
     "government": {
-     "pass": 96,
-     "fail": 101,
-     "na": 53,
-     "unknown": 158,
+     "pass": 88,
+     "fail": 88,
+     "na": 54,
+     "unknown": 177,
      "levels": {
-      "no-web": 53,
-      "unreachable": 143,
-      "supported": 96,
-      "dns-broken": 15,
-      "not-supported": 92,
-      "no-https": 9
+      "no-web": 54,
+      "unreachable": 163,
+      "supported": 88,
+      "dns-broken": 14,
+      "not-supported": 77,
+      "no-https": 11
      }
     },
     "education": {
-     "pass": 1019,
-     "fail": 128,
+     "pass": 1036,
+     "fail": 109,
      "na": 76,
-     "unknown": 74,
+     "unknown": 77,
      "levels": {
-      "supported": 1019,
-      "no-https": 34,
-      "not-supported": 94,
+      "supported": 1036,
+      "no-https": 37,
       "no-web": 76,
-      "dns-broken": 29,
-      "unreachable": 45
+      "not-supported": 72,
+      "dns-broken": 30,
+      "unreachable": 47
      }
     },
     "health": {
      "pass": 149,
-     "fail": 18,
+     "fail": 12,
      "na": 15,
-     "unknown": 27,
+     "unknown": 33,
      "levels": {
       "no-web": 15,
+      "unreachable": 26,
       "supported": 149,
       "dns-broken": 7,
-      "not-supported": 12,
-      "no-https": 6,
-      "unreachable": 20
+      "not-supported": 7,
+      "no-https": 5
      }
     },
     "business": {
-     "pass": 900,
-     "fail": 208,
-     "na": 64,
-     "unknown": 62,
+     "pass": 953,
+     "fail": 141,
+     "na": 63,
+     "unknown": 76,
      "levels": {
-      "no-https": 47,
-      "supported": 900,
-      "no-web": 64,
-      "not-supported": 161,
+      "supported": 953,
+      "no-web": 63,
+      "not-supported": 95,
+      "no-https": 46,
       "dns-broken": 7,
-      "unreachable": 55
+      "unreachable": 69
      }
     },
     "nonprofit": {
-     "pass": 4106,
-     "fail": 90,
-     "na": 65,
-     "unknown": 109,
+     "pass": 4086,
+     "fail": 80,
+     "na": 61,
+     "unknown": 132,
      "levels": {
-      "supported": 4106,
-      "unreachable": 36,
-      "not-supported": 68,
-      "no-https": 22,
-      "dns-broken": 73,
-      "no-web": 65
+      "supported": 4086,
+      "unreachable": 58,
+      "not-supported": 58,
+      "dns-broken": 74,
+      "no-web": 61,
+      "no-https": 22
      }
     },
     "network": {
-     "pass": 369,
-     "fail": 24,
-     "na": 66,
-     "unknown": 66,
+     "pass": 371,
+     "fail": 21,
+     "na": 67,
+     "unknown": 63,
      "levels": {
-      "supported": 369,
-      "no-web": 66,
+      "supported": 371,
+      "no-https": 8,
+      "no-web": 67,
+      "not-supported": 13,
       "dns-broken": 32,
-      "no-https": 7,
-      "unreachable": 34,
-      "not-supported": 17
+      "unreachable": 31
      }
     }
    },
    "AE": {
     "all": {
-     "pass": 546,
-     "fail": 272,
+     "pass": 552,
+     "fail": 249,
      "na": 182,
-     "unknown": 174,
+     "unknown": 189,
      "levels": {
-      "no-https": 93,
-      "unreachable": 156,
-      "supported": 546,
-      "not-supported": 179,
+      "no-https": 87,
+      "unreachable": 171,
+      "supported": 552,
       "no-web": 182,
+      "not-supported": 162,
       "dns-broken": 18
      }
     },
     "government": {
-     "pass": 222,
-     "fail": 202,
+     "pass": 217,
+     "fail": 193,
      "na": 128,
-     "unknown": 141,
+     "unknown": 155,
      "levels": {
-      "no-https": 65,
-      "unreachable": 131,
-      "supported": 222,
+      "no-https": 61,
+      "unreachable": 145,
+      "supported": 217,
       "no-web": 128,
-      "not-supported": 137,
+      "not-supported": 132,
       "dns-broken": 10
      }
     },
     "education": {
-     "pass": 143,
-     "fail": 32,
+     "pass": 147,
+     "fail": 27,
      "na": 26,
      "unknown": 19,
      "levels": {
       "unreachable": 15,
-      "not-supported": 25,
-      "supported": 143,
+      "not-supported": 21,
+      "supported": 147,
       "no-web": 26,
-      "no-https": 7,
+      "no-https": 6,
       "dns-broken": 4
      }
     },
@@ -6631,17 +6629,17 @@
      "levels": {}
     },
     "business": {
-     "pass": 154,
-     "fail": 34,
+     "pass": 161,
+     "fail": 25,
      "na": 22,
-     "unknown": 12,
+     "unknown": 13,
      "levels": {
-      "supported": 154,
-      "not-supported": 16,
+      "supported": 161,
       "no-web": 22,
       "dns-broken": 4,
-      "no-https": 18,
-      "unreachable": 8
+      "no-https": 17,
+      "not-supported": 8,
+      "unreachable": 9
      }
     },
     "nonprofit": {
@@ -6671,45 +6669,44 @@
    },
    "QA": {
     "all": {
-     "pass": 1396,
-     "fail": 266,
-     "na": 178,
-     "unknown": 298,
+     "pass": 1437,
+     "fail": 213,
+     "na": 182,
+     "unknown": 311,
      "levels": {
-      "not-supported": 180,
-      "supported": 1396,
-      "no-web": 178,
-      "no-https": 86,
-      "dns-broken": 122,
-      "unreachable": 176
+      "not-supported": 129,
+      "supported": 1437,
+      "no-web": 182,
+      "no-https": 84,
+      "dns-broken": 120,
+      "unreachable": 191
      }
     },
     "government": {
      "pass": 52,
-     "fail": 46,
-     "na": 42,
-     "unknown": 62,
+     "fail": 45,
+     "na": 46,
+     "unknown": 63,
      "levels": {
       "supported": 52,
-      "no-web": 42,
+      "no-web": 46,
       "dns-broken": 6,
       "not-supported": 40,
-      "unreachable": 56,
-      "no-https": 6
+      "unreachable": 57,
+      "no-https": 5
      }
     },
     "education": {
-     "pass": 57,
-     "fail": 13,
-     "na": 1,
-     "unknown": 10,
+     "pass": 59,
+     "fail": 9,
+     "na": 2,
+     "unknown": 12,
      "levels": {
-      "supported": 57,
-      "not-supported": 12,
-      "unreachable": 8,
+      "supported": 59,
+      "not-supported": 9,
+      "unreachable": 10,
       "dns-broken": 2,
-      "no-web": 1,
-      "no-https": 1
+      "no-web": 2
      }
     },
     "health": {
@@ -6720,28 +6717,28 @@
      "levels": {}
     },
     "business": {
-     "pass": 1243,
-     "fail": 180,
-     "na": 125,
-     "unknown": 204,
+     "pass": 1283,
+     "fail": 130,
+     "na": 124,
+     "unknown": 215,
      "levels": {
-      "supported": 1243,
-      "no-web": 125,
-      "not-supported": 101,
+      "supported": 1283,
+      "no-web": 124,
       "no-https": 79,
-      "dns-broken": 109,
-      "unreachable": 95
+      "dns-broken": 107,
+      "not-supported": 51,
+      "unreachable": 108
      }
     },
     "nonprofit": {
-     "pass": 31,
-     "fail": 26,
+     "pass": 30,
+     "fail": 28,
      "na": 7,
-     "unknown": 10,
+     "unknown": 9,
      "levels": {
-      "not-supported": 26,
-      "unreachable": 8,
-      "supported": 31,
+      "not-supported": 28,
+      "unreachable": 7,
+      "supported": 30,
       "dns-broken": 2,
       "no-web": 7
      }
@@ -6762,27 +6759,27 @@
    },
    "BH": {
     "all": {
-     "pass": 400,
-     "fail": 84,
+     "pass": 406,
+     "fail": 74,
      "na": 101,
-     "unknown": 168,
+     "unknown": 172,
      "levels": {
       "no-web": 101,
-      "not-supported": 57,
-      "unreachable": 147,
-      "supported": 400,
+      "not-supported": 45,
+      "unreachable": 151,
+      "supported": 406,
       "dns-broken": 21,
-      "no-https": 27
+      "no-https": 29
      }
     },
     "government": {
-     "pass": 81,
+     "pass": 80,
      "fail": 24,
      "na": 56,
-     "unknown": 89,
+     "unknown": 90,
      "levels": {
-      "unreachable": 88,
-      "supported": 81,
+      "unreachable": 89,
+      "supported": 80,
       "no-web": 56,
       "not-supported": 21,
       "dns-broken": 1,
@@ -6791,15 +6788,15 @@
     },
     "education": {
      "pass": 40,
-     "fail": 3,
+     "fail": 2,
      "na": 4,
-     "unknown": 7,
+     "unknown": 8,
      "levels": {
-      "unreachable": 4,
+      "unreachable": 5,
       "supported": 40,
       "dns-broken": 3,
       "no-web": 4,
-      "not-supported": 3
+      "not-supported": 2
      }
     },
     "health": {
@@ -6810,16 +6807,16 @@
      "levels": {}
     },
     "business": {
-     "pass": 267,
-     "fail": 54,
+     "pass": 274,
+     "fail": 45,
      "na": 39,
-     "unknown": 67,
+     "unknown": 69,
      "levels": {
       "no-web": 39,
-      "not-supported": 30,
-      "unreachable": 52,
-      "supported": 267,
-      "no-https": 24,
+      "not-supported": 19,
+      "unreachable": 54,
+      "supported": 274,
+      "no-https": 26,
       "dns-broken": 15
      }
     },
@@ -6848,42 +6845,42 @@
    },
    "OM": {
     "all": {
-     "pass": 440,
-     "fail": 200,
-     "na": 134,
+     "pass": 456,
+     "fail": 182,
+     "na": 135,
      "unknown": 111,
      "levels": {
-      "supported": 440,
+      "supported": 456,
       "no-https": 26,
-      "not-supported": 174,
+      "not-supported": 156,
       "unreachable": 61,
-      "no-web": 134,
+      "no-web": 135,
       "dns-broken": 50
      }
     },
     "government": {
-     "pass": 44,
-     "fail": 89,
+     "pass": 45,
+     "fail": 88,
      "na": 30,
      "unknown": 28,
      "levels": {
-      "not-supported": 85,
-      "supported": 44,
+      "not-supported": 84,
+      "supported": 45,
+      "unreachable": 20,
       "dns-broken": 8,
       "no-web": 30,
-      "unreachable": 20,
       "no-https": 4
      }
     },
     "education": {
-     "pass": 117,
-     "fail": 39,
+     "pass": 124,
+     "fail": 31,
      "na": 14,
      "unknown": 14,
      "levels": {
       "unreachable": 10,
-      "supported": 117,
-      "not-supported": 35,
+      "supported": 124,
+      "not-supported": 27,
       "no-web": 14,
       "dns-broken": 4,
       "no-https": 4
@@ -6900,29 +6897,29 @@
      }
     },
     "business": {
-     "pass": 255,
-     "fail": 67,
-     "na": 86,
+     "pass": 262,
+     "fail": 58,
+     "na": 88,
      "unknown": 65,
      "levels": {
-      "supported": 255,
+      "supported": 262,
       "no-https": 18,
-      "not-supported": 49,
-      "no-web": 86,
+      "not-supported": 40,
+      "no-web": 88,
       "dns-broken": 34,
       "unreachable": 31
      }
     },
     "nonprofit": {
-     "pass": 19,
+     "pass": 20,
      "fail": 4,
-     "na": 2,
+     "na": 1,
      "unknown": 1,
      "levels": {
-      "supported": 19,
+      "supported": 20,
       "not-supported": 4,
-      "no-web": 2,
-      "dns-broken": 1
+      "dns-broken": 1,
+      "no-web": 1
      }
     },
     "network": {
@@ -6941,158 +6938,158 @@
   "legacy_tls": {
    "GCC": {
     "all": {
-     "pass": 8672,
-     "fail": 3609,
-     "na": 1074,
-     "unknown": 1900,
+     "pass": 8516,
+     "fail": 3627,
+     "na": 1076,
+     "unknown": 2018,
      "levels": {
-      "no-https": 439,
-      "refused": 8672,
-      "no-web": 1074,
-      "tls10": 3479,
-      "unreachable": 996,
-      "tls11": 130,
-      "dns-broken": 457,
-      "probe-failed": 8
+      "no-https": 445,
+      "refused": 8516,
+      "no-web": 1076,
+      "tls10": 3496,
+      "unreachable": 1107,
+      "tls11": 131,
+      "dns-broken": 455,
+      "probe-failed": 11
      }
     },
     "government": {
-     "pass": 750,
-     "fail": 197,
-     "na": 324,
-     "unknown": 621,
+     "pass": 715,
+     "fail": 193,
+     "na": 328,
+     "unknown": 658,
      "levels": {
-      "no-https": 95,
-      "no-web": 324,
-      "refused": 750,
-      "unreachable": 475,
-      "tls11": 26,
-      "tls10": 171,
-      "dns-broken": 47,
-      "probe-failed": 4
+      "no-https": 93,
+      "no-web": 328,
+      "refused": 715,
+      "unreachable": 514,
+      "tls11": 27,
+      "tls10": 166,
+      "dns-broken": 46,
+      "probe-failed": 5
      }
     },
     "education": {
-     "pass": 1320,
-     "fail": 327,
-     "na": 124,
-     "unknown": 188,
+     "pass": 1303,
+     "fail": 329,
+     "na": 125,
+     "unknown": 202,
      "levels": {
-      "refused": 1320,
-      "unreachable": 90,
-      "no-https": 54,
-      "tls10": 307,
-      "no-web": 124,
-      "dns-broken": 43,
-      "tls11": 20,
-      "probe-failed": 1
+      "refused": 1303,
+      "unreachable": 97,
+      "no-https": 56,
+      "tls10": 306,
+      "probe-failed": 5,
+      "no-web": 125,
+      "dns-broken": 44,
+      "tls11": 23
      }
     },
     "health": {
-     "pass": 129,
-     "fail": 35,
+     "pass": 127,
+     "fail": 32,
      "na": 15,
-     "unknown": 33,
+     "unknown": 38,
      "levels": {
       "no-web": 15,
-      "refused": 129,
+      "unreachable": 26,
+      "refused": 127,
       "dns-broken": 7,
-      "tls10": 31,
-      "no-https": 6,
-      "tls11": 4,
-      "unreachable": 20
+      "tls10": 28,
+      "no-https": 5,
+      "tls11": 4
      }
     },
     "business": {
-     "pass": 3918,
-     "fail": 814,
-     "na": 452,
-     "unknown": 804,
+     "pass": 3893,
+     "fail": 788,
+     "na": 453,
+     "unknown": 848,
      "levels": {
-      "no-web": 452,
-      "no-https": 251,
-      "tls10": 742,
-      "refused": 3918,
-      "unreachable": 311,
-      "tls11": 72,
-      "dns-broken": 239,
-      "probe-failed": 3
+      "no-web": 453,
+      "tls10": 719,
+      "refused": 3893,
+      "no-https": 257,
+      "unreachable": 354,
+      "tls11": 69,
+      "dns-broken": 236,
+      "probe-failed": 1
      }
     },
     "nonprofit": {
-     "pass": 2242,
-     "fail": 2136,
-     "na": 82,
-     "unknown": 159,
+     "pass": 2164,
+     "fail": 2187,
+     "na": 77,
+     "unknown": 180,
      "levels": {
-      "tls10": 2130,
-      "refused": 2242,
-      "unreachable": 52,
+      "tls10": 2181,
+      "refused": 2164,
+      "unreachable": 72,
+      "dns-broken": 83,
+      "no-web": 77,
       "no-https": 25,
-      "dns-broken": 82,
-      "no-web": 82,
       "tls11": 6
      }
     },
     "network": {
-     "pass": 313,
-     "fail": 100,
-     "na": 77,
-     "unknown": 95,
+     "pass": 314,
+     "fail": 98,
+     "na": 78,
+     "unknown": 92,
      "levels": {
-      "refused": 313,
-      "tls10": 98,
-      "no-web": 77,
+      "refused": 314,
+      "no-https": 9,
+      "no-web": 78,
+      "tls10": 96,
       "dns-broken": 39,
-      "unreachable": 48,
-      "no-https": 8,
+      "unreachable": 44,
       "tls11": 2
      }
     }
    },
    "KW": {
     "all": {
-     "pass": 1427,
-     "fail": 406,
+     "pass": 1413,
+     "fail": 396,
      "na": 140,
-     "unknown": 289,
+     "unknown": 308,
      "levels": {
-      "tls10": 364,
-      "refused": 1427,
-      "tls11": 42,
-      "unreachable": 122,
+      "tls10": 355,
+      "refused": 1413,
+      "tls11": 41,
+      "unreachable": 136,
       "no-web": 140,
-      "no-https": 81,
-      "dns-broken": 83,
-      "probe-failed": 3
+      "dns-broken": 82,
+      "no-https": 88,
+      "probe-failed": 2
      }
     },
     "government": {
-     "pass": 56,
-     "fail": 24,
-     "na": 15,
-     "unknown": 53,
+     "pass": 55,
+     "fail": 23,
+     "na": 14,
+     "unknown": 55,
      "levels": {
-      "tls11": 3,
-      "no-web": 15,
-      "refused": 56,
-      "unreachable": 37,
+      "tls11": 2,
+      "refused": 55,
+      "unreachable": 38,
       "tls10": 21,
-      "no-https": 8,
+      "no-https": 9,
       "probe-failed": 1,
+      "no-web": 14,
       "dns-broken": 7
      }
     },
     "education": {
-     "pass": 76,
-     "fail": 27,
+     "pass": 75,
+     "fail": 26,
      "na": 3,
-     "unknown": 17,
+     "unknown": 19,
      "levels": {
-      "refused": 76,
-      "tls10": 24,
+      "refused": 75,
+      "tls10": 23,
       "no-https": 8,
-      "unreachable": 8,
+      "unreachable": 10,
       "tls11": 3,
       "no-web": 3,
       "dns-broken": 1
@@ -7106,33 +7103,33 @@
      "levels": {}
     },
     "business": {
-     "pass": 1227,
-     "fail": 331,
-     "na": 116,
-     "unknown": 206,
+     "pass": 1215,
+     "fail": 322,
+     "na": 117,
+     "unknown": 222,
      "levels": {
-      "tls10": 295,
-      "refused": 1227,
+      "tls10": 286,
+      "refused": 1215,
       "tls11": 36,
-      "unreachable": 70,
-      "no-web": 116,
-      "no-https": 64,
-      "dns-broken": 70,
-      "probe-failed": 2
+      "unreachable": 82,
+      "no-web": 117,
+      "dns-broken": 69,
+      "no-https": 70,
+      "probe-failed": 1
      }
     },
     "nonprofit": {
      "pass": 62,
-     "fail": 24,
+     "fail": 25,
      "na": 4,
-     "unknown": 11,
+     "unknown": 10,
      "levels": {
       "refused": 62,
       "dns-broken": 5,
       "no-https": 1,
-      "tls10": 24,
+      "tls10": 25,
       "no-web": 4,
-      "unreachable": 5
+      "unreachable": 4
      }
     },
     "network": {
@@ -7149,157 +7146,157 @@
    },
    "SA": {
     "all": {
-     "pass": 4414,
-     "fail": 2667,
-     "na": 339,
-     "unknown": 623,
+     "pass": 4296,
+     "fail": 2699,
+     "na": 336,
+     "unknown": 697,
      "levels": {
-      "refused": 4414,
-      "tls10": 2633,
-      "no-https": 125,
-      "no-web": 339,
-      "unreachable": 334,
-      "dns-broken": 163,
-      "tls11": 34,
-      "probe-failed": 1
+      "refused": 4296,
+      "no-https": 130,
+      "tls10": 2667,
+      "no-web": 336,
+      "unreachable": 396,
+      "dns-broken": 164,
+      "tls11": 32,
+      "probe-failed": 7
      }
     },
     "government": {
-     "pass": 145,
-     "fail": 42,
-     "na": 53,
-     "unknown": 168,
+     "pass": 121,
+     "fail": 38,
+     "na": 54,
+     "unknown": 194,
      "levels": {
-      "no-web": 53,
-      "unreachable": 143,
-      "refused": 145,
-      "tls10": 39,
-      "dns-broken": 15,
-      "no-https": 9,
-      "probe-failed": 1,
-      "tls11": 3
+      "no-web": 54,
+      "unreachable": 165,
+      "refused": 121,
+      "tls10": 36,
+      "dns-broken": 14,
+      "no-https": 11,
+      "probe-failed": 4,
+      "tls11": 2
      }
     },
     "education": {
-     "pass": 888,
-     "fail": 225,
+     "pass": 878,
+     "fail": 226,
      "na": 76,
-     "unknown": 108,
+     "unknown": 118,
      "levels": {
-      "refused": 888,
-      "no-https": 34,
-      "tls10": 218,
+      "refused": 878,
+      "no-https": 38,
+      "tls10": 217,
       "no-web": 76,
-      "dns-broken": 29,
-      "unreachable": 45,
-      "tls11": 7
+      "dns-broken": 30,
+      "unreachable": 47,
+      "tls11": 9,
+      "probe-failed": 3
      }
     },
     "health": {
-     "pass": 127,
-     "fail": 34,
+     "pass": 125,
+     "fail": 31,
      "na": 15,
-     "unknown": 33,
+     "unknown": 38,
      "levels": {
       "no-web": 15,
-      "refused": 127,
+      "unreachable": 26,
+      "refused": 125,
       "dns-broken": 7,
-      "tls10": 31,
-      "no-https": 6,
-      "tls11": 3,
-      "unreachable": 20
+      "tls10": 28,
+      "no-https": 5,
+      "tls11": 3
      }
     },
     "business": {
-     "pass": 868,
-     "fail": 193,
-     "na": 64,
-     "unknown": 109,
+     "pass": 864,
+     "fail": 184,
+     "na": 63,
+     "unknown": 122,
      "levels": {
-      "no-https": 47,
-      "refused": 868,
-      "tls10": 179,
-      "no-web": 64,
-      "tls11": 14,
+      "tls10": 173,
+      "refused": 864,
+      "no-web": 63,
+      "no-https": 46,
       "dns-broken": 7,
-      "unreachable": 55
+      "unreachable": 69,
+      "tls11": 11
      }
     },
     "nonprofit": {
-     "pass": 2098,
-     "fail": 2076,
-     "na": 65,
-     "unknown": 131,
+     "pass": 2019,
+     "fail": 2125,
+     "na": 61,
+     "unknown": 154,
      "levels": {
-      "refused": 2098,
-      "unreachable": 36,
-      "tls10": 2071,
-      "no-https": 22,
-      "dns-broken": 73,
-      "no-web": 65,
-      "tls11": 5
+      "refused": 2019,
+      "unreachable": 58,
+      "tls10": 2120,
+      "dns-broken": 74,
+      "no-web": 61,
+      "tls11": 5,
+      "no-https": 22
      }
     },
     "network": {
-     "pass": 288,
-     "fail": 97,
-     "na": 66,
-     "unknown": 74,
+     "pass": 289,
+     "fail": 95,
+     "na": 67,
+     "unknown": 71,
      "levels": {
-      "refused": 288,
-      "tls10": 95,
-      "no-web": 66,
+      "refused": 289,
+      "no-https": 8,
+      "no-web": 67,
+      "tls10": 93,
       "dns-broken": 32,
-      "no-https": 7,
-      "unreachable": 35,
+      "unreachable": 31,
       "tls11": 2
      }
     }
    },
    "AE": {
     "all": {
-     "pass": 613,
-     "fail": 111,
+     "pass": 604,
+     "fail": 110,
      "na": 182,
-     "unknown": 268,
+     "unknown": 276,
      "levels": {
-      "no-https": 93,
-      "unreachable": 156,
-      "refused": 613,
+      "no-https": 87,
+      "unreachable": 171,
+      "refused": 604,
       "no-web": 182,
       "tls10": 101,
-      "tls11": 10,
-      "dns-broken": 18,
-      "probe-failed": 1
+      "tls11": 9,
+      "dns-broken": 18
      }
     },
     "government": {
-     "pass": 307,
-     "fail": 52,
+     "pass": 299,
+     "fail": 50,
      "na": 128,
-     "unknown": 206,
+     "unknown": 216,
      "levels": {
-      "no-https": 65,
-      "unreachable": 131,
-      "refused": 307,
+      "no-https": 61,
+      "unreachable": 145,
+      "refused": 299,
       "no-web": 128,
       "tls11": 7,
-      "tls10": 45,
+      "tls10": 43,
       "dns-broken": 10
      }
     },
     "education": {
-     "pass": 130,
-     "fail": 38,
+     "pass": 129,
+     "fail": 39,
      "na": 26,
-     "unknown": 26,
+     "unknown": 25,
      "levels": {
       "unreachable": 15,
-      "tls10": 36,
-      "refused": 130,
+      "tls10": 37,
+      "refused": 129,
       "tls11": 2,
       "no-web": 26,
-      "no-https": 7,
+      "no-https": 6,
       "dns-broken": 4
      }
     },
@@ -7314,16 +7311,14 @@
      "pass": 152,
      "fail": 17,
      "na": 22,
-     "unknown": 31,
+     "unknown": 30,
      "levels": {
       "refused": 152,
       "no-web": 22,
-      "tls10": 16,
+      "tls10": 17,
       "dns-broken": 4,
-      "no-https": 18,
-      "probe-failed": 1,
-      "tls11": 1,
-      "unreachable": 8
+      "no-https": 17,
+      "unreachable": 9
      }
     },
     "nonprofit": {
@@ -7353,47 +7348,48 @@
    },
    "QA": {
     "all": {
-     "pass": 1339,
-     "fail": 237,
-     "na": 178,
-     "unknown": 384,
+     "pass": 1330,
+     "fail": 233,
+     "na": 182,
+     "unknown": 398,
      "levels": {
-      "tls10": 228,
-      "refused": 1339,
-      "no-web": 178,
-      "no-https": 86,
-      "dns-broken": 122,
-      "tls11": 9,
-      "unreachable": 176
+      "tls10": 223,
+      "refused": 1330,
+      "no-web": 182,
+      "no-https": 85,
+      "probe-failed": 1,
+      "dns-broken": 120,
+      "tls11": 10,
+      "unreachable": 192
      }
     },
     "government": {
-     "pass": 68,
-     "fail": 24,
-     "na": 42,
+     "pass": 67,
+     "fail": 25,
+     "na": 46,
      "unknown": 68,
      "levels": {
-      "refused": 68,
-      "tls11": 4,
-      "no-web": 42,
+      "refused": 67,
+      "tls11": 5,
+      "no-web": 46,
       "dns-broken": 6,
-      "unreachable": 56,
+      "unreachable": 57,
       "tls10": 20,
-      "no-https": 6
+      "no-https": 5
      }
     },
     "education": {
-     "pass": 55,
-     "fail": 14,
-     "na": 1,
-     "unknown": 11,
+     "pass": 52,
+     "fail": 15,
+     "na": 2,
+     "unknown": 13,
      "levels": {
-      "refused": 55,
-      "tls10": 14,
-      "unreachable": 8,
+      "probe-failed": 1,
+      "refused": 52,
+      "tls10": 15,
+      "unreachable": 10,
       "dns-broken": 2,
-      "no-web": 1,
-      "no-https": 1
+      "no-web": 2
      }
     },
     "health": {
@@ -7404,28 +7400,28 @@
      "levels": {}
     },
     "business": {
-     "pass": 1172,
-     "fail": 172,
-     "na": 125,
-     "unknown": 283,
+     "pass": 1167,
+     "fail": 165,
+     "na": 124,
+     "unknown": 296,
      "levels": {
-      "refused": 1172,
-      "no-web": 125,
-      "tls10": 167,
-      "no-https": 79,
-      "dns-broken": 109,
-      "unreachable": 95,
+      "refused": 1167,
+      "no-web": 124,
+      "no-https": 80,
+      "tls10": 160,
+      "dns-broken": 107,
+      "unreachable": 109,
       "tls11": 5
      }
     },
     "nonprofit": {
      "pass": 32,
-     "fail": 25,
+     "fail": 26,
      "na": 7,
-     "unknown": 10,
+     "unknown": 9,
      "levels": {
-      "tls10": 25,
-      "unreachable": 8,
+      "tls10": 26,
+      "unreachable": 7,
       "refused": 32,
       "dns-broken": 2,
       "no-web": 7
@@ -7447,28 +7443,28 @@
    },
    "BH": {
     "all": {
-     "pass": 373,
-     "fail": 83,
+     "pass": 370,
+     "fail": 81,
      "na": 101,
-     "unknown": 196,
+     "unknown": 201,
      "levels": {
       "no-web": 101,
-      "refused": 373,
-      "unreachable": 147,
+      "refused": 370,
+      "unreachable": 151,
       "dns-broken": 21,
-      "tls10": 81,
-      "no-https": 28,
+      "tls10": 79,
+      "no-https": 29,
       "tls11": 2
      }
     },
     "government": {
-     "pass": 81,
+     "pass": 80,
      "fail": 21,
      "na": 56,
-     "unknown": 92,
+     "unknown": 93,
      "levels": {
-      "unreachable": 88,
-      "refused": 81,
+      "unreachable": 89,
+      "refused": 80,
       "no-web": 56,
       "tls10": 20,
       "dns-broken": 1,
@@ -7478,14 +7474,14 @@
     },
     "education": {
      "pass": 36,
-     "fail": 7,
+     "fail": 6,
      "na": 4,
-     "unknown": 7,
+     "unknown": 8,
      "levels": {
-      "unreachable": 4,
+      "unreachable": 5,
       "refused": 36,
       "dns-broken": 3,
-      "tls10": 7,
+      "tls10": 6,
       "no-web": 4
      }
     },
@@ -7497,16 +7493,16 @@
      "levels": {}
     },
     "business": {
-     "pass": 245,
-     "fail": 51,
+     "pass": 243,
+     "fail": 50,
      "na": 39,
-     "unknown": 92,
+     "unknown": 95,
      "levels": {
       "no-web": 39,
-      "refused": 245,
-      "unreachable": 52,
-      "tls10": 50,
-      "no-https": 25,
+      "refused": 243,
+      "unreachable": 54,
+      "tls10": 49,
+      "no-https": 26,
       "dns-broken": 15,
       "tls11": 1
      }
@@ -7536,47 +7532,46 @@
    },
    "OM": {
     "all": {
-     "pass": 506,
-     "fail": 105,
-     "na": 134,
-     "unknown": 140,
+     "pass": 503,
+     "fail": 108,
+     "na": 135,
+     "unknown": 138,
      "levels": {
-      "refused": 506,
+      "refused": 503,
       "no-https": 26,
-      "tls11": 33,
+      "tls11": 37,
       "unreachable": 61,
-      "no-web": 134,
+      "no-web": 135,
       "dns-broken": 50,
-      "tls10": 72,
-      "probe-failed": 3
+      "tls10": 71,
+      "probe-failed": 1
      }
     },
     "government": {
      "pass": 93,
-     "fail": 34,
+     "fail": 36,
      "na": 30,
-     "unknown": 34,
+     "unknown": 32,
      "levels": {
       "refused": 93,
-      "tls11": 8,
+      "tls11": 10,
       "tls10": 26,
+      "unreachable": 20,
       "dns-broken": 8,
       "no-web": 30,
-      "unreachable": 20,
-      "no-https": 4,
-      "probe-failed": 2
+      "no-https": 4
      }
     },
     "education": {
-     "pass": 135,
-     "fail": 16,
+     "pass": 133,
+     "fail": 17,
      "na": 14,
      "unknown": 19,
      "levels": {
       "unreachable": 10,
-      "refused": 135,
+      "refused": 133,
       "no-web": 14,
-      "tls11": 8,
+      "tls11": 9,
       "tls10": 8,
       "dns-broken": 4,
       "no-https": 4,
@@ -7594,29 +7589,29 @@
      }
     },
     "business": {
-     "pass": 254,
+     "pass": 252,
      "fail": 50,
-     "na": 86,
+     "na": 88,
      "unknown": 83,
      "levels": {
-      "refused": 254,
+      "refused": 252,
       "no-https": 18,
-      "tls11": 15,
-      "no-web": 86,
+      "tls11": 16,
+      "no-web": 88,
       "dns-broken": 34,
       "unreachable": 31,
-      "tls10": 35
+      "tls10": 34
      }
     },
     "nonprofit": {
-     "pass": 20,
+     "pass": 21,
      "fail": 3,
-     "na": 2,
+     "na": 1,
      "unknown": 1,
      "levels": {
-      "refused": 20,
-      "no-web": 2,
+      "refused": 21,
       "dns-broken": 1,
+      "no-web": 1,
       "tls10": 2,
       "tls11": 1
      }
@@ -7638,158 +7633,159 @@
   "pq_kex": {
    "GCC": {
     "all": {
-     "pass": 7009,
-     "fail": 5715,
-     "na": 1074,
-     "unknown": 1457,
+     "pass": 7077,
+     "fail": 5513,
+     "na": 1076,
+     "unknown": 1571,
      "levels": {
-      "no-https": 439,
-      "hybrid": 7009,
-      "no-web": 1074,
-      "classical": 4076,
-      "no-tls13": 1200,
-      "unreachable": 996,
-      "dns-broken": 457,
-      "probe-failed": 4
+      "no-https": 445,
+      "hybrid": 7077,
+      "no-web": 1076,
+      "classical": 4145,
+      "no-tls13": 923,
+      "unreachable": 1106,
+      "dns-broken": 455,
+      "probe-failed": 10
      }
     },
     "government": {
-     "pass": 295,
-     "fail": 749,
-     "na": 324,
-     "unknown": 524,
+     "pass": 294,
+     "fail": 706,
+     "na": 328,
+     "unknown": 566,
      "levels": {
-      "no-https": 95,
-      "no-web": 324,
-      "hybrid": 295,
-      "unreachable": 475,
-      "classical": 262,
-      "no-tls13": 392,
-      "dns-broken": 47,
-      "probe-failed": 2
+      "no-https": 93,
+      "no-web": 328,
+      "hybrid": 294,
+      "unreachable": 514,
+      "classical": 247,
+      "no-tls13": 366,
+      "dns-broken": 46,
+      "probe-failed": 6
      }
     },
     "education": {
-     "pass": 843,
-     "fail": 859,
-     "na": 124,
-     "unknown": 133,
+     "pass": 851,
+     "fail": 839,
+     "na": 125,
+     "unknown": 144,
      "levels": {
-      "hybrid": 843,
-      "classical": 617,
-      "unreachable": 90,
-      "no-https": 54,
-      "no-tls13": 188,
-      "no-web": 124,
-      "dns-broken": 43
+      "hybrid": 851,
+      "classical": 641,
+      "unreachable": 97,
+      "no-https": 56,
+      "no-tls13": 142,
+      "no-web": 125,
+      "dns-broken": 44,
+      "probe-failed": 3
      }
     },
     "health": {
-     "pass": 85,
-     "fail": 85,
+     "pass": 82,
+     "fail": 82,
      "na": 15,
-     "unknown": 27,
+     "unknown": 33,
      "levels": {
       "no-web": 15,
-      "classical": 66,
-      "hybrid": 85,
+      "unreachable": 26,
+      "hybrid": 82,
       "dns-broken": 7,
-      "no-tls13": 13,
-      "no-https": 6,
-      "unreachable": 20
+      "no-tls13": 8,
+      "classical": 69,
+      "no-https": 5
      }
     },
     "business": {
-     "pass": 2503,
-     "fail": 2481,
-     "na": 452,
-     "unknown": 552,
+     "pass": 2507,
+     "fail": 2432,
+     "na": 453,
+     "unknown": 590,
      "levels": {
-      "no-web": 452,
-      "no-https": 251,
-      "classical": 1750,
-      "hybrid": 2503,
-      "no-tls13": 480,
-      "unreachable": 311,
-      "dns-broken": 239,
-      "probe-failed": 2
+      "no-web": 453,
+      "classical": 1877,
+      "hybrid": 2507,
+      "no-https": 257,
+      "no-tls13": 298,
+      "unreachable": 353,
+      "dns-broken": 236,
+      "probe-failed": 1
      }
     },
     "nonprofit": {
-     "pass": 3053,
-     "fail": 1350,
-     "na": 82,
-     "unknown": 134,
+     "pass": 3112,
+     "fail": 1264,
+     "na": 77,
+     "unknown": 155,
      "levels": {
-      "no-tls13": 108,
-      "hybrid": 3053,
-      "unreachable": 52,
-      "classical": 1217,
-      "no-https": 25,
-      "dns-broken": 82,
-      "no-web": 82
+      "no-tls13": 95,
+      "hybrid": 3112,
+      "unreachable": 72,
+      "classical": 1144,
+      "dns-broken": 83,
+      "no-web": 77,
+      "no-https": 25
      }
     },
     "network": {
-     "pass": 230,
-     "fail": 191,
-     "na": 77,
-     "unknown": 87,
+     "pass": 231,
+     "fail": 190,
+     "na": 78,
+     "unknown": 83,
      "levels": {
-      "classical": 164,
-      "hybrid": 230,
-      "no-web": 77,
+      "classical": 167,
+      "no-https": 9,
+      "no-web": 78,
+      "hybrid": 231,
       "dns-broken": 39,
-      "unreachable": 48,
-      "no-https": 8,
-      "no-tls13": 19
+      "unreachable": 44,
+      "no-tls13": 14
      }
     }
    },
    "KW": {
     "all": {
-     "pass": 997,
-     "fail": 919,
+     "pass": 992,
+     "fail": 906,
      "na": 140,
-     "unknown": 206,
+     "unknown": 219,
      "levels": {
-      "classical": 657,
-      "hybrid": 997,
-      "no-tls13": 181,
-      "unreachable": 122,
+      "classical": 685,
+      "hybrid": 992,
+      "no-tls13": 133,
+      "unreachable": 136,
       "no-web": 140,
-      "no-https": 81,
-      "dns-broken": 83,
+      "dns-broken": 82,
+      "no-https": 88,
       "probe-failed": 1
      }
     },
     "government": {
      "pass": 27,
-     "fail": 61,
-     "na": 15,
-     "unknown": 45,
+     "fail": 60,
+     "na": 14,
+     "unknown": 46,
      "levels": {
-      "classical": 34,
-      "no-web": 15,
-      "unreachable": 37,
-      "no-tls13": 19,
-      "no-https": 8,
+      "classical": 33,
+      "unreachable": 38,
+      "no-tls13": 18,
+      "no-https": 9,
       "hybrid": 27,
       "probe-failed": 1,
+      "no-web": 14,
       "dns-broken": 7
      }
     },
     "education": {
-     "pass": 52,
-     "fail": 59,
+     "pass": 51,
+     "fail": 58,
      "na": 3,
-     "unknown": 9,
+     "unknown": 11,
      "levels": {
-      "classical": 32,
-      "no-tls13": 19,
-      "hybrid": 52,
+      "classical": 35,
+      "no-tls13": 15,
+      "hybrid": 51,
       "no-https": 8,
-      "unreachable": 8,
+      "unreachable": 10,
       "no-web": 3,
       "dns-broken": 1
      }
@@ -7802,33 +7798,33 @@
      "levels": {}
     },
     "business": {
-     "pass": 882,
-     "fail": 742,
-     "na": 116,
-     "unknown": 140,
+     "pass": 876,
+     "fail": 732,
+     "na": 117,
+     "unknown": 151,
      "levels": {
-      "classical": 546,
-      "hybrid": 882,
-      "no-tls13": 132,
-      "unreachable": 70,
-      "no-web": 116,
-      "no-https": 64,
-      "dns-broken": 70
+      "classical": 570,
+      "hybrid": 876,
+      "no-tls13": 92,
+      "unreachable": 82,
+      "no-web": 117,
+      "dns-broken": 69,
+      "no-https": 70
      }
     },
     "nonprofit": {
-     "pass": 35,
-     "fail": 52,
+     "pass": 37,
+     "fail": 51,
      "na": 4,
-     "unknown": 10,
+     "unknown": 9,
      "levels": {
-      "classical": 42,
+      "classical": 43,
       "dns-broken": 5,
       "no-https": 1,
-      "hybrid": 35,
+      "hybrid": 37,
       "no-web": 4,
-      "no-tls13": 9,
-      "unreachable": 5
+      "no-tls13": 7,
+      "unreachable": 4
      }
     },
     "network": {
@@ -7839,134 +7835,134 @@
      "levels": {
       "unreachable": 2,
       "no-web": 2,
-      "no-tls13": 2,
-      "classical": 3,
+      "no-tls13": 1,
+      "classical": 4,
       "hybrid": 1
      }
     }
    },
    "SA": {
     "all": {
-     "pass": 4469,
-     "fail": 2736,
-     "na": 339,
-     "unknown": 499,
+     "pass": 4532,
+     "fail": 2593,
+     "na": 336,
+     "unknown": 567,
      "levels": {
-      "hybrid": 4469,
-      "classical": 2175,
-      "no-https": 125,
-      "no-web": 339,
-      "unreachable": 334,
-      "no-tls13": 436,
-      "dns-broken": 163,
-      "probe-failed": 2
+      "hybrid": 4532,
+      "classical": 2159,
+      "no-https": 130,
+      "no-web": 336,
+      "unreachable": 396,
+      "no-tls13": 304,
+      "dns-broken": 164,
+      "probe-failed": 7
      }
     },
     "government": {
-     "pass": 45,
-     "fail": 151,
-     "na": 53,
-     "unknown": 159,
+     "pass": 44,
+     "fail": 125,
+     "na": 54,
+     "unknown": 184,
      "levels": {
-      "no-web": 53,
-      "unreachable": 143,
-      "hybrid": 45,
-      "dns-broken": 15,
-      "no-tls13": 91,
-      "no-https": 9,
-      "classical": 51,
-      "probe-failed": 1
+      "no-web": 54,
+      "unreachable": 165,
+      "hybrid": 44,
+      "dns-broken": 14,
+      "no-tls13": 71,
+      "no-https": 11,
+      "probe-failed": 5,
+      "classical": 43
      }
     },
     "education": {
-     "pass": 612,
-     "fail": 535,
+     "pass": 620,
+     "fail": 523,
      "na": 76,
-     "unknown": 74,
+     "unknown": 79,
      "levels": {
-      "hybrid": 612,
-      "classical": 407,
-      "no-https": 34,
-      "no-tls13": 94,
+      "hybrid": 620,
+      "classical": 417,
+      "no-https": 38,
       "no-web": 76,
-      "dns-broken": 29,
-      "unreachable": 45
+      "no-tls13": 68,
+      "dns-broken": 30,
+      "unreachable": 47,
+      "probe-failed": 2
      }
     },
     "health": {
-     "pass": 85,
-     "fail": 82,
+     "pass": 82,
+     "fail": 79,
      "na": 15,
-     "unknown": 27,
+     "unknown": 33,
      "levels": {
       "no-web": 15,
-      "classical": 64,
-      "hybrid": 85,
+      "unreachable": 26,
+      "hybrid": 82,
       "dns-broken": 7,
-      "no-tls13": 12,
-      "no-https": 6,
-      "unreachable": 20
+      "no-tls13": 7,
+      "classical": 67,
+      "no-https": 5
      }
     },
     "business": {
-     "pass": 530,
-     "fail": 577,
-     "na": 64,
-     "unknown": 63,
+     "pass": 533,
+     "fail": 561,
+     "na": 63,
+     "unknown": 76,
      "levels": {
-      "no-https": 47,
-      "hybrid": 530,
-      "classical": 372,
-      "no-web": 64,
-      "no-tls13": 158,
+      "classical": 422,
+      "hybrid": 533,
+      "no-web": 63,
+      "no-tls13": 93,
+      "no-https": 46,
       "dns-broken": 7,
-      "unreachable": 55,
-      "probe-failed": 1
+      "unreachable": 69
      }
     },
     "nonprofit": {
-     "pass": 2980,
-     "fail": 1216,
-     "na": 65,
-     "unknown": 109,
+     "pass": 3036,
+     "fail": 1130,
+     "na": 61,
+     "unknown": 132,
      "levels": {
-      "hybrid": 2980,
-      "unreachable": 36,
-      "classical": 1129,
-      "no-tls13": 65,
-      "no-https": 22,
-      "dns-broken": 73,
-      "no-web": 65
+      "hybrid": 3036,
+      "unreachable": 58,
+      "no-tls13": 53,
+      "classical": 1055,
+      "dns-broken": 74,
+      "no-web": 61,
+      "no-https": 22
      }
     },
     "network": {
      "pass": 217,
      "fail": 175,
-     "na": 66,
-     "unknown": 67,
+     "na": 67,
+     "unknown": 63,
      "levels": {
-      "classical": 152,
+      "classical": 155,
+      "no-https": 8,
+      "no-web": 67,
       "hybrid": 217,
-      "no-web": 66,
       "dns-broken": 32,
-      "no-https": 7,
-      "unreachable": 35,
-      "no-tls13": 16
+      "unreachable": 31,
+      "no-tls13": 12
      }
     }
    },
    "AE": {
     "all": {
      "pass": 292,
-     "fail": 525,
+     "fail": 508,
      "na": 182,
-     "unknown": 175,
+     "unknown": 190,
      "levels": {
-      "no-https": 93,
-      "unreachable": 156,
-      "classical": 254,
-      "no-tls13": 178,
+      "no-https": 87,
+      "unreachable": 171,
+      "classical": 260,
       "no-web": 182,
+      "no-tls13": 161,
       "hybrid": 292,
       "dns-broken": 18,
       "probe-failed": 1
@@ -7974,31 +7970,32 @@
     },
     "government": {
      "pass": 111,
-     "fail": 313,
+     "fail": 299,
      "na": 128,
-     "unknown": 141,
+     "unknown": 155,
      "levels": {
-      "no-https": 65,
-      "unreachable": 131,
-      "classical": 111,
+      "no-https": 61,
+      "unreachable": 145,
+      "classical": 106,
       "no-web": 128,
-      "no-tls13": 137,
+      "no-tls13": 132,
       "hybrid": 111,
       "dns-broken": 10
      }
     },
     "education": {
      "pass": 81,
-     "fail": 94,
+     "fail": 92,
      "na": 26,
-     "unknown": 19,
+     "unknown": 20,
      "levels": {
       "unreachable": 15,
-      "no-tls13": 25,
-      "classical": 62,
+      "no-tls13": 21,
+      "classical": 65,
       "no-web": 26,
       "hybrid": 81,
-      "no-https": 7,
+      "probe-failed": 1,
+      "no-https": 6,
       "dns-broken": 4
      }
     },
@@ -8010,19 +8007,18 @@
      "levels": {}
     },
     "business": {
-     "pass": 85,
+     "pass": 84,
      "fail": 102,
      "na": 22,
      "unknown": 13,
      "levels": {
-      "classical": 69,
-      "no-tls13": 15,
-      "hybrid": 85,
+      "classical": 78,
+      "hybrid": 84,
       "no-web": 22,
       "dns-broken": 4,
-      "no-https": 18,
-      "probe-failed": 1,
-      "unreachable": 8
+      "no-https": 17,
+      "no-tls13": 7,
+      "unreachable": 9
      }
     },
     "nonprofit": {
@@ -8039,63 +8035,62 @@
      }
     },
     "network": {
-     "pass": 2,
-     "fail": 4,
+     "pass": 3,
+     "fail": 3,
      "na": 4,
      "unknown": 2,
      "levels": {
       "no-web": 4,
       "unreachable": 2,
       "no-https": 1,
-      "classical": 3,
-      "hybrid": 2
+      "classical": 2,
+      "hybrid": 3
      }
     }
    },
    "QA": {
     "all": {
-     "pass": 752,
-     "fail": 910,
-     "na": 178,
-     "unknown": 298,
+     "pass": 759,
+     "fail": 891,
+     "na": 182,
+     "unknown": 311,
      "levels": {
-      "no-tls13": 177,
-      "hybrid": 752,
-      "no-web": 178,
-      "classical": 647,
-      "no-https": 86,
-      "dns-broken": 122,
-      "unreachable": 176
+      "no-tls13": 125,
+      "hybrid": 759,
+      "no-web": 182,
+      "classical": 681,
+      "no-https": 85,
+      "dns-broken": 120,
+      "unreachable": 191
      }
     },
     "government": {
      "pass": 27,
-     "fail": 71,
-     "na": 42,
-     "unknown": 62,
+     "fail": 70,
+     "na": 46,
+     "unknown": 63,
      "levels": {
       "hybrid": 27,
       "classical": 25,
-      "no-web": 42,
+      "no-web": 46,
       "dns-broken": 6,
       "no-tls13": 40,
-      "unreachable": 56,
-      "no-https": 6
+      "unreachable": 57,
+      "no-https": 5
      }
     },
     "education": {
      "pass": 24,
-     "fail": 46,
-     "na": 1,
-     "unknown": 10,
+     "fail": 44,
+     "na": 2,
+     "unknown": 12,
      "levels": {
-      "classical": 33,
-      "no-tls13": 12,
+      "classical": 35,
       "hybrid": 24,
-      "unreachable": 8,
+      "no-tls13": 9,
+      "unreachable": 10,
       "dns-broken": 2,
-      "no-web": 1,
-      "no-https": 1
+      "no-web": 2
      }
     },
     "health": {
@@ -8106,28 +8101,28 @@
      "levels": {}
     },
     "business": {
-     "pass": 682,
-     "fail": 741,
-     "na": 125,
-     "unknown": 204,
+     "pass": 689,
+     "fail": 724,
+     "na": 124,
+     "unknown": 215,
      "levels": {
-      "hybrid": 682,
-      "no-web": 125,
-      "classical": 564,
-      "no-tls13": 98,
-      "no-https": 79,
-      "dns-broken": 109,
-      "unreachable": 95
+      "hybrid": 689,
+      "no-web": 124,
+      "classical": 596,
+      "no-https": 80,
+      "dns-broken": 107,
+      "no-tls13": 48,
+      "unreachable": 108
      }
     },
     "nonprofit": {
      "pass": 11,
-     "fail": 46,
+     "fail": 47,
      "na": 7,
-     "unknown": 10,
+     "unknown": 9,
      "levels": {
-      "no-tls13": 26,
-      "unreachable": 8,
+      "no-tls13": 27,
+      "unreachable": 7,
       "classical": 20,
       "dns-broken": 2,
       "hybrid": 11,
@@ -8152,46 +8147,47 @@
    "BH": {
     "all": {
      "pass": 276,
-     "fail": 208,
+     "fail": 203,
      "na": 101,
-     "unknown": 168,
+     "unknown": 173,
      "levels": {
       "no-web": 101,
-      "no-tls13": 56,
-      "unreachable": 147,
-      "classical": 124,
+      "no-tls13": 45,
+      "unreachable": 151,
+      "classical": 129,
       "hybrid": 276,
       "dns-broken": 21,
-      "no-https": 28
+      "no-https": 29,
+      "probe-failed": 1
      }
     },
     "government": {
      "pass": 76,
-     "fail": 29,
+     "fail": 28,
      "na": 56,
-     "unknown": 89,
+     "unknown": 90,
      "levels": {
-      "unreachable": 88,
+      "unreachable": 89,
       "hybrid": 76,
       "no-web": 56,
       "no-tls13": 21,
       "dns-broken": 1,
       "no-https": 3,
-      "classical": 5
+      "classical": 4
      }
     },
     "education": {
      "pass": 26,
-     "fail": 17,
+     "fail": 16,
      "na": 4,
-     "unknown": 7,
+     "unknown": 8,
      "levels": {
-      "unreachable": 4,
+      "unreachable": 5,
       "hybrid": 26,
       "dns-broken": 3,
       "classical": 14,
       "no-web": 4,
-      "no-tls13": 3
+      "no-tls13": 2
      }
     },
     "health": {
@@ -8203,17 +8199,18 @@
     },
     "business": {
      "pass": 166,
-     "fail": 155,
+     "fail": 152,
      "na": 39,
-     "unknown": 67,
+     "unknown": 70,
      "levels": {
       "no-web": 39,
-      "no-tls13": 29,
-      "unreachable": 52,
-      "classical": 101,
+      "no-tls13": 19,
+      "unreachable": 54,
+      "classical": 107,
       "hybrid": 166,
-      "no-https": 25,
-      "dns-broken": 15
+      "no-https": 26,
+      "dns-broken": 15,
+      "probe-failed": 1
      }
     },
     "nonprofit": {
@@ -8242,17 +8239,17 @@
    },
    "OM": {
     "all": {
-     "pass": 223,
-     "fail": 417,
-     "na": 134,
+     "pass": 226,
+     "fail": 412,
+     "na": 135,
      "unknown": 111,
      "levels": {
-      "hybrid": 223,
+      "hybrid": 226,
       "no-https": 26,
-      "no-tls13": 172,
-      "classical": 219,
+      "no-tls13": 155,
+      "classical": 231,
       "unreachable": 61,
-      "no-web": 134,
+      "no-web": 135,
       "dns-broken": 50
      }
     },
@@ -8265,22 +8262,22 @@
       "no-tls13": 84,
       "classical": 36,
       "hybrid": 9,
+      "unreachable": 20,
       "dns-broken": 8,
       "no-web": 30,
-      "unreachable": 20,
       "no-https": 4
      }
     },
     "education": {
-     "pass": 48,
-     "fail": 108,
+     "pass": 49,
+     "fail": 106,
      "na": 14,
      "unknown": 14,
      "levels": {
       "unreachable": 10,
-      "classical": 69,
-      "no-tls13": 35,
-      "hybrid": 48,
+      "classical": 75,
+      "hybrid": 49,
+      "no-tls13": 27,
       "no-web": 14,
       "dns-broken": 4,
       "no-https": 4
@@ -8297,31 +8294,31 @@
      }
     },
     "business": {
-     "pass": 158,
-     "fail": 164,
-     "na": 86,
+     "pass": 159,
+     "fail": 161,
+     "na": 88,
      "unknown": 65,
      "levels": {
-      "hybrid": 158,
+      "hybrid": 159,
       "no-https": 18,
-      "no-tls13": 48,
-      "classical": 98,
-      "no-web": 86,
+      "no-tls13": 39,
+      "classical": 104,
+      "no-web": 88,
       "dns-broken": 34,
       "unreachable": 31
      }
     },
     "nonprofit": {
-     "pass": 6,
+     "pass": 7,
      "fail": 17,
-     "na": 2,
+     "na": 1,
      "unknown": 1,
      "levels": {
       "classical": 13,
-      "hybrid": 6,
+      "hybrid": 7,
       "no-tls13": 4,
-      "no-web": 2,
-      "dns-broken": 1
+      "dns-broken": 1,
+      "no-web": 1
      }
     },
     "network": {
@@ -8341,91 +8338,92 @@
   "security_txt": {
    "GCC": {
     "all": {
-     "pass": 250,
-     "fail": 12470,
-     "na": 1074,
-     "unknown": 1461,
+     "pass": 251,
+     "fail": 12339,
+     "na": 1076,
+     "unknown": 1571,
      "levels": {
-      "missing": 12426,
-      "no-web": 1074,
-      "unreachable": 997,
-      "valid": 250,
-      "dns-broken": 457,
+      "missing": 12294,
+      "no-web": 1076,
+      "unreachable": 1105,
+      "valid": 251,
+      "dns-broken": 455,
       "expired": 15,
-      "fetch-error": 7,
-      "incomplete": 29
+      "fetch-error": 11,
+      "incomplete": 30
      }
     },
     "government": {
      "pass": 11,
-     "fail": 1032,
-     "na": 324,
-     "unknown": 525,
+     "fail": 992,
+     "na": 328,
+     "unknown": 563,
      "levels": {
-      "missing": 1032,
-      "no-web": 324,
-      "unreachable": 476,
-      "dns-broken": 47,
-      "valid": 11,
-      "fetch-error": 2
+      "missing": 992,
+      "no-web": 328,
+      "unreachable": 513,
+      "dns-broken": 46,
+      "fetch-error": 4,
+      "valid": 11
      }
     },
     "education": {
      "pass": 25,
-     "fail": 1676,
-     "na": 124,
-     "unknown": 134,
+     "fail": 1666,
+     "na": 125,
+     "unknown": 143,
      "levels": {
-      "missing": 1665,
-      "unreachable": 90,
-      "no-web": 124,
-      "dns-broken": 43,
+      "missing": 1655,
+      "unreachable": 97,
+      "no-web": 125,
+      "dns-broken": 44,
       "valid": 25,
       "expired": 7,
-      "fetch-error": 1,
+      "fetch-error": 2,
       "incomplete": 4
      }
     },
     "health": {
      "pass": 2,
-     "fail": 168,
+     "fail": 161,
      "na": 15,
-     "unknown": 27,
+     "unknown": 34,
      "levels": {
       "no-web": 15,
-      "missing": 168,
+      "unreachable": 26,
+      "missing": 161,
       "dns-broken": 7,
-      "valid": 2,
-      "unreachable": 20
+      "fetch-error": 1,
+      "valid": 2
      }
     },
     "business": {
-     "pass": 87,
-     "fail": 4896,
-     "na": 452,
-     "unknown": 553,
+     "pass": 90,
+     "fail": 4847,
+     "na": 453,
+     "unknown": 592,
      "levels": {
-      "no-web": 452,
-      "missing": 4865,
-      "unreachable": 311,
-      "valid": 87,
-      "dns-broken": 239,
+      "no-web": 453,
+      "missing": 4815,
+      "unreachable": 353,
+      "valid": 90,
+      "dns-broken": 236,
       "expired": 7,
       "fetch-error": 3,
-      "incomplete": 24
+      "incomplete": 25
      }
     },
     "nonprofit": {
-     "pass": 119,
-     "fail": 4283,
-     "na": 82,
-     "unknown": 135,
+     "pass": 117,
+     "fail": 4258,
+     "na": 77,
+     "unknown": 156,
      "levels": {
-      "missing": 4282,
-      "unreachable": 52,
-      "dns-broken": 82,
-      "valid": 119,
-      "no-web": 82,
+      "missing": 4257,
+      "unreachable": 72,
+      "dns-broken": 83,
+      "valid": 117,
+      "no-web": 77,
       "incomplete": 1,
       "fetch-error": 1
      }
@@ -8433,13 +8431,13 @@
     "network": {
      "pass": 6,
      "fail": 415,
-     "na": 77,
-     "unknown": 87,
+     "na": 78,
+     "unknown": 83,
      "levels": {
       "missing": 414,
-      "no-web": 77,
+      "no-web": 78,
       "dns-broken": 39,
-      "unreachable": 48,
+      "unreachable": 44,
       "valid": 6,
       "expired": 1
      }
@@ -8447,41 +8445,42 @@
    },
    "KW": {
     "all": {
-     "pass": 13,
-     "fail": 1902,
+     "pass": 14,
+     "fail": 1882,
      "na": 140,
-     "unknown": 207,
+     "unknown": 221,
      "levels": {
-      "missing": 1894,
-      "unreachable": 122,
+      "missing": 1874,
+      "unreachable": 136,
       "no-web": 140,
-      "valid": 13,
-      "dns-broken": 83,
+      "dns-broken": 82,
+      "valid": 14,
       "expired": 3,
-      "fetch-error": 2,
+      "fetch-error": 3,
       "incomplete": 5
      }
     },
     "government": {
      "pass": 0,
-     "fail": 89,
-     "na": 15,
-     "unknown": 44,
+     "fail": 87,
+     "na": 14,
+     "unknown": 46,
      "levels": {
-      "missing": 89,
-      "no-web": 15,
-      "unreachable": 37,
+      "missing": 87,
+      "unreachable": 38,
+      "fetch-error": 1,
+      "no-web": 14,
       "dns-broken": 7
      }
     },
     "education": {
      "pass": 2,
-     "fail": 109,
+     "fail": 107,
      "na": 3,
-     "unknown": 9,
+     "unknown": 11,
      "levels": {
-      "missing": 109,
-      "unreachable": 8,
+      "missing": 107,
+      "unreachable": 10,
       "no-web": 3,
       "valid": 2,
       "dns-broken": 1
@@ -8495,16 +8494,16 @@
      "levels": {}
     },
     "business": {
-     "pass": 11,
-     "fail": 1611,
-     "na": 116,
-     "unknown": 142,
+     "pass": 12,
+     "fail": 1594,
+     "na": 117,
+     "unknown": 153,
      "levels": {
-      "missing": 1603,
-      "unreachable": 70,
-      "no-web": 116,
-      "valid": 11,
-      "dns-broken": 70,
+      "missing": 1586,
+      "unreachable": 82,
+      "no-web": 117,
+      "dns-broken": 69,
+      "valid": 12,
       "expired": 3,
       "fetch-error": 2,
       "incomplete": 5
@@ -8512,14 +8511,14 @@
     },
     "nonprofit": {
      "pass": 0,
-     "fail": 87,
+     "fail": 88,
      "na": 4,
-     "unknown": 10,
+     "unknown": 9,
      "levels": {
-      "missing": 87,
+      "missing": 88,
       "dns-broken": 5,
       "no-web": 4,
-      "unreachable": 5
+      "unreachable": 4
      }
     },
     "network": {
@@ -8537,87 +8536,89 @@
    "SA": {
     "all": {
      "pass": 204,
-     "fail": 7001,
-     "na": 339,
-     "unknown": 499,
+     "fail": 6924,
+     "na": 336,
+     "unknown": 564,
      "levels": {
-      "missing": 6986,
-      "no-web": 339,
-      "unreachable": 334,
+      "missing": 6909,
+      "no-web": 336,
+      "unreachable": 395,
       "valid": 204,
-      "dns-broken": 163,
+      "dns-broken": 164,
       "expired": 7,
-      "incomplete": 8,
-      "fetch-error": 2
+      "fetch-error": 5,
+      "incomplete": 8
      }
     },
     "government": {
      "pass": 4,
-     "fail": 192,
-     "na": 53,
-     "unknown": 159,
+     "fail": 169,
+     "na": 54,
+     "unknown": 180,
      "levels": {
-      "no-web": 53,
-      "unreachable": 143,
-      "missing": 192,
-      "dns-broken": 15,
-      "valid": 4,
-      "fetch-error": 1
+      "no-web": 54,
+      "unreachable": 164,
+      "missing": 169,
+      "dns-broken": 14,
+      "fetch-error": 2,
+      "valid": 4
      }
     },
     "education": {
      "pass": 18,
-     "fail": 1129,
+     "fail": 1126,
      "na": 76,
-     "unknown": 74,
+     "unknown": 78,
      "levels": {
-      "missing": 1120,
+      "missing": 1117,
       "no-web": 76,
       "valid": 18,
-      "dns-broken": 29,
+      "dns-broken": 30,
       "expired": 6,
-      "unreachable": 45,
-      "incomplete": 3
+      "unreachable": 47,
+      "incomplete": 3,
+      "fetch-error": 1
      }
     },
     "health": {
      "pass": 2,
-     "fail": 165,
+     "fail": 158,
      "na": 15,
-     "unknown": 27,
+     "unknown": 34,
      "levels": {
       "no-web": 15,
-      "missing": 165,
+      "unreachable": 26,
+      "missing": 158,
       "dns-broken": 7,
-      "valid": 2,
-      "unreachable": 20
+      "fetch-error": 1,
+      "valid": 2
      }
     },
     "business": {
-     "pass": 56,
-     "fail": 1052,
-     "na": 64,
-     "unknown": 62,
+     "pass": 58,
+     "fail": 1036,
+     "na": 63,
+     "unknown": 76,
      "levels": {
-      "missing": 1048,
-      "valid": 56,
-      "no-web": 64,
+      "missing": 1032,
+      "valid": 58,
+      "no-web": 63,
       "dns-broken": 7,
-      "unreachable": 55,
+      "unreachable": 69,
       "incomplete": 4
      }
     },
     "nonprofit": {
-     "pass": 118,
-     "fail": 4077,
-     "na": 65,
-     "unknown": 110,
+     "pass": 116,
+     "fail": 4049,
+     "na": 61,
+     "unknown": 133,
      "levels": {
-      "missing": 4076,
-      "unreachable": 36,
-      "dns-broken": 73,
-      "valid": 118,
-      "no-web": 65,
+      "missing": 4048,
+      "unreachable": 58,
+      "dns-broken": 74,
+      "valid": 116,
+      "no-web": 61,
       "incomplete": 1,
       "fetch-error": 1
      }
@@ -8625,13 +8626,13 @@
     "network": {
      "pass": 6,
      "fail": 386,
-     "na": 66,
-     "unknown": 67,
+     "na": 67,
+     "unknown": 63,
      "levels": {
       "missing": 385,
-      "no-web": 66,
+      "no-web": 67,
       "dns-broken": 32,
-      "unreachable": 35,
+      "unreachable": 31,
       "valid": 6,
       "expired": 1
      }
@@ -8640,12 +8641,12 @@
    "AE": {
     "all": {
      "pass": 7,
-     "fail": 811,
+     "fail": 794,
      "na": 182,
-     "unknown": 174,
+     "unknown": 189,
      "levels": {
-      "missing": 807,
-      "unreachable": 156,
+      "missing": 790,
+      "unreachable": 171,
       "no-web": 182,
       "valid": 7,
       "dns-broken": 18,
@@ -8655,12 +8656,12 @@
     },
     "government": {
      "pass": 4,
-     "fail": 420,
+     "fail": 406,
      "na": 128,
-     "unknown": 141,
+     "unknown": 155,
      "levels": {
-      "missing": 420,
-      "unreachable": 131,
+      "missing": 406,
+      "unreachable": 145,
       "no-web": 128,
       "valid": 4,
       "dns-broken": 10
@@ -8668,12 +8669,12 @@
     },
     "education": {
      "pass": 0,
-     "fail": 175,
+     "fail": 174,
      "na": 26,
      "unknown": 19,
      "levels": {
       "unreachable": 15,
-      "missing": 174,
+      "missing": 173,
       "no-web": 26,
       "incomplete": 1,
       "dns-broken": 4
@@ -8688,15 +8689,15 @@
     },
     "business": {
      "pass": 3,
-     "fail": 185,
+     "fail": 183,
      "na": 22,
-     "unknown": 12,
+     "unknown": 13,
      "levels": {
-      "missing": 182,
+      "missing": 180,
       "no-web": 22,
       "valid": 3,
       "dns-broken": 4,
-      "unreachable": 8,
+      "unreachable": 9,
       "incomplete": 2,
       "expired": 1
      }
@@ -8726,28 +8727,28 @@
    "QA": {
     "all": {
      "pass": 14,
-     "fail": 1644,
-     "na": 178,
-     "unknown": 302,
+     "fail": 1633,
+     "na": 182,
+     "unknown": 314,
      "levels": {
-      "missing": 1637,
-      "no-web": 178,
-      "dns-broken": 122,
-      "unreachable": 177,
+      "missing": 1625,
+      "no-web": 182,
+      "dns-broken": 120,
+      "unreachable": 191,
       "valid": 14,
       "fetch-error": 3,
-      "incomplete": 6,
+      "incomplete": 7,
       "expired": 1
      }
     },
     "government": {
      "pass": 1,
      "fail": 95,
-     "na": 42,
+     "na": 46,
      "unknown": 64,
      "levels": {
       "missing": 95,
-      "no-web": 42,
+      "no-web": 46,
       "dns-broken": 6,
       "unreachable": 57,
       "valid": 1,
@@ -8756,16 +8757,16 @@
     },
     "education": {
      "pass": 1,
-     "fail": 68,
-     "na": 1,
-     "unknown": 11,
+     "fail": 66,
+     "na": 2,
+     "unknown": 13,
      "levels": {
-      "missing": 68,
+      "missing": 66,
       "fetch-error": 1,
-      "unreachable": 8,
+      "unreachable": 10,
       "dns-broken": 2,
       "valid": 1,
-      "no-web": 1
+      "no-web": 2
      }
     },
     "health": {
@@ -8777,28 +8778,28 @@
     },
     "business": {
      "pass": 12,
-     "fail": 1410,
-     "na": 125,
-     "unknown": 205,
+     "fail": 1400,
+     "na": 124,
+     "unknown": 216,
      "levels": {
-      "missing": 1403,
-      "no-web": 125,
-      "dns-broken": 109,
-      "unreachable": 95,
+      "missing": 1392,
+      "no-web": 124,
+      "dns-broken": 107,
+      "unreachable": 108,
       "valid": 12,
-      "incomplete": 6,
+      "incomplete": 7,
       "expired": 1,
       "fetch-error": 1
      }
     },
     "nonprofit": {
      "pass": 0,
-     "fail": 57,
+     "fail": 58,
      "na": 7,
-     "unknown": 10,
+     "unknown": 9,
      "levels": {
-      "missing": 57,
-      "unreachable": 8,
+      "missing": 58,
+      "unreachable": 7,
       "dns-broken": 2,
       "no-web": 7
      }
@@ -8819,13 +8820,13 @@
    "BH": {
     "all": {
      "pass": 3,
-     "fail": 481,
+     "fail": 477,
      "na": 101,
-     "unknown": 168,
+     "unknown": 172,
      "levels": {
       "no-web": 101,
-      "missing": 476,
-      "unreachable": 147,
+      "missing": 472,
+      "unreachable": 151,
       "dns-broken": 21,
       "valid": 3,
       "expired": 1,
@@ -8834,12 +8835,12 @@
     },
     "government": {
      "pass": 1,
-     "fail": 104,
+     "fail": 103,
      "na": 56,
-     "unknown": 89,
+     "unknown": 90,
      "levels": {
-      "unreachable": 88,
-      "missing": 104,
+      "unreachable": 89,
+      "missing": 103,
       "no-web": 56,
       "dns-broken": 1,
       "valid": 1
@@ -8847,12 +8848,12 @@
     },
     "education": {
      "pass": 0,
-     "fail": 43,
+     "fail": 42,
      "na": 4,
-     "unknown": 7,
+     "unknown": 8,
      "levels": {
-      "unreachable": 4,
-      "missing": 43,
+      "unreachable": 5,
+      "missing": 42,
       "dns-broken": 3,
       "no-web": 4
      }
@@ -8866,13 +8867,13 @@
     },
     "business": {
      "pass": 2,
-     "fail": 319,
+     "fail": 317,
      "na": 39,
-     "unknown": 67,
+     "unknown": 69,
      "levels": {
       "no-web": 39,
-      "missing": 314,
-      "unreachable": 52,
+      "missing": 312,
+      "unreachable": 54,
       "dns-broken": 15,
       "valid": 2,
       "expired": 1,
@@ -8904,13 +8905,13 @@
    "OM": {
     "all": {
      "pass": 9,
-     "fail": 631,
-     "na": 134,
+     "fail": 629,
+     "na": 135,
      "unknown": 111,
      "levels": {
-      "missing": 626,
+      "missing": 624,
       "unreachable": 61,
-      "no-web": 134,
+      "no-web": 135,
       "dns-broken": 50,
       "valid": 9,
       "expired": 2,
@@ -8924,20 +8925,20 @@
      "unknown": 28,
      "levels": {
       "missing": 132,
+      "unreachable": 20,
       "dns-broken": 8,
       "no-web": 30,
-      "unreachable": 20,
       "valid": 1
      }
     },
     "education": {
      "pass": 4,
-     "fail": 152,
+     "fail": 151,
      "na": 14,
      "unknown": 14,
      "levels": {
       "unreachable": 10,
-      "missing": 151,
+      "missing": 150,
       "no-web": 14,
       "dns-broken": 4,
       "valid": 4,
@@ -8955,12 +8956,12 @@
     },
     "business": {
      "pass": 3,
-     "fail": 319,
-     "na": 86,
+     "fail": 317,
+     "na": 88,
      "unknown": 65,
      "levels": {
-      "missing": 315,
-      "no-web": 86,
+      "missing": 313,
+      "no-web": 88,
       "dns-broken": 34,
       "unreachable": 31,
       "expired": 1,
@@ -8970,13 +8971,13 @@
     },
     "nonprofit": {
      "pass": 1,
-     "fail": 22,
-     "na": 2,
+     "fail": 23,
+     "na": 1,
      "unknown": 1,
      "levels": {
-      "missing": 22,
-      "no-web": 2,
+      "missing": 23,
       "dns-broken": 1,
+      "no-web": 1,
       "valid": 1
      }
     },
@@ -9034,28 +9035,28 @@
  },
  "quality": {
   "agreement": {
-   "same": 14737,
-   "differ": 4,
+   "same": 14722,
+   "differ": 3,
    "single": 57
   },
   "web": {
-   "measured": 12729,
-   "unreachable": 995,
-   "none": 1074
+   "measured": 12602,
+   "unreachable": 1104,
+   "none": 1076
   },
-  "seconds": 3474,
-  "queries": 224972
+  "seconds": 3808,
+  "queries": 224759
  },
  "scanner": {
   "version": "0.1.0",
-  "node": "22.23.5",
-  "openssl": "3.5.9",
+  "node": "22.24.0",
+  "openssl": "3.5.10",
   "pq": true,
   "runner": "github-hosted",
   "web": true
  },
  "sources": {
-  "date": "2026-12-07",
+  "date": "2026-12-14",
   "ct": {
    "gov.kw": {
     "psql": 153,
@@ -9066,24 +9067,24 @@
     "json": null
    },
    "com.kw": {
-    "psql": 3017,
-    "json": null
+    "psql": "ERROR:  canceling statement due to statement timeout",
+    "json": 1039
    },
    "org.kw": {
-    "psql": "ERROR:  canceling statement due to statement timeout",
-    "json": 64
+    "psql": 140,
+    "json": null
    },
    "net.kw": {
     "psql": 21,
     "json": null
    },
    "gov.sa": {
-    "psql": "ERROR:  canceling statement due to statement timeout",
-    "json": 243
+    "psql": 1079,
+    "json": null
    },
    "edu.sa": {
     "psql": "ERROR:  canceling statement due to statement timeout",
-    "json": 469
+    "json": "http-404"
    },
    "sch.sa": {
     "psql": 233,
@@ -9094,15 +9095,15 @@
     "json": null
    },
    "com.sa": {
-    "psql": "ERROR:  canceling statement due to statement timeout",
-    "json": "http-502"
+    "psql": "connection to server at \"crt.sh\" (91.199.212.73), port 5432 failed: ERROR:  no more connections allowed (max_client_conn)",
+    "json": "http-404"
    },
    "org.sa": {
     "psql": "ERROR:  canceling statement due to statement timeout",
-    "json": 1590
+    "json": 1585
    },
    "net.sa": {
-    "psql": 999,
+    "psql": 998,
     "json": null
    },
    "gov.ae": {
@@ -9118,8 +9119,8 @@
     "json": null
    },
    "co.ae": {
-    "psql": "ERROR:  canceling statement due to statement timeout",
-    "json": "http-502"
+    "psql": 351,
+    "json": null
    },
    "org.ae": {
     "psql": 39,
@@ -9143,7 +9144,7 @@
    },
    "com.qa": {
     "psql": "ERROR:  canceling statement due to statement timeout",
-    "json": 903
+    "json": "http-404"
    },
    "org.qa": {
     "psql": 91,
@@ -9162,8 +9163,8 @@
     "json": null
    },
    "com.bh": {
-    "psql": "ERROR:  canceling statement due to statement timeout",
-    "json": "http-502"
+    "psql": 495,
+    "json": null
    },
    "org.bh": {
     "psql": 21,
@@ -9203,9 +9204,9 @@
    }
   },
   "tranco": {
-   "list": "8PN5V",
-   "entities": 678
+   "list": "8PNXV",
+   "entities": 687
   }
  },
- "issue": 9
+ "issue": 10
 }
