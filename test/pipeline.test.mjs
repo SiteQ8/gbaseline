@@ -4,6 +4,7 @@ import { entityOf, bySuffixLength, absorb, emptyInventory, serialize, refresh } 
 import { scan, compact, expand, needsRetry, merge, shardOf, mergeScans } from '../src/scan.mjs';
 import { aggregate, appendHistory, historyCsv, csvRows, CSV_HEAD, percent } from '../src/aggregate.mjs';
 import { runSummary } from '../scripts/run-summary.mjs';
+import { issueNotes, moved } from '../scripts/issue-notes.mjs';
 import { CHECKS } from '../docs/assets/engine/checks.js';
 import { readJson } from './helpers.mjs';
 
@@ -153,4 +154,24 @@ test('a run split into shards covers every domain once and joins back into one s
   assert.equal(m.retried, 3);
   assert.equal(m.resolver.queries, 25, 'queries add up');
   assert.equal(mergeScans([a]), a, 'one part is returned as it is');
+});
+
+test('the release notes say how far each figure moved since the issue before', () => {
+  const bundle = readJson('docs/data/bundle.json');
+  const cell = (pass, of) => ({ GCC: { all: { pass, fail: of - pass } } });
+  const checks = Object.fromEntries(CHECKS.map((c) => [c.id, cell(50, 100)]));
+  checks.dmarc = cell(30, 100);
+  const summary = { issue: 3, date: '2026-11-02', inventory: { GCC: { all: { live: 100 } } }, checks };
+  const past = { date: '2026-10-26', c: Object.fromEntries(CHECKS.map((c) => [c.id, { GCC: { all: [50, 100] } }])) };
+  past.c.dmarc = { GCC: { all: [28, 100] } };
+  const notes = issueNotes(summary, bundle, [past, { date: '2026-11-02', c: {} }]);
+  assert.match(notes, /70\.0٪ [^\n]*\(أقل بـ 2\.0 نقطة مئوية من العدد 2\)\./, 'DMARC: fewer domains can be impersonated');
+  assert.match(notes, /70\.0% [^\n]*\(2\.0 points lower than issue 2\)\./);
+  assert.match(notes, /\(كما في العدد 2\)\./);
+  assert.match(notes, /\(unchanged since issue 2\)\./);
+  assert.ok(!/\.\s\(/.test(notes), 'no sentence is closed before its change');
+  assert.ok(!/(أقل|أعلى|lower|higher|unchanged)/.test(issueNotes(summary, bundle, [])), 'the first issue has nothing to compare with');
+  assert.equal(moved(56.24, 55.14), 1.1);
+  assert.equal(moved(79.94, 80.01), -0.1);
+  assert.equal(moved(null, 3), null);
 });
