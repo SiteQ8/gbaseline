@@ -1054,6 +1054,27 @@ function sheet(cls, ...kids) {
   return h('article', { class: `sheet ${cls}` }, ...kids);
 }
 
+// A printed sheet is exactly A4 and clips whatever runs past its foot, so a long table is cut into sheets before it
+// is printed. Row heights are estimated on the high side from the two things that make a row taller (a ransomware
+// flag, and a name long enough to wrap), in CSS pixels, against the room a sheet leaves under its heading.
+export const SHEET_ROOM = { first: 740, more: 860, note: 96 };
+export const rowRoom = (e) => 72 + (e.ransomware === 'Known' ? 26 : 0) + (String(e.name || '').length > 56 ? 22 : 0);
+
+export function reportChunks(rows, withNote = false) {
+  const chunks = [[]];
+  let used = 0;
+  const room = () => (chunks.length === 1 ? SHEET_ROOM.first : SHEET_ROOM.more);
+  for (const e of rows) {
+    if (chunks[chunks.length - 1].length && used + rowRoom(e) > room()) { chunks.push([]); used = 0; }
+    chunks[chunks.length - 1].push(e);
+    used += rowRoom(e);
+  }
+  // The note after the table needs its own room on the last sheet; if there is none, the last row moves on with it.
+  const last = chunks[chunks.length - 1];
+  if (withNote && last.length > 1 && used + SHEET_ROOM.note > room()) chunks.push([last.pop()]);
+  return chunks;
+}
+
 function sheetHead(k, R, n) {
   return h('header', { class: 'sheet-head' },
     h('span', {}, k.lang === 'ar' ? k.B.project.name_ar : k.B.project.name_en),
@@ -1083,13 +1104,16 @@ function viewReport(k) {
       eol ? key(k.pct((eol[1].eol / eol[1].versioned) * 100), rich(k, 'report_key_eol', { product: productName(k, eol[0]) }, []), k.t('eol_row_basis', { eol: k.num(eol[1].eol), versioned: k.num(eol[1].versioned) })) : null,
       key(k.pct((g.announce.version / g.sites) * 100), k.t('report_key_version'), k.t('announce_of', { n: k.num(g.announce.version), sites: k.num(g.sites) }))),
     h('figure', { class: 'r-photo' }, img(k, photo, 'wide', { eager: true }), h('figcaption', {}, k.P(photo.caption))));
-  const kevSheet = sheet('',
-    sheetHead(k, R, 2),
-    h('h2', { class: 'r-h2' }, k.t('report_kev_h')),
-    h('p', { class: 'r-note' }, k.t('kev_note')),
+  // Sheets are numbered as they come; the cover counts as the first and carries no number.
+  let n = 1;
+  const chunks = reportChunks(measured, silent.length > 0);
+  const kevSheets = chunks.map((rows, i) => sheet('',
+    sheetHead(k, R, ++n),
+    h('h2', { class: 'r-h2' }, k.t(i ? 'report_kev_h_more' : 'report_kev_h')),
+    i ? null : h('p', { class: 'r-note' }, k.t('kev_note')),
     h('table', { class: 'r-table' },
       h('thead', {}, h('tr', {}, h('th', { scope: 'col', class: 'n' }, k.t('report_col_share')), h('th', { scope: 'col' }, k.t('report_col_cve')), h('th', { scope: 'col', class: 'n' }, k.t('report_col_count')), h('th', { scope: 'col', class: 'n' }, k.t('report_col_added')))),
-      h('tbody', {}, measured.map((e) => {
+      h('tbody', {}, rows.map((e) => {
         const x = exposureOf(g, e.cve);
         return h('tr', {},
           h('td', { class: 'n share' }, ltr(k.pct(x.share)), bar(x.share)),
@@ -1097,11 +1121,11 @@ function viewReport(k) {
           h('td', { class: 'n' }, ltr(`${k.num(x.exposed)} / ${k.num(x.announced)}`)),
           h('td', { class: 'n' }, k.date(e.added)));
       }))),
-    silent.length ? h('p', { class: 'r-note' }, rich(k, 'kev_silent', { n: k.num(silent.length), products: listedNodes(k, [...new Set(silent.map((e) => e.product))].map((id) => productName(k, id))) }, [])) : null);
+    silent.length && i === chunks.length - 1 ? h('p', { class: 'r-note' }, rich(k, 'kev_silent', { n: k.num(silent.length), products: listedNodes(k, [...new Set(silent.map((e) => e.product))].map((id) => productName(k, id))) }, [])) : null));
   const eolRows = eolItems(g);
   const a = g.announce;
   const softSheet = sheet('',
-    sheetHead(k, R, 3),
+    sheetHead(k, R, ++n),
     h('h2', { class: 'r-h2' }, k.t('report_eol_h')),
     h('p', { class: 'r-note' }, k.t('eol_note')),
     h('table', { class: 'r-table' },
@@ -1119,7 +1143,7 @@ function viewReport(k) {
         h('th', { scope: 'row' }, k.t(key0)),
         h('td', { class: 'n' }, ltr(`${k.num(n)} / ${k.num(g.sites)}`)))))));
   const cisSheet = k.D.summary ? sheet('',
-    sheetHead(k, R, 4),
+    sheetHead(k, R, ++n),
     h('h2', { class: 'r-h2' }, k.t('cis_h_state', { place: k.t('in_GCC') })),
     h('p', { class: 'r-note' }, k.t('cis_note')),
     h('table', { class: 'r-table compact' },
@@ -1136,7 +1160,7 @@ function viewReport(k) {
   const src = (R.sources || {});
   const read = (x) => (x && x.fetched ? ` · ${k.t('src_read', { date: k.date(String(x.fetched).slice(0, 10)) })}` : '');
   const methodSheet = sheet('',
-    sheetHead(k, R, k.D.summary ? 5 : 4),
+    sheetHead(k, R, ++n),
     h('h2', { class: 'r-h2' }, k.t('report_method_h')),
     k.B.ui.readiness_how.map((x) => h('p', { class: 'r-p' }, tr(x, k.lang))),
     h('p', { class: 'r-p' }, k.t('report_states')),
@@ -1161,7 +1185,7 @@ function viewReport(k) {
   const main = [
     h('div', { class: 'masthead report-top' }, header(k, 'readiness')),
     bar0,
-    h('div', { class: 'sheets' }, cover, kevSheet, softSheet, cisSheet, methodSheet),
+    h('div', { class: 'sheets' }, cover, kevSheets, softSheet, cisSheet, methodSheet),
   ];
   return { title: `${k.t('report_title')} · ${k.date(R.date)}`, description: k.t('report_intro'), main };
 }

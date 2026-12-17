@@ -661,6 +661,9 @@ main .places a[aria-current='page'] { background: var(--amber); color: var(--nav
   .p-report .sheets { display: block; padding: 0; }
   .p-report .sheet { width: 210mm; height: 297mm; min-height: 0; overflow: hidden; break-after: page; }
   .p-report .sheet:last-child { break-after: auto; }
+  /* the cover's photograph gives up height when the key figures run long, so its caption stays on the page */
+  .p-report .r-photo { display: flex; flex-direction: column; min-height: 0; }
+  .p-report .r-photo img { flex: 0 1 auto; min-height: 24mm; }
 }
 
 /* ---------- the CIS Controls: each safeguard, then the rows of its evidence ---------- */

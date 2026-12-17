@@ -2688,6 +2688,10 @@
    "ar": "الثغرات المستغلة",
    "en": "Exploited vulnerabilities"
   },
+  "report_kev_h_more": {
+   "ar": "تتمة الثغرات المستغلة",
+   "en": "Exploited vulnerabilities, continued"
+  },
   "report_col_cve": {
    "ar": "الثغرة",
    "en": "Vulnerability"

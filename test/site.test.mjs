@@ -7,7 +7,7 @@ import { root, textFiles, readJson, pairs, pair, arabicLabel } from './helpers.m
 import { parseSecurityTxt } from '../docs/assets/engine/records.js';
 import { readText, PROVENANCE_KEY } from '../scripts/og.mjs';
 import { loadData, renderSite, checkSite, CSP, cspFor } from '../scripts/prerender.mjs';
-import { routes, pathOf, LANGS } from '../docs/assets/views.js';
+import { routes, pathOf, LANGS, reportChunks, rowRoom, SHEET_ROOM } from '../docs/assets/views.js';
 
 const read = (p) => readFileSync(join(root, p), 'utf8');
 const html = read('docs/index.html');
@@ -209,4 +209,18 @@ test('every word the pages use is written in both languages', () => {
   const used = new Set([...views.matchAll(/\bt[l]?\('([a-z0-9_]+)'/g), ...site.matchAll(/\bt\('([a-z0-9_]+)'/g)].map((m) => m[1]));
   for (const k of used) assert.ok(ui[k], `ui.json has ${k}`);
   assert.ok(pairs(ui).length > 150, 'the interface strings are read as pairs');
+});
+
+test('a long table of vulnerabilities carries on to the next sheet instead of running off the page', () => {
+  const row = (i) => ({ cve: `CVE-2030-${i}`, name: i % 2 ? 'Short name' : 'A name long enough to wrap onto a second line of the table', ransomware: i % 3 ? 'Unknown' : 'Known' });
+  const rows = Array.from({ length: 40 }, (_, i) => row(i));
+  const chunks = reportChunks(rows, true);
+  assert.ok(chunks.length > 1);
+  assert.deepEqual(chunks.flat().map((e) => e.cve), rows.map((e) => e.cve), 'every row once, in order');
+  chunks.forEach((c, i) => {
+    const used = c.reduce((t, e) => t + rowRoom(e), 0) + (i === chunks.length - 1 ? SHEET_ROOM.note : 0);
+    assert.ok(used <= (i ? SHEET_ROOM.more : SHEET_ROOM.first), `sheet ${i + 1} holds what it can print`);
+  });
+  assert.deepEqual(reportChunks(rows.slice(0, 3), true).map((c) => c.length), [3], 'a short table stays on one sheet');
+  assert.deepEqual(reportChunks([], false), [[]]);
 });

@@ -237,6 +237,11 @@ try {
   assert.ok(!NOT_JOINED.test(await pageText(page)), 'report: no Arabic sentence cut by a period before its connective');
   await page.emulateMedia({ media: 'print' });
   assert.equal(await page.locator('.report-bar').isVisible(), false, 'nothing but the sheets is printed');
+  for (const path of ['readiness/report/', 'en/readiness/report/']) {
+    await go(page, path);
+    const over = await page.evaluate(() => [...document.querySelectorAll('.sheet')].map((s, i) => [i + 1, s.scrollHeight - s.clientHeight]).filter(([, d]) => d > 1));
+    assert.deepEqual(over, [], `${path}: every printed sheet fits its page`);
+  }
   await page.emulateMedia({ media: 'screen' });
   // The CIS Controls: each safeguard with its CIS number, title and group as CIS publishes them, and the evidence
   // the measurement can see, for the Gulf on its page and for each state on the state's own page.
