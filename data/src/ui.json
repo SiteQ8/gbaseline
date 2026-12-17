@@ -343,10 +343,6 @@
     "en": "DNS for this domain is broken, so nothing could be measured.",
     "ar": "نظام أسماء النطاقات معطّل لهذا النطاق فلم يُقَس شيء."
   },
-  "domain_cli": {
-    "en": "Run every check, websites and TLS included, from your own machine.",
-    "ar": "شغّل الفحص كاملاً بما فيه المواقع وTLS من جهازك."
-  },
   "domain_privacy": {
     "en": "Your browser asks the resolvers directly, and only the domain name reaches the check server, which keeps nothing.",
     "ar": "يسأل متصفحك المحللين مباشرة ولا يصل إلى خادم الفحص إلا اسم النطاق ثم لا يحتفظ الخادم بشيء."

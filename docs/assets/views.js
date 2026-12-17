@@ -572,8 +572,9 @@ function viewStandard(k, id) {
 
 /* ---------- the live check ---------- */
 
+// The check measures everything on the page itself, so it sends no one away to run anything; the command line and
+// the MCP server keep their section on the method page.
 function viewCheck(k) {
-  const repo = (k.B.project.repo.match(/github\.com\/([^/]+\/[^/#?]+)/) || [])[1];
   const body = [
     h('section', { class: 'live', 'aria-labelledby': 'live-h' },
       h('h2', { id: 'live-h', class: 'sr' }, k.t('domain_title')),
@@ -581,7 +582,6 @@ function viewCheck(k) {
       h('p', { class: 'status', role: 'status', 'aria-live': 'polite', id: 'status' }),
       h('p', { class: 'small' }, k.t('domain_privacy')),
       h('div', { class: 'result', id: 'result' })),
-    h('section', { id: 'cli', 'aria-labelledby': 'cli-h' }, h('h2', { id: 'cli-h' }, k.t('m_cli_h')), h('p', {}, k.t('domain_cli')), h('pre', { dir: 'ltr' }, h('code', {}, `npx -y github:${repo} check example.com`))),
   ];
   return { title: k.t('domain_title'), description: k.t('domain_intro'), main: textPage(k, 'check', { lines: [k.t('domain_title')], standfirst: k.t('domain_intro') }, body) };
 }
