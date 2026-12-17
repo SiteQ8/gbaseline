@@ -3,10 +3,10 @@
   "framework": null,
   "installCommand": "true",
   "buildCommand": "mkdir -p public && printf 'User-agent: *\\nDisallow: /\\n' > public/robots.txt",
-  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- api src docs/assets/engine docs/data/bundle.json vercel.json .vercelignore package.json",
+  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- api src docs/assets/engine vercel.json .vercelignore package.json",
   "regions": ["bom1"],
   "functions": {
-    "api/check.mjs": { "maxDuration": 60, "includeFiles": "docs/data/bundle.json" }
+    "api/check.mjs": { "maxDuration": 60 }
   },
   "redirects": [
     { "source": "/", "destination": "https://gbaseline.3li.info/check/", "permanent": false }

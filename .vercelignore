@@ -1,12 +1,9 @@
-# Vercel serves only the live check's server: api/, src/, the engine it shares with the site and the bundle of words.
+# Vercel serves only the live check's server: api/, src/ and the engine it shares with the site.
 # The site itself stays on GitHub Pages.
 docs/*
 !docs/assets/
 docs/assets/*
 !docs/assets/engine/
-!docs/data/
-docs/data/*
-!docs/data/bundle.json
 bin/
 data/
 mcp/

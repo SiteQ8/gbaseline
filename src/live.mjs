@@ -8,10 +8,12 @@ import { cleanDomain, createResolver } from '../docs/assets/engine/dns.js';
 import { evaluateWeb, WEB_CHECKS } from '../docs/assets/engine/checks.js';
 import { observeWeb, pqCapable } from './probe.mjs';
 import { publicLookup, isPublic } from './guard.mjs';
-import { project } from './meta.mjs';
+import pkg from '../package.json' with { type: 'json' };
 
-export const ORIGINS = new Set([`https://${project.domain}`]);
-export const AGENT = `Mozilla/5.0 (compatible; ${project.slug}-live/${project.version}; +https://${project.domain}/check/)`;
+// The site and the version come from package.json, the one file every host bundles with the function.
+const site = new URL(pkg.homepage).origin;
+export const ORIGINS = new Set([site]);
+export const AGENT = `Mozilla/5.0 (compatible; ${pkg.name}-live/${pkg.version}; +${site}/check/)`;
 export const LIMITS = { perMinute: 6, perHour: 60, fresh: 5 * 60e3, deadline: 45e3, timeout: 6000 };
 
 // The public addresses a name has in DNS, asked of the same two resolvers the browser asks.
