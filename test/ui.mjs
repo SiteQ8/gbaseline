@@ -293,8 +293,8 @@ try {
   await page.waitForSelector('.result h2');
   assert.equal(new URL(page.url()).pathname, '/check/');
   assert.equal(await page.textContent('.result h2'), 'example.com');
-  // The website half arrives from the check server a moment later: one line says it is on its way, never rows that
-  // look unmeasured, then the seven standards take their places beside the others.
+  // The website half arrives from the check server a moment later: a single line while it is on its way, then the
+  // seven standards take their places beside the others.
   const away = CHECKS.filter((c) => ['web', 'disclosure'].includes(c.group));
   assert.equal(await page.textContent('#res-web-h'), ui.domain_web_h.ar);
   assert.match(await page.textContent('.result'), new RegExp(ui.domain_web_running.ar.slice(0, 20)));

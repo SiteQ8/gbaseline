@@ -572,8 +572,8 @@ function viewStandard(k, id) {
 
 /* ---------- the live check ---------- */
 
-// The check measures everything on the page itself, so it sends no one away to run anything; the command line and
-// the MCP server keep their section on the method page.
+// The check page: the form, a status line and an empty result that site.js fills in. The command line and the MCP
+// server are documented on the method page.
 function viewCheck(k) {
   const body = [
     h('section', { class: 'live', 'aria-labelledby': 'live-h' },
@@ -587,8 +587,8 @@ function viewCheck(k) {
 }
 
 // The answer for one domain, rendered in the browser: each standard, what was found, and the Gulf beside it. Email and
-// DNS come from the browser; the website comes from the check server, so until it answers (or when it cannot) its
-// standards wait under one line that says why, never as rows that look unmeasured.
+// DNS come from the browser and the website from the check server. Until the server answers, or if it cannot, its
+// seven standards are held back behind a single line that says what is happening.
 export function checkResult(k, domain, results, web = { state: 'done' }) {
   const measured = Object.values(results).filter((x) => x.state === 'pass' || x.state === 'fail');
   const passed = measured.filter((x) => x.state === 'pass').length;

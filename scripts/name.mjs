@@ -1,4 +1,4 @@
-// Gives the project the name and domain Ali chooses, and writes everything that depends on them:
+// Sets the project's name and domain and rewrites everything that depends on them:
 //   node scripts/name.mjs --en "English name" --ar "الاسم" --slug slug --domain sub.example.org [--repo Owner/Repo] [--no-og]
 // project.json and package.json, the README placeholders and MCP tool names, the bundle, every printed page with its
 // title, canonical and share tags, the sitemap, CNAME, robots.txt, .well-known/security.txt and the share card.
