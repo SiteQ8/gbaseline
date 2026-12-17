@@ -31,7 +31,9 @@
   <a href="https://gbaseline.3li.info/en/readiness/"><b>Readiness</b></a> ·
   <a href="https://gbaseline.3li.info/readiness/report/gbaseline-readiness-en.pdf"><b>Report (PDF)</b></a> ·
   <a href="https://gbaseline.3li.info/en/film/"><b>Launch film</b></a>
-  <br>
+</p>
+
+<p align="center" dir="rtl">
   <a href="https://gbaseline.3li.info/"><b>الموقع</b></a> ·
   <a href="https://gbaseline.3li.info/check/"><b>افحص نطاقك</b></a> ·
   <a href="https://gbaseline.3li.info/issues/"><b>الأعداد</b></a> ·
@@ -42,24 +44,24 @@
 
 <table>
   <tr>
-    <td width="50%"><img src=".github/media/home-en.jpg" alt="The home page in English: a mosaic of the six states at night over the title Arabian Gulf, measured"></td>
-    <td width="50%"><img src=".github/media/home-ar.jpg" alt="الصفحة الرئيسية بالعربية: الخليج العربي على خط الأساس"></td>
+    <td width="50%" valign="top"><img src=".github/media/home-en.jpg" alt="The home page in English: a mosaic of the six states at night over the title Arabian Gulf, measured"></td>
+    <td width="50%" valign="top"><img src=".github/media/home-ar.jpg" alt="الصفحة الرئيسية بالعربية: الخليج العربي على خط الأساس"></td>
   </tr>
   <tr>
     <td><sub><b>Every page in two languages</b>, English under <code>/en/</code> and Arabic at the root</sub></td>
-    <td><sub><b>بالعربية أولاً</b>، والإنجليزية تحت <code>/en/</code></sub></td>
+    <td dir="rtl"><sub><b>بالعربية أولاً</b>، والإنجليزية تحت <code>/en/</code></sub></td>
   </tr>
   <tr>
-    <td><img src=".github/media/figures-en.jpg" alt="Six figures to quote for the Arabian Gulf, with sector tabs"></td>
-    <td><img src=".github/media/check-en.jpg" alt="The live check page with the result for example.com"></td>
+    <td valign="top"><img src=".github/media/figures-en.jpg" alt="Six figures to quote for the Arabian Gulf, with sector tabs"></td>
+    <td valign="top"><img src=".github/media/check-en.jpg" alt="The live check page with the result for example.com"></td>
   </tr>
   <tr>
     <td><sub><b>Six figures to quote</b>, each with its count and a citation in both languages</sub></td>
     <td><sub><b>Check any domain</b>: email and DNS in the browser, the website from the check server</sub></td>
   </tr>
   <tr>
-    <td><img src=".github/media/state-en.jpg" alt="The page of one state, Kuwait, under a NASA photograph of Kuwait City at night"></td>
-    <td><img src=".github/media/standard-en.jpg" alt="The page of the post quantum standard with its share by sector"></td>
+    <td valign="top"><img src=".github/media/state-en.jpg" alt="The page of one state, Kuwait, under a NASA photograph of Kuwait City at night"></td>
+    <td valign="top"><img src=".github/media/standard-en.jpg" alt="The page of the post quantum standard with its share by sector"></td>
   </tr>
   <tr>
     <td><sub><b>A page for each state</b>, its own figures only, never set beside another</sub></td>
