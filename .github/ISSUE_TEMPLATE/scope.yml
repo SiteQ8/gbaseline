@@ -1,0 +1,29 @@
+name: Add or remove a domain or a suffix
+description: Ask for a domain to be left out of the inventory, or for a suffix to be measured.
+labels: [scope]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A domain that is left out goes on the `exclude` list in `data/src/scope.json`, after which it is neither scanned nor counted. Nothing published ever names a domain next to a result.
+  - type: dropdown
+    id: ask
+    attributes:
+      label: What you would like
+      options:
+        - Leave a domain out
+        - Measure a suffix that is not covered yet
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Domain or suffix
+      placeholder: example.gov.kw
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: For a domain, say how you are connected to it, so the request can be checked.

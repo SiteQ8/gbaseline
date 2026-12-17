@@ -1,12 +1,73 @@
-# Gulf Cybersecurity Baseline | خط الأساس الخليجي للأمن السيبراني
+<p align="center">
+  <a href="https://gbaseline.3li.info/en/"><img src="docs/og.png" width="820" alt="Gulf Cybersecurity Baseline: the six Arabian Gulf states at night, photographed by NASA from the International Space Station"></a>
+</p>
 
-**قياس أسبوعي مفتوح لمدى حماية النطاقات العامة في دول الخليج العربي الست للبريد الإلكتروني ونظام أسماء النطاقات والمواقع ينشر مجاميع يستطيع أي شخص الاستشهاد بها مع فحص مباشر لأي نطاق وبيانات مفتوحة وخادم MCP لمساعدي الذكاء الاصطناعي.**
+<h1 align="center">Gulf Cybersecurity Baseline<br>خط الأساس الخليجي للأمن السيبراني</h1>
 
-**An open weekly measurement of how well the public domains of the six Arabian Gulf states protect email, DNS and the web, published as totals anyone can quote, with a live check for any domain, open data and an MCP server for AI assistants.**
+<p align="center">
+  <b>An open weekly measurement of how well the public domains of the six Arabian Gulf states protect email, DNS and the web,</b><br>
+  published as totals anyone can quote, with a live check for any domain, open data and an MCP server for AI assistants.
+</p>
 
-الموقع | Site: **https://gbaseline.3li.info**
+<p align="center" dir="rtl">
+  <b>قياس أسبوعي مفتوح لمدى حماية النطاقات العامة في دول الخليج العربي الست للبريد الإلكتروني ونظام أسماء النطاقات والمواقع</b><br>
+  ينشر مجاميع يستطيع أي شخص الاستشهاد بها مع فحص مباشر لأي نطاق وبيانات مفتوحة وخادم MCP لمساعدي الذكاء الاصطناعي.
+</p>
 
-فيلم الإطلاق | Launch film: [العربية](https://gbaseline.3li.info/film/) · [English](https://gbaseline.3li.info/en/film/)
+<p align="center">
+  <a href="https://github.com/SiteQ8/gbaseline/actions/workflows/weekly.yml"><img alt="Weekly issue" src="https://img.shields.io/github/actions/workflow/status/SiteQ8/gbaseline/weekly.yml?branch=main&label=weekly%20issue&style=flat-square&labelColor=0f1928"></a>
+  <a href="https://github.com/SiteQ8/gbaseline/actions/workflows/readiness.yml"><img alt="Readiness census" src="https://img.shields.io/github/actions/workflow/status/SiteQ8/gbaseline/readiness.yml?branch=main&label=readiness%20census&style=flat-square&labelColor=0f1928"></a>
+  <a href="https://github.com/SiteQ8/gbaseline/actions/workflows/test.yml"><img alt="Tests" src="https://img.shields.io/github/actions/workflow/status/SiteQ8/gbaseline/test.yml?branch=main&label=tests&style=flat-square&labelColor=0f1928"></a>
+  <a href="https://github.com/SiteQ8/gbaseline/releases"><img alt="Latest issue" src="https://img.shields.io/github/v/release/SiteQ8/gbaseline?sort=date&label=latest&style=flat-square&labelColor=0f1928&color=f3b562"></a>
+  <a href="docs/data/open"><img alt="Open data: CSV and JSON" src="https://img.shields.io/badge/open%20data-CSV%20%C2%B7%20JSON-f3b562?style=flat-square&labelColor=0f1928"></a>
+  <a href="#mcp-server"><img alt="MCP server: eight tools" src="https://img.shields.io/badge/MCP-8%20tools-f3b562?style=flat-square&labelColor=0f1928"></a>
+  <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/github/license/SiteQ8/gbaseline?style=flat-square&labelColor=0f1928&color=f3b562"></a>
+</p>
+
+<p align="center">
+  <a href="https://gbaseline.3li.info/en/"><b>Site</b></a> ·
+  <a href="https://gbaseline.3li.info/en/check/"><b>Check a domain</b></a> ·
+  <a href="https://gbaseline.3li.info/en/issues/"><b>Issues</b></a> ·
+  <a href="https://gbaseline.3li.info/en/readiness/"><b>Readiness</b></a> ·
+  <a href="https://gbaseline.3li.info/readiness/report/gbaseline-readiness-en.pdf"><b>Report (PDF)</b></a> ·
+  <a href="https://gbaseline.3li.info/en/film/"><b>Launch film</b></a>
+  <br>
+  <a href="https://gbaseline.3li.info/"><b>الموقع</b></a> ·
+  <a href="https://gbaseline.3li.info/check/"><b>افحص نطاقك</b></a> ·
+  <a href="https://gbaseline.3li.info/issues/"><b>الأعداد</b></a> ·
+  <a href="https://gbaseline.3li.info/readiness/"><b>الاستعدادية</b></a> ·
+  <a href="https://gbaseline.3li.info/readiness/report/gbaseline-readiness-ar.pdf"><b>التقرير PDF</b></a> ·
+  <a href="https://gbaseline.3li.info/film/"><b>فيلم الإطلاق</b></a>
+</p>
+
+<table>
+  <tr>
+    <td width="50%"><img src=".github/media/home-en.jpg" alt="The home page in English: a mosaic of the six states at night over the title Arabian Gulf, measured"></td>
+    <td width="50%"><img src=".github/media/home-ar.jpg" alt="الصفحة الرئيسية بالعربية: الخليج العربي على خط الأساس"></td>
+  </tr>
+  <tr>
+    <td><sub><b>Every page in two languages</b>, English under <code>/en/</code> and Arabic at the root</sub></td>
+    <td><sub><b>بالعربية أولاً</b>، والإنجليزية تحت <code>/en/</code></sub></td>
+  </tr>
+  <tr>
+    <td><img src=".github/media/figures-en.jpg" alt="Six figures to quote for the Arabian Gulf, with sector tabs"></td>
+    <td><img src=".github/media/check-en.jpg" alt="The live check page with the result for example.com"></td>
+  </tr>
+  <tr>
+    <td><sub><b>Six figures to quote</b>, each with its count and a citation in both languages</sub></td>
+    <td><sub><b>Check any domain</b>: email and DNS in the browser, the website from the check server</sub></td>
+  </tr>
+  <tr>
+    <td><img src=".github/media/state-en.jpg" alt="The page of one state, Kuwait, under a NASA photograph of Kuwait City at night"></td>
+    <td><img src=".github/media/standard-en.jpg" alt="The page of the post quantum standard with its share by sector"></td>
+  </tr>
+  <tr>
+    <td><sub><b>A page for each state</b>, its own figures only, never set beside another</sub></td>
+    <td><sub><b>A page for each standard</b>: why it matters, when a domain passes, how to fix it</sub></td>
+  </tr>
+</table>
+
+<p align="center"><img src=".github/media/phones-ar.jpg" width="100%" alt="ثلاث شاشات هاتف بالعربية: الصفحة الرئيسية والفحص المباشر وصفحة معيار تبادل المفاتيح المقاوم للحوسبة الكمية"></p>
 
 ---
 
@@ -53,7 +114,7 @@
 
 ### الفحص المباشر
 
-يجري المتصفح فحوص البريد ونظام أسماء النطاقات مباشرة عبر محللَي Cloudflare وGoogle بينما يقيس خادم الفحص في `api/check.mjs` الموقع نفسه بأدوات القياس الأسبوعي فيصافحه عبر TLS ليعرف إصدارات TLS التي يقبلها وهل يقبل التبادل الهجين X25519MLKEM768 ثمّ يقرأ HSTS والتحويل وملف security.txt. لا يصل إلى الخادم إلا اسم النطاق في متن الطلب ولا يتصل إلا بالعناوين العامة ولا يحتفظ بشيء ويعمل على Vercel من هذا المستودع نفسه. أما أداة سطر الأوامر فتجري الفحص كاملاً من جهازك.
+يجري المتصفح فحوص البريد ونظام أسماء النطاقات مباشرة عبر محللَي Cloudflare وGoogle بينما يقيس خادم الفحص في `api/check.mjs` الموقع نفسه بأدوات القياس الأسبوعي فيصافحه عبر TLS ليعرف إصدارات TLS التي يقبلها وهل يقبل التبادل الهجين X25519MLKEM768 ثمّ يقرأ HSTS والتحويل وملف security.txt. لا يصل إلى الخادم إلا اسم النطاق في متن الطلب ولا يتصل إلا بالعناوين العامة ولا يحتفظ بشيء ويعمل على Vercel من هذا المستودع نفسه. ويحمل رده ما بُني عليه الحكم أي إصدار TLS الذي استقر عليه اتصال الموقع نفسه وكيف رد الخادم على مصافحة لا تعرض إلا المجموعة الهجينة. أما أداة سطر الأوامر فتجري الفحص كاملاً من جهازك.
 
 ```sh
 npx -y github:SiteQ8/gbaseline check example.com --lang ar
@@ -61,7 +122,13 @@ npx -y github:SiteQ8/gbaseline check example.com --lang ar
 
 ### مؤشر الاستعدادية
 
-كلما أدرجت CISA في كتالوج الثغرات المستغلة ثغرة في برمجية يراها الزائر من الخارج مثل PHP أو Apache أو nginx أو IIS أو WordPress تُقرأ الصفحة الأولى لكل نطاق حي خلال يوم فيُنشر كم من المواقع يعلن إصداراً مصاباً من بين المواقع التي تعلن إصدارها للخليج العربي ولكل دولة ومعه نسبة البرمجيات المعلنة التي انتهى دعم إصدارها وفق endoflife.date ثمّ يُعاد القياس بعد كل عدد أسبوعي لتظهر سرعة وصول الترقيعات في سلسلة واحدة. لا يُطلب من الموقع إلا صفحته الأولى كما يطلبها أي متصفح ولا يُقاس إلا ما يكتبه الموقع عن نفسه في ترويساته أو وسم المولّد فيه لذلك فالأرقام حد أدنى ولا يُذكر اسم أي نطاق. الصفحة على https://gbaseline.3li.info/readiness/ ولكل ثغرة صفحة ثابتة يُستشهد بها فيها نسبة التعرض وسلسلة القياسات والإصدارات المصابة والحل وصيغة الاقتباس بالعربية والإنجليزية مع خلاصة Atom على /readiness/feed.xml والملف على https://gbaseline.3li.info/data/readiness.json والمصادر كتالوج CISA وقاعدة NVD وendoflife.date.
+كلما أدرجت CISA في كتالوج الثغرات المستغلة ثغرة في برمجية يراها الزائر من الخارج مثل PHP أو Apache أو nginx أو IIS أو WordPress تُقرأ الصفحة الأولى لكل نطاق حي خلال يوم فيُنشر كم من المواقع يعلن إصداراً مصاباً من بين المواقع التي تعلن إصدارها للخليج العربي ولكل دولة ومعه نسبة البرمجيات المعلنة التي انتهى دعم إصدارها وفق endoflife.date ثمّ يُعاد القياس بعد كل عدد أسبوعي لتظهر سرعة وصول الترقيعات في سلسلة واحدة.
+
+لا يُطلب من الموقع إلا صفحته الأولى كما يطلبها أي متصفح ولا يُقاس إلا ما يكتبه الموقع عن نفسه في ترويساته أو وسم المولّد فيه لذلك فالأرقام حد أدنى ولا يُذكر اسم أي نطاق. الصفحة على https://gbaseline.3li.info/readiness/ ولكل ثغرة صفحة ثابتة يُستشهد بها فيها نسبة التعرض وسلسلة القياسات والإصدارات المصابة والحل وصيغة الاقتباس بالعربية والإنجليزية مع خلاصة Atom على /readiness/feed.xml والملف على https://gbaseline.3li.info/data/readiness.json والمصادر كتالوج CISA وقاعدة NVD وendoflife.date.
+
+ويُطبع مع كل قياس تقرير الاستعدادية على أوراق بقياس A4 بالعربية والإنجليزية فيه الأرقام الرئيسية والثغرات المستغلة والبرمجيات التي انتهى دعمها وضوابط CIS والمنهجية وصيغة الاستشهاد ثمّ يُحفظ بصيغة PDF جاهزاً للطباعة أو الإرسال، وإذا طال جدول الثغرات امتد إلى ورقة تالية بدل أن يُقص عند حافة الصفحة.
+
+<p align="center"><img src=".github/media/report.jpg" width="100%" alt="تقرير الاستعدادية: الغلاف بالإنجليزية وورقة الثغرات المستغلة والغلاف بالعربية"></p>
 
 ### حدود القياس
 
@@ -116,19 +183,39 @@ Left out on purpose: mil.ae, mil.qa, emb.kw, ind.kw, name.qa, pro.om, pub.sa and
 
 1. **Inventory.** Names come from public Certificate Transparency logs (crt.sh, through its read only PostgreSQL guest login first and its JSON interface second) and from the Tranco list of popular sites. Each name is reduced to its registrable domain under the suffix. A name stays once seen; a source that fails never shrinks the inventory.
 2. **DNS.** Every query goes over DNS over HTTPS to Cloudflare and Google. A DMARC answer counts only when both resolvers agree. DNSSEC counts as broken only when a validating resolver refuses an answer it returns with validation switched off, and only when the second look in the same run sees it again.
-3. **Web and TLS.** One ordinary request per probe from a GitHub hosted runner, with a user agent that links to the method page. The post quantum check completes a TLS 1.3 handshake that offers only `X25519MLKEM768`, so it needs OpenSSL 3.5 or later (Node 22 bundles it).
+3. **Web and TLS.** One ordinary request per probe from a GitHub hosted runner, with a user agent that links to the method page. The TLS version is the one the site's own HTTPS connection settles on, and the probe handshakes send no ALPN, so the only thing a probe changes is the version or the group it offers. The post quantum check completes a TLS 1.3 handshake that offers only `X25519MLKEM768`, so it needs OpenSSL 3.5 or later (Node 22.20 bundles it); a server that gives no answer is asked once more after a pause.
 4. **Second pass.** Everything inconclusive is observed again at the end of the run with a fresh cache.
 5. **Totals.** A share is passing domains divided by the domains where the check applies and could be measured. Domains that no longer exist are dropped; domains that cannot be reached from the scanner are counted apart, never as failing.
+
+### Check any domain
+
+The check page measures email and DNS in the browser through Cloudflare and Google, and the check server in `api/check.mjs` measures the website with the same probes as the weekly scan: HTTPS, the redirect, HSTS, the TLS versions, the hybrid post quantum group X25519MLKEM768 and security.txt. Only the domain name reaches it, in the body of the request; it contacts public addresses only, keeps nothing and limits how often one client can ask. Its answer carries what each verdict rests on: the TLS version the site's own connection settled on, and how the server answered a handshake that offered nothing but the hybrid group. It runs on Vercel from this repository (`vercel.json`), and the command line runs every check from your own machine:
+
+```sh
+npx -y github:SiteQ8/gbaseline check example.com
+npx -y github:SiteQ8/gbaseline check example.com --lang ar --json
+npx -y github:SiteQ8/gbaseline check example.com --dns-only
+```
+
+### The readiness index
+
+<p align="center"><img src=".github/media/readiness-en.jpg" width="100%" alt="The readiness page for the Arabian Gulf, with tabs for each state"></p>
+
+Whenever CISA adds to its [Known Exploited Vulnerabilities catalogue](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) an entry for software a website announces from outside (PHP, Apache HTTP Server, nginx, IIS, LiteSpeed, Tomcat, OpenSSL, WordPress, Drupal, Joomla, TYPO3, Next.js and the like), the first page of every live domain in the inventory is read within a day, and the share of sites announcing an affected version, among the sites that announce a version of that product, is published for the Gulf and for each state. The same census runs after every weekly issue, so the series shows how fast the patches arrive. Alongside it: the share of announced software whose version is past its support on [endoflife.date](https://endoflife.date/), and what the first pages announce at all (a server, a version, a content system, a front such as Cloudflare that hides the server).
+
+Each site is asked for its first page once, as any browser would ask, and only what the site writes about itself is read: the `Server`, `X-Powered-By` and `X-AspNet-Version` headers and the `generator` tag in the first 64 kilobytes. The affected version ranges come from [NVD](https://nvd.nist.gov/) and the support cycles from endoflife.date, refreshed with every census; IIS is supported as long as the Windows Server it ships with, so its cycles are Microsoft's lifecycle dates, kept in the engine.
+
+The figures are a floor: a site that announces no version is never counted as affected, a site that announces only its major (Drupal 10, Apache/2.4) is counted only when every version under it is affected or none is, and a version can be older than the code behind it when a distribution backports the fixes. No domain is named and the states are never ranked.
+
+- **Pages.** https://gbaseline.3li.info/readiness/, and a page that can be cited for every vulnerability the Gulf can be measured against, such as `/readiness/cve-2024-38475/`, with its exposure, its series census by census, the affected versions, the fix and a citation in Arabic and English.
+- **Report.** A readiness report on A4 sheets (the key figures, the exploited vulnerabilities, the software past its support and what sites announce, the CIS Controls, the method and the citation) is printed with every census at `/readiness/report/` and saved as PDF in both languages by `scripts/report-pdf.mjs`, ready to print or send. A long table carries on to the next sheet rather than being cut at the foot of the page.
+- **Alerts.** When a census first measures the Gulf against a vulnerability catalogued in the last sixty days, the workflow opens an issue labelled `readiness-alert` with the figure in Arabic and English and the link to its page, so anyone who watches the repository's issues is told the same day.
+- **Feeds and data.** An Atom feed at `/readiness/feed.xml` (and `/en/readiness/feed.xml`) carries one entry per vulnerability. The data is at `docs/data/readiness.json`.
+- **Workflow.** `.github/workflows/readiness.yml` runs it: a daily watch of the catalogue, a census across three runners when there is something new or after each issue (`census --shard i/3`), then `readiness`, which counts the rows against the references and prints the pages.
 
 ### The CIS Controls
 
 Six CIS Controls v8.1 safeguards can be partly seen from outside, and each is tied to what the baseline measures: 9.5 Implement DMARC (DMARC, SPF), 3.10 Encrypt Sensitive Data in Transit (HTTPS, HSTS, TLS 1.3, old TLS refused, post quantum key exchange, MTA-STS), 16.2 a process to accept and address software vulnerabilities (security.txt), 2.2 software still supported, 7.4 application patch management and 7.7 remediate detected vulnerabilities (from the readiness index, counted per site). The page https://gbaseline.3li.info/cis/ shows the Arabian Gulf, and every state's page has the same section with its own figures, never set beside another state. Each figure is the share meeting the visible evidence, never a statement that a safeguard is met. CIS Controls® by the Center for Internet Security, Inc., quoted unchanged under CC BY-NC-ND 4.0; the mapping is in `data/src/cis.json`.
-
-### The readiness index
-
-Whenever CISA adds to its [Known Exploited Vulnerabilities catalogue](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) an entry for software a website announces from outside (PHP, Apache HTTP Server, nginx, IIS, LiteSpeed, Tomcat, OpenSSL, WordPress, Drupal, Joomla, TYPO3, Next.js and the like), the first page of every live domain in the inventory is read within a day, and the share of sites announcing an affected version, among the sites that announce a version of that product, is published for the Gulf and for each state. The same census runs after every weekly issue, so the series shows how fast the patches arrive. Alongside it: the share of announced software whose version is past its support on [endoflife.date](https://endoflife.date/), and what the first pages announce at all (a server, a version, a content system, a front such as Cloudflare that hides the server).
-
-Each site is asked for its first page once, as any browser would ask, and only what the site writes about itself is read: the `Server`, `X-Powered-By` and `X-AspNet-Version` headers and the `generator` tag in the first 64 kilobytes. The affected version ranges come from [NVD](https://nvd.nist.gov/) and the support cycles from endoflife.date, refreshed with every census; IIS is supported as long as the Windows Server it ships with, so its cycles are Microsoft's lifecycle dates, kept in the engine. The figures are a floor: a site that announces no version is never counted as affected, a site that announces only its major (Drupal 10, Apache/2.4) is counted only when every version under it is affected or none is, and a version can be older than the code behind it when a distribution backports the fixes. No domain is named and the states are never ranked. The page is at https://gbaseline.3li.info/readiness/, and every vulnerability the Gulf can be measured against has a page of its own that can be cited, such as `/readiness/cve-2024-38475/`, with its exposure, its series census by census, the affected versions, the fix and a citation in Arabic and English. A readiness report of four A4 sheets (the key figures, the exploited vulnerabilities, the software past its support and what sites announce, the method and the citation) is printed with every census at `/readiness/report/` and saved as PDF in both languages by `scripts/report-pdf.mjs`, ready to print or send. When a census first measures the Gulf against a vulnerability catalogued in the last sixty days, the workflow opens an issue labelled `readiness-alert` with the figure in Arabic and English and the link to its page, so anyone who watches the repository's issues is told the same day. An Atom feed at `/readiness/feed.xml` (and `/en/readiness/feed.xml`) carries one entry per vulnerability. The data is at `docs/data/readiness.json`, and `.github/workflows/readiness.yml` runs it: a daily watch of the catalogue, a census across three runners when there is something new or after each issue (`census --shard i/3`), then `readiness`, which counts the rows against the references and prints the pages.
 
 ### Published files
 
@@ -146,15 +233,7 @@ Each site is asked for its first page once, as any browser would ask, and only w
 
 No published file names a domain. The inventory of names is rebuilt every week from the public certificate logs and the Tranco list, and passes from one run to the next as the run's working data: it is never committed or published.
 
-### Check any domain
-
-The check page measures email and DNS in the browser through Cloudflare and Google, and the check server in `api/check.mjs` measures the website with the same probes as the weekly scan: HTTPS, the redirect, HSTS, the TLS versions, the hybrid post quantum group X25519MLKEM768 and security.txt. Only the domain name reaches it, in the body of the request; it contacts public addresses only and keeps nothing. It runs on Vercel from this repository (`vercel.json`), and the command line runs every check from your own machine:
-
-```sh
-npx -y github:SiteQ8/gbaseline check example.com
-npx -y github:SiteQ8/gbaseline check example.com --lang ar --json
-npx -y github:SiteQ8/gbaseline check example.com --dns-only
-```
+Every weekly issue is also archived as a release named `issue-N`, with its CSV and JSON attached and notes that give the six figures in both languages, how far each moved since the issue before, and the link to each.
 
 ### MCP server
 
@@ -195,12 +274,28 @@ The weekly workflow in `.github/workflows/weekly.yml` runs by itself every Monda
 
 ### Develop
 
+Node.js 22.20 or later, so the post quantum probe can offer ML-KEM. Nothing to install for the engine, the site or the tests; Playwright only for the browser checks and the screenshots.
+
 ```sh
 npm run build       # validate data/src and write docs/data/bundle.json
 npm test            # engine, probes against local servers, pipeline, data, MCP, site
 npm run test:ui     # browser checks of the site in both languages (Playwright)
 npm run preflight   # everything above plus the publication gates
+npm run shots       # the pictures in this README, from the printed site and the live check
 ```
+
+| Path | What lives there |
+|---|---|
+| `docs/assets/engine/` | The measurement engine: checks, DNS, records, clauses and words, shared by the site, the command line, the weekly scan and the MCP server |
+| `src/` | The Node side: inventory, scan, TLS and HTTP probes, totals, the readiness census and the live check server |
+| `api/` | The Vercel function in front of the live check |
+| `scripts/` | Build, printing the pages, the report PDFs, release notes, alerts, share card, screenshots and the preflight |
+| `bin/`, `mcp/` | The command line and the MCP server |
+| `data/src/` | The sources in both languages: words, checks, scope, CIS mapping, the project's name |
+| `docs/` | The printed site and the published data, served by GitHub Pages |
+| `test/` | Tests, with local TLS servers for the probes and a browser run for the site |
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
 
 ### Limits
 
@@ -214,11 +309,15 @@ Each issue is printed like an annual report. Across the top, a mosaic of the six
 
 Every page is printed to HTML from the bundle and the published data when an issue comes out (`scripts/prerender.mjs`), in Arabic at the root and in English under `/en/`, with its canonical address, both languages linked and a sitemap of all of them, so every page can be read, linked, indexed and cited without script. The browser adds only the sector tabs, the copy buttons, the live check and the motion.
 
-The launch film, about a minute long in Arabic and in English, is recorded from the site itself and has a page of its own on the site, with captions and the files to download. Its narration and its music are generated, and its closing card says so.
+The launch film, about a minute long in Arabic and in English, is recorded from the site itself and has a page of its own on the site, with captions and the files to download ([العربية](https://gbaseline.3li.info/film/) · [English](https://gbaseline.3li.info/en/film/)). Its narration and its music are generated, and its closing card says so.
 
 ### Citing
 
 Every issue keeps a page that does not change after it comes out, such as `https://gbaseline.3li.info/en/issues/1/`, with a page per state inside it. Every figure has a citation in Arabic and English whose link opens that figure as it was published, and every issue page gives its full reference and a BibTeX entry. To cite the project as a whole, use `CITATION.cff`, which GitHub shows as "Cite this repository".
+
+### Security
+
+To report a problem in the scanner, the site, the command line or the MCP server, use the repository's Security tab. [SECURITY.md](SECURITY.md) also says exactly what the scanner asks of the domains it measures, and how to have a domain added or removed.
 
 ### Licence
 

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: A security problem in this project
+    url: https://github.com/SiteQ8/gbaseline/security/advisories/new
+    about: Please report it privately through the Security tab.
+  - name: Check a domain
+    url: https://gbaseline.3li.info/en/check/
+    about: The live check answers for any domain in a few seconds.

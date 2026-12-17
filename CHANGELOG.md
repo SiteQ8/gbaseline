@@ -1,5 +1,16 @@
 # Changelog
 
+What changes in what is measured and how it is published, newest first. The figures themselves move every week with the data and are recorded in the issues.
+
+## Unreleased
+
+- The live check measures the website too: a check server (`src/live.mjs`, served on Vercel by `api/check.mjs`) opens the TLS handshakes a browser cannot, with the weekly scan's own probes and evaluator, so the check page shows HTTPS, the redirect, HSTS, the TLS versions, the post quantum key exchange and security.txt for any domain. Only the name reaches it, in the body of the request; it contacts public addresses only, keeps nothing and limits how often one client can ask. The page draws the email and DNS results first and the website a few seconds later, with one line that says why when the server cannot answer.
+- When the machine running the command line cannot offer ML-KEM (Node.js older than 22.20), the post quantum standard says so instead of a bare could not be measured.
+- The TLS probes measure servers that refuse a connection naming an application protocol. The version comes from the page's own HTTPS connection instead of a separate first handshake, the probe handshakes send no ALPN, like the request the server already answered, and the hybrid handshake is asked a second time after a pause when the first gets no answer. Before, such a server was shown without TLS 1.3 and with a post quantum result that could not be measured. A server that settles on TLS 1.2 fails the post quantum standard even when the hybrid handshake hangs. The live check's answer now carries what its verdict rests on: the version the page's connection settled on and how the server answered the hybrid only handshake.
+- The readiness report carries a long table of vulnerabilities on to the next sheet instead of cutting rows off at the foot of the page, keeps the caption of the cover photograph on the page, and numbers its sheets as they come. A browser check prints both languages and fails if any sheet runs past its page.
+- The release notes of each weekly issue say how far each of the six figures moved since the issue before, and end with the link to the whole issue.
+- The README shows the site: its pages in both languages on a desktop and on a phone, the readiness report, the state of the workflows and the latest issue, and a map of the repository. `npm run shots` takes the pictures again. Notes for contributors and issue forms are new.
+
 ## 0.1.0
 
 First release.
@@ -23,7 +34,4 @@ First release.
 - Weekly workflow that runs by itself every Monday and whenever the scope changes: it refreshes the inventory, scans it across six runners, tests what it is about to publish, commits the new issue, archives it as a release with its open data and asks Pages to publish it, with a totals only summary on the job page, and a test workflow for every change.
 - Domains can be left out at their administrators' request through the exclude list in `data/src/scope.json`.
 - The inventory of names is the weekly run's working data: it passes from one run to the next as an artifact and is never committed, so the repository and the site hold totals only.
-- The live check measures the website too: a check server (`src/live.mjs`, served on Vercel by `api/check.mjs`) opens the TLS handshakes a browser cannot, with the weekly scan's own probes and evaluator, so the check page shows HTTPS, the redirect, HSTS, the TLS versions, the post quantum key exchange and security.txt for any domain. Only the name reaches it, in the body of the request; it contacts public addresses only, keeps nothing and limits how often one client can ask. The page draws the email and DNS results first and the website a few seconds later, with one line that says why when the server cannot answer.
-- When the machine running the command line cannot offer ML-KEM (Node.js older than 22.20), the post quantum standard says so instead of a bare could not be measured.
-- The TLS probes measure servers that refuse a connection naming an application protocol. The version comes from the page's own HTTPS connection instead of a separate first handshake, the probe handshakes send no ALPN, like the request the server already answered, and the hybrid handshake is asked a second time after a pause when the first gets no answer. Before, such a server was shown without TLS 1.3 and with a post quantum result that could not be measured. A server that settles on TLS 1.2 fails the post quantum standard even when the hybrid handshake hangs. The live check's answer now carries what its verdict rests on: the version the page's connection settled on and how the server answered the hybrid only handshake.
 - The Arabian Gulf is called by its name in every language the project speaks. A test reads every file, every credit and the metadata inside every picture, and each photograph is chosen only after reading its source page.
