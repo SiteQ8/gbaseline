@@ -4,7 +4,7 @@
   "installCommand": "true",
   "buildCommand": "mkdir -p public && printf 'User-agent: *\\nDisallow: /\\n' > public/robots.txt",
   "ignoreCommand": "git diff --quiet HEAD^ HEAD -- api src docs/assets/engine vercel.json .vercelignore package.json",
-  "regions": ["bom1"],
+  "regions": ["iad1"],
   "functions": {
     "api/check.mjs": { "maxDuration": 60 }
   },
