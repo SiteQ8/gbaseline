@@ -83,10 +83,12 @@ export function certVerdict(host, info, now = Date.now()) {
 }
 
 // One TLS handshake with chosen limits. Resolves { ok, protocol, error }.
+// It sends no ALPN, like the node:https request the server has already answered, so the version limits and the
+// offered groups are the only things a probe changes. Some servers refuse any connection that names a protocol.
 export function handshake(host, { min, max, groups, ciphers, timeout = 8000, port = 443, lookup } = {}) {
   return new Promise((resolve) => {
     let done = false;
-    const opts = { host, port, servername: host, rejectUnauthorized: false, ALPNProtocols: ['http/1.1'], lookup };
+    const opts = { host, port, servername: host, rejectUnauthorized: false, lookup };
     if (min) opts.minVersion = min;
     if (max) opts.maxVersion = max;
     if (groups) opts.ecdhCurve = groups;
@@ -102,22 +104,39 @@ export function handshake(host, { min, max, groups, ciphers, timeout = 8000, por
 // A refusal is an answer (false). A timeout is not (null): the probe could not tell.
 const verdictOf = (r) => (r.ok ? true : NO_ROUTE.has(r.error) ? null : false);
 
+// A server that drops a connection now and then is asked a second time, after a pause, before its silence or a
+// reset counts. A refusal is an answer the first time.
+export async function askTwice(ask, pause = 1000) {
+  const first = await ask();
+  if (first.ok || !(NO_ROUTE.has(first.error) || first.error === 'ECONNRESET')) return { ...first, tries: 1 };
+  await new Promise((resolve) => setTimeout(resolve, pause));
+  return { ...(await ask()), tries: 2 };
+}
+
+// opts.protocol is the version the page's own HTTPS connection settled on, offered both 1.2 and 1.3. When it is
+// known no separate first handshake is made: that would only add a connection that can fail on its own.
 export async function probeTls(host, opts = {}) {
   const t = { timeout: opts.timeout, port: opts.port || 443, lookup: opts.lookup };
-  const base = await handshake(host, { min: 'TLSv1.2', max: 'TLSv1.3', ...t });
-  if (!base.ok) return { reachable: false, error: base.error };
+  let protocol = opts.protocol;
+  if (!protocol) {
+    const base = await handshake(host, { min: 'TLSv1.2', max: 'TLSv1.3', ...t });
+    if (!base.ok) return { reachable: false, error: base.error };
+    protocol = base.protocol;
+  }
   const [pq, tls10, tls11] = await Promise.all([
-    pqCapable() ? handshake(host, { min: 'TLSv1.3', max: 'TLSv1.3', groups: PQ_GROUP, ...t }) : Promise.resolve(null),
+    pqCapable() ? askTwice(() => handshake(host, { min: 'TLSv1.3', max: 'TLSv1.3', groups: PQ_GROUP, ...t }), opts.pause) : Promise.resolve(null),
     handshake(host, { min: 'TLSv1', max: 'TLSv1', ciphers: 'ALL:@SECLEVEL=0', ...t }),
     handshake(host, { min: 'TLSv1.1', max: 'TLSv1.1', ciphers: 'ALL:@SECLEVEL=0', ...t }),
   ]);
   return {
     reachable: true,
-    protocol: base.protocol,
-    tls13: base.protocol === 'TLSv1.3',
+    protocol,
+    tls13: protocol === 'TLSv1.3',
     pq: pq === null ? null : verdictOf(pq),
     // False when this runtime cannot offer the hybrid group at all, so a missing answer is not read as a failed probe.
     pqOffered: pq !== null,
+    // What the server said to the hybrid only handshake: nothing on success, else the error or alert it ended with.
+    pqAnswer: pq === null ? null : { error: pq.ok ? null : pq.error, tries: pq.tries },
     tls10: verdictOf(tls10),
     tls11: verdictOf(tls11),
   };
@@ -212,7 +231,7 @@ export async function observeWeb(domain, hosts, opts = {}) {
     res = r2;
   }
   const hsts = parseHsts(res.headers['strict-transport-security']);
-  const tlsFacts = await probeTls(host, { timeout: opts.timeout, port: opts.httpsPort, lookup: opts.lookup });
+  const tlsFacts = await probeTls(host, { timeout: opts.timeout, port: opts.httpsPort, lookup: opts.lookup, protocol: res.tls && res.tls.protocol, pause: opts.pause });
   const origins = [...new Set([`https://${host}${sp}`, `https://${first.host}${sp}`])];
   const sec = await securityTxt(origins, opts);
   return {

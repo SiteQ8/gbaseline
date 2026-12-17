@@ -4,7 +4,7 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { certVerdict, pqCapable } from '../src/probe.mjs';
+import { askTwice, certVerdict, pqCapable } from '../src/probe.mjs';
 import { root } from './helpers.mjs';
 
 // A small PKI: a root, an intermediate, a leaf for localhost, a leaf for another name, and a self signed certificate.
@@ -64,4 +64,17 @@ test('certificate verdicts from the socket facts', () => {
   assert.equal(certVerdict('www.example.org', { authorized: false, error: 'UNABLE_TO_VERIFY_LEAF_SIGNATURE', cert }).certProblem, 'name-mismatch');
   assert.equal(certVerdict('example.com', { authorized: false, error: 'SOMETHING_ELSE', cert }).certProblem, 'untrusted');
   assert.equal(certVerdict('example.com', null).certProblem, 'handshake-failed');
+});
+
+test('a handshake that gets no answer is asked once more, a refusal is not', async () => {
+  const replies = (...list) => { const queue = [...list]; let asked = 0; return { ask: async () => { asked += 1; return queue.shift(); }, asked: () => asked }; };
+  const late = replies({ ok: false, error: 'timeout' }, { ok: true, protocol: 'TLSv1.3' });
+  assert.deepEqual(await askTwice(late.ask, 0), { ok: true, protocol: 'TLSv1.3', tries: 2 });
+  const reset = replies({ ok: false, error: 'ECONNRESET' }, { ok: false, error: 'ECONNRESET' });
+  assert.deepEqual(await askTwice(reset.ask, 0), { ok: false, error: 'ECONNRESET', tries: 2 });
+  const refused = replies({ ok: false, error: 'ERR_SSL_SSLV3_ALERT_HANDSHAKE_FAILURE' });
+  assert.deepEqual(await askTwice(refused.ask, 0), { ok: false, error: 'ERR_SSL_SSLV3_ALERT_HANDSHAKE_FAILURE', tries: 1 });
+  assert.equal(refused.asked(), 1);
+  const fine = replies({ ok: true, protocol: 'TLSv1.3' });
+  assert.equal((await askTwice(fine.ask, 0)).tries, 1);
 });

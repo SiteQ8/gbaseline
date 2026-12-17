@@ -76,20 +76,33 @@ test('the server tells a hybrid post quantum handshake from a classical one', { 
   try {
     execFileSync('openssl', ['req', '-x509', '-newkey', 'ec', '-pkeyopt', 'ec_paramgen_curve:prime256v1', '-nodes', '-keyout', 'k.pem', '-out', 'c.pem', '-days', '2', '-subj', '/CN=live.test', '-addext', 'subjectAltName=DNS:live.test'], { cwd: dir, stdio: 'pipe' });
     const tlsOpts = { key: readFileSync(join(dir, 'k.pem')), cert: readFileSync(join(dir, 'c.pem')), minVersion: 'TLSv1.2' };
-    const start = (ecdhCurve) => new Promise((resolve) => { const s = https.createServer({ ...tlsOpts, ecdhCurve }, (req, res) => res.end('ok')); s.listen(0, '127.0.0.1', () => resolve(s)); });
-    const [hybrid, classical] = await Promise.all([start('X25519MLKEM768:X25519'), start('X25519')]);
+    const start = (ecdhCurve, more = {}) => new Promise((resolve) => { const s = https.createServer({ ...tlsOpts, ecdhCurve, ...more }, (req, res) => res.end('ok')); s.listen(0, '127.0.0.1', () => resolve(s)); });
+    const [hybrid, classical, picky, old] = await Promise.all([
+      start('X25519MLKEM768:X25519'),
+      start('X25519'),
+      // Refuses any connection that names an application protocol, as some servers do. Browsers name one, plain
+      // node:https does not, so a probe that named one would fail here while the page loads.
+      start('X25519MLKEM768:X25519', { ALPNCallback: () => undefined }),
+      start('X25519:P-256', { maxVersion: 'TLSv1.2' }),
+    ]);
     const lookup = (host, opts, cb) => { if (typeof opts === 'function') { cb = opts; opts = {}; } if (opts && opts.all) cb(null, [{ address: '127.0.0.1', family: 4 }]); else cb(null, '127.0.0.1', 4); };
     const resolver = fakeResolver({ 'live.test A': { answers: ['93.184.216.34'] } });
     try {
-      const a = await measure('live.test', { resolver, lookup, ports: { httpsPort: hybrid.address().port, httpPort: 9 }, timeout: 4000 });
-      const b = await measure('live.test', { resolver, lookup, ports: { httpsPort: classical.address().port, httpPort: 9 }, timeout: 4000 });
+      const at = (server) => measure('live.test', { resolver, lookup, ports: { httpsPort: server.address().port, httpPort: 9 }, timeout: 4000, pause: 0 });
+      const [a, b, c, d] = await Promise.all([at(hybrid), at(classical), at(picky), at(old)]);
       assert.deepEqual(a.results.pq_kex, { state: 'pass', level: 'hybrid' });
       assert.deepEqual(b.results.pq_kex, { state: 'fail', level: 'classical' });
       assert.deepEqual([a.results.tls13.level, a.results.legacy_tls.level], ['supported', 'refused']);
       assert.equal(a.probe.pq, true);
+      assert.deepEqual(a.tls, { protocol: 'TLSv1.3', hybrid: { accepted: true, error: null, tries: 1 } }, 'the answer shows what the verdict rests on');
+      assert.equal(b.tls.hybrid.accepted, false);
+      assert.match(b.tls.hybrid.error, /ALERT/, 'a classical server ends the hybrid only handshake with an alert');
+      assert.deepEqual([c.results.tls13.level, c.results.pq_kex.level], ['supported', 'hybrid'], 'a server that refuses ALPN is still measured');
+      assert.deepEqual([d.results.tls13, d.results.pq_kex], [{ state: 'fail', level: 'not-supported' }, { state: 'fail', level: 'no-tls13' }], 'a TLS 1.2 server cannot take the hybrid group');
+      assert.equal(d.tls.protocol, 'TLSv1.2');
+      assert.equal(typeof a.ms, 'number');
     } finally {
-      hybrid.close();
-      classical.close();
+      for (const s of [hybrid, classical, picky, old]) s.close();
     }
   } finally {
     rmSync(dir, { recursive: true, force: true });

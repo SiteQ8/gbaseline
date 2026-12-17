@@ -29,16 +29,22 @@ async function publicHosts(domain, resolver) {
 }
 
 // The lookup and the ports can be replaced only by tests, which point them at servers on the same machine.
-export async function measure(domain, { observe = observeWeb, resolver = createResolver({ timeout: LIMITS.timeout }), timeout = LIMITS.timeout, lookup = publicLookup, ports = {} } = {}) {
+export async function measure(domain, { observe = observeWeb, resolver = createResolver({ timeout: LIMITS.timeout }), timeout = LIMITS.timeout, lookup = publicLookup, ports = {}, pause } = {}) {
+  const started = Date.now();
   const hosts = await publicHosts(domain, resolver);
   if (hosts.hidden) return { status: 422, error: 'private' };
-  const web = await observe(domain, hosts, { timeout, agent: AGENT, lookup, httpsPort: ports.httpsPort, httpPort: ports.httpPort });
+  const web = await observe(domain, hosts, { timeout, agent: AGENT, lookup, httpsPort: ports.httpsPort, httpPort: ports.httpPort, pause });
   const results = evaluateWeb(web);
+  const t = web && web.tls;
   return {
     domain,
     at: new Date().toISOString(),
     site: web && web.site ? web.site : null,
     results: Object.fromEntries(WEB_CHECKS.map((id) => [id, results[id]])),
+    // What the verdicts rest on: the version the page's own connection settled on, and how the server answered a
+    // handshake that offered nothing but the hybrid group (the error or alert it ended with, if it did not complete).
+    tls: t && t.protocol ? { protocol: t.protocol, hybrid: t.pqAnswer ? { accepted: !t.pqAnswer.error, error: t.pqAnswer.error, tries: t.pqAnswer.tries } : null } : null,
+    ms: Date.now() - started,
     probe: { node: process.versions.node, openssl: process.versions.openssl, pq: pqCapable() },
   };
 }
