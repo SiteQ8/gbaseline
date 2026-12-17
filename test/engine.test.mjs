@@ -213,10 +213,14 @@ test('web observations become verdicts', async () => {
   // A machine whose Node.js cannot offer ML-KEM says so instead of a bare failure, unless TLS 1.3 already rules it out.
   obs.web = { ...webOk, tls: { tls13: true, pq: null, pqOffered: false, tls10: false, tls11: false } };
   assert.deepEqual(evaluate(obs).pq_kex, { state: 'unknown', level: 'no-mlkem-here' });
-  obs.web = { ...webOk, tls: { tls13: false, pq: null, pqOffered: false, tls10: false, tls11: false } };
+  obs.web = { ...webOk, tls: { protocol: 'TLSv1.2', tls13: false, pq: null, pqOffered: false, tls10: false, tls11: false } };
   assert.deepEqual(evaluate(obs).pq_kex, { state: 'fail', level: 'no-tls13' });
-  obs.web = { ...webOk, tls: { tls13: true, pq: null, pqOffered: true, tls10: false, tls11: false } };
-  assert.deepEqual(evaluate(obs).pq_kex, { state: 'unknown', level: 'probe-failed' }, 'a handshake that timed out is still an open question');
+  obs.web = { ...webOk, tls: { protocol: 'TLSv1.3', tls13: true, pq: null, pqOffered: true, tls10: false, tls11: false } };
+  assert.deepEqual(evaluate(obs).pq_kex, { state: 'unknown', level: 'probe-failed' }, 'a hybrid handshake that timed out on a TLS 1.3 server is still an open question');
+  obs.web = { ...webOk, tls: { protocol: 'TLSv1.2', tls13: false, pq: null, pqOffered: true, tls10: false, tls11: false } };
+  assert.deepEqual(evaluate(obs).pq_kex, { state: 'fail', level: 'no-tls13' }, 'a server that settled on TLS 1.2 fails even when the hybrid handshake hung');
+  obs.web = { ...webOk, tls: { tls13: false, pq: null, tls10: null, tls11: null } };
+  assert.deepEqual(evaluate(obs).pq_kex, { state: 'unknown', level: 'probe-failed' }, 'no verdict when no handshake succeeded at all');
   obs.web = { ...webOk, https: { ok: true, certOk: false, certProblem: 'expired', hsts: null } };
   const expired = evaluate(obs);
   assert.deepEqual([expired.https.level, expired.hsts.level], ['expired', 'no-https']);

@@ -281,9 +281,11 @@ export function evaluateWeb(w) {
       out.tls13 = t.tls13 ? R('pass', 'supported') : R('fail', 'not-supported');
       if (t.pq === true) out.pq_kex = R('pass', 'hybrid');
       else if (t.pq === false) out.pq_kex = R('fail', t.tls13 ? 'classical' : 'no-tls13');
-      // The machine running the probe could not offer the hybrid group (OpenSSL older than 3.5). A server without
-      // TLS 1.3 still fails, because the hybrid group needs TLS 1.3; otherwise the answer waits for a newer Node.js.
-      else if (t.pqOffered === false) out.pq_kex = t.tls13 ? R('unknown', 'no-mlkem-here') : R('fail', 'no-tls13');
+      // The hybrid group exists only in TLS 1.3, so a server that settled on an older version fails, even when the
+      // hybrid handshake itself got no answer (some servers hang on its larger first message).
+      else if (t.protocol && !t.tls13) out.pq_kex = R('fail', 'no-tls13');
+      // The machine running the probe could not offer the hybrid group (OpenSSL older than 3.5).
+      else if (t.pqOffered === false) out.pq_kex = R('unknown', 'no-mlkem-here');
       else out.pq_kex = R('unknown', 'probe-failed');
     }
     if (!h || !h.ok) out.legacy_tls = R('unknown', 'no-https');
