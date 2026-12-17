@@ -5,7 +5,7 @@
     "AE": { "en": "UAE", "ar": "الإمارات" },
     "QA": { "en": "Qatar", "ar": "قطر" },
     "BH": { "en": "Bahrain", "ar": "البحرين" },
-    "OM": { "en": "Oman", "ar": "عُمان" }
+    "OM": { "en": "Oman", "ar": "عمان" }
   },
   "sectors": {
     "government": { "en": "Government", "ar": "الحكومة" },

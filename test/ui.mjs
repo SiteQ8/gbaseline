@@ -145,7 +145,7 @@ try {
   assert.equal((await page.textContent('.cover h1')).replace(/\s+/g, ' ').trim(), `${ui.title_1.ar} ${ui.title_2.ar}`);
   assert.equal(await page.locator('.cover .btn').getAttribute('href'), '/check/');
   assert.match(await page.textContent('.standfirst'), /العدد 2 الصادر في 19 أكتوبر 2026/);
-  assert.match(await page.textContent('.lede'), /من 12 نطاقاً حياً في الخليج العربي يمكن انتحال 50\.0٪ منها في البريد/);
+  assert.match(await page.textContent('.lede'), /من 12 نطاقا حيا في الخليج العربي يمكن انتحال 50\.0٪ منها في البريد/);
   // Six figures for the Arabian Gulf, every sector printed, one shown at a time behind its tab.
   assert.equal(await page.locator('.panel[data-sector="all"] .clauses li').count(), CLAUSES.length);
   assert.equal((await page.textContent('#c1 .v')).trim(), '50.0٪', 'six of twelve domains lack enforced DMARC');
@@ -181,11 +181,11 @@ try {
   assert.ok(!NOT_JOINED.test(await pageText(page)), 'no Arabic sentence is cut by a period before its connective');
   // A citation of an earlier issue opens that issue's page, with a way to the latest.
   await go(page, 'issues/1/#c1');
-  assert.match(await page.textContent('.past'), /تعرض هذه الأرقام العدد 1 لأسبوع 12 أكتوبر 2026 كما اقتُبس بينما صدر بعده العدد 2/);
+  assert.match(await page.textContent('.past'), /تعرض هذه الأرقام العدد 1 لأسبوع 12 أكتوبر 2026 كما اقتبس بينما صدر بعده العدد 2/);
   assert.equal((await page.textContent('#c1 .v')).trim(), '41.7٪', 'issue 1 had five of twelve domains open to impersonation');
   assert.ok(await page.locator('#c1.stamped details[open]').count(), 'the cited clause is marked and open');
   // Every other page renders, in Arabic, with the same three sections and the action.
-  for (const [path, expect] of [['countries/', /الكويت/], ['countries/sa/', /ستة أرقام عن السعودية/], ['standards/', /الحماية من انتحال البريد/], ['standards/pq-kex/', /X25519MLKEM768/], ['method/', /من أين تأتي الأسماء/], ['issues/', /العدد 2/], ['issues/2/kw/', /الكويت/], ['check/', /افحص نطاقك/], ['film/', /كيف صُنع/], ['readiness/', /الثغرات المستغلة/], ['readiness/kw/', /الكويت/]]) {
+  for (const [path, expect] of [['countries/', /الكويت/], ['countries/sa/', /ستة أرقام عن السعودية/], ['standards/', /الحماية من انتحال البريد/], ['standards/pq-kex/', /X25519MLKEM768/], ['method/', /من أين تأتي الأسماء/], ['issues/', /العدد 2/], ['issues/2/kw/', /الكويت/], ['check/', /افحص نطاقك/], ['film/', /كيف صنع/], ['readiness/', /الثغرات المستغلة/], ['readiness/kw/', /الكويت/]]) {
     await go(page, path);
     assert.match(await page.textContent('main'), expect, path);
     assert.ok(!STRAY.test(await pageText(page)), `${path}: no stray null, undefined or NaN`);
@@ -196,13 +196,13 @@ try {
   // The readiness index: the exploited vulnerability with its exposure, the software past its support, what the
   // sites announce, each in the row of the figures, the Gulf and each state on its own page, no domain named.
   await go(page, 'readiness/');
-  assert.match(await page.textContent('.lede'), /قيس في 23 أكتوبر 2026 .* فأجاب 17 موقعاً/);
+  assert.match(await page.textContent('.lede'), /قيس في 23 أكتوبر 2026 .* فأجاب 17 موقعا/);
   assert.equal((await page.textContent('#cve-2026-1001 .v')).trim(), '18.2٪', 'two of the eleven sites announcing a PHP version announce an affected one');
-  assert.equal((await page.textContent('#cve-2026-1001 .basis')).trim(), '2 من 11 يعلن إصداره كاملاً');
+  assert.equal((await page.textContent('#cve-2026-1001 .basis')).trim(), '2 من 11 يعلن إصداره كاملا');
   assert.equal(await page.locator('#kev .kev-list li').count(), 1, 'only the measured entries are rows');
-  assert.match(await page.textContent('#kev'), /وكذلك 1 أخرى في Apache Tomcat لا يعلن أي موقع إصدارها كاملاً/, 'the entry no site can be held against is named in one line');
+  assert.match(await page.textContent('#kev'), /وكذلك 1 أخرى في Apache Tomcat لا يعلن أي موقع إصدارها كاملا/, 'the entry no site can be held against is named in one line');
   assert.match(await page.textContent('#cve-2026-1001'), /كانت 25\.0٪ في 21 أكتوبر 2026/, 'the row says where the share moved from');
-  assert.match(await page.textContent('#cve-2026-1001'), /تُستخدم في حملات فدية/);
+  assert.match(await page.textContent('#cve-2026-1001'), /تستخدم في حملات فدية/);
   assert.equal(await page.locator('#cve-2026-1001 a[href^="https://nvd.nist.gov/vuln/detail/CVE-2026-1001"]').count(), 1);
   assert.match(await page.textContent('#eol'), /7\.4/, 'the cycle past its support is named');
   assert.match(await page.textContent('#announce'), /تعلن خادمها/);
@@ -219,7 +219,7 @@ try {
   assert.equal((await page.textContent('#exposure .v')).trim(), '18.2٪');
   assert.equal(await page.locator('#series .series-list li').count(), 2, 'one row per census');
   assert.match(await page.textContent('#versions .r-range'), /8\.1\.0 ≤ v < 8\.1\.31/);
-  assert.match(await page.textContent('#cite blockquote[lang="ar"]'), /^18\.2٪ من مواقع الخليج العربي التي تعلن إصدار PHP كاملاً تعلن إصداراً مصاباً بالثغرة المستغلة CVE-2026-1001/);
+  assert.match(await page.textContent('#cite blockquote[lang="ar"]'), /^18\.2٪ من مواقع الخليج العربي التي تعلن إصدار PHP كاملا تعلن إصدارا مصابا بالثغرة المستغلة CVE-2026-1001/);
   assert.equal(await page.locator('#cite blockquote[lang="ar"] bdi').textContent(), `${host}/readiness/cve-2026-1001/`);
   await page.locator('#cite button[data-copy="en"]').click();
   assert.match(await page.evaluate(() => navigator.clipboard.readText()), /^18\.2% of the sites in the Arabian Gulf .*\nSource: .*readiness index, census of 23 October 2026, https:\/\/\S+\/en\/readiness\/cve-2026-1001\/$/s);
@@ -249,7 +249,7 @@ try {
   assert.equal(await page.locator('#cis .cis-sg').count(), B.cis.safeguards.length);
   assert.match(await page.textContent('#cis-9-5 .cis-t'), /تطبيق DMARC/);
   assert.equal((await page.textContent('#cis-9-5 .cis-ev li:first-child .v')).trim(), '50.0٪', 'DMARC evidence is the Gulf share enforcing it');
-  assert.match(await page.textContent('#cis-7-7'), /لا تعلن إصداراً مصاباً بثغرة مستغلة/);
+  assert.match(await page.textContent('#cis-7-7'), /لا تعلن إصدارا مصابا بثغرة مستغلة/);
   assert.match(await page.textContent('#cis'), /CC BY-NC-ND 4\.0/, 'CIS is credited with its licence');
   assert.ok(!STRAY.test(await pageText(page)), 'cis: no stray null');
   assert.ok(!NOT_JOINED.test(await pageText(page)), 'cis: no Arabic sentence cut by a period before its connective');
@@ -327,7 +327,7 @@ try {
   await page.waitForFunction(() => /غير موجود/.test(document.querySelector('.status').textContent));
   await page.fill('#check-input', 'not a domain');
   await page.click('.live .check-form button');
-  assert.match(await page.textContent('.status'), /أدخل اسم نطاق صحيحاً/);
+  assert.match(await page.textContent('.status'), /أدخل اسم نطاق صحيحا/);
   // English.
   await go(page, 'en/');
   assert.equal(await page.getAttribute('html', 'dir'), 'ltr');

@@ -45,7 +45,7 @@ export function issueNotes(summary, bundle, history = []) {
     '',
     ...lines('ar'),
     '',
-    `بيانات هذا العدد مرفقة بصيغتي CSV وJSON ويُقرأ العدد كاملاً على ${page('ar')}.`,
+    `بيانات العدد مرفقة بصيغتي CSV وJSON، ويمكن قراءة العدد كاملا على ${page('ar')}.`,
   ];
   const en = [
     `## ${p.name_en}, issue ${summary.issue}`,

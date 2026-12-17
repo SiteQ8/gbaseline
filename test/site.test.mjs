@@ -147,10 +147,13 @@ test('once named, the site files agree with the name and the share card carries 
 
 test('house style holds in every text file', () => {
   const dash = /[\u2010-\u2015]/;
+  // Arabic is written without tanween or tashkeel, as most Arabic is read today.
+  const marks = /[\u064B-\u0652\u0670]/;
   const banned = new RegExp(['cla' + 'ude', 'anthro' + 'pic', '\\bnb' + 'k\\b', 'co-authored' + '-by'].join('|'), 'i');
   for (const f of textFiles()) {
     const s = read(f);
     assert.ok(!dash.test(s), `${f}: no Unicode dashes`);
+    assert.ok(!marks.test(s), `${f}: no tanween or tashkeel in the Arabic`);
     assert.ok(!banned.test(s), `${f}: no tool or employer attribution`);
   }
 });

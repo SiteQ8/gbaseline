@@ -81,7 +81,7 @@
   },
   "in_OM": {
     "en": "Oman",
-    "ar": "عُمان"
+    "ar": "عمان"
   },
   "of_all": {
     "en": "the measured domains",
@@ -137,7 +137,7 @@
   },
   "stats_past": {
     "en": "These figures are issue {n}, week of {date}, as quoted, and issue {latest} has come out since.",
-    "ar": "تعرض هذه الأرقام العدد {n} لأسبوع {date} كما اقتُبس بينما صدر بعده العدد {latest}."
+    "ar": "تعرض هذه الأرقام العدد {n} لأسبوع {date} كما اقتبس بينما صدر بعده العدد {latest}."
   },
   "stats_latest": {
     "en": "Show the latest issue",
@@ -145,7 +145,7 @@
   },
   "cite_dmarc": {
     "en": "{pct} of {sector} in {place} can be impersonated in email, because they have no enforced DMARC policy.",
-    "ar": "{pct} من {sector} في {place} يمكن انتحال أسمائها في البريد الإلكتروني لأنها بلا سياسة DMARC مُلزمة."
+    "ar": "{pct} من {sector} في {place} يمكن انتحال أسمائها في البريد الإلكتروني لأنها بلا سياسة DMARC ملزمة."
   },
   "cite_dnssec": {
     "en": "{pct} of {sector} in {place} carry DNSSEC signatures that validate.",
@@ -153,7 +153,7 @@
   },
   "cite_hsts": {
     "en": "{pct} of the websites of {sector} in {place} hold browsers to HTTPS for a year or more.",
-    "ar": "{pct} من مواقع {sector} في {place} تُلزم المتصفح بـ HTTPS لمدة سنة أو أكثر."
+    "ar": "{pct} من مواقع {sector} في {place} تلزم المتصفح بـ HTTPS لمدة سنة أو أكثر."
   },
   "cite_legacy_tls": {
     "en": "{pct} of the websites of {sector} in {place} still accept TLS 1.0 or 1.1.",
@@ -177,7 +177,7 @@
   },
   "no_data_sentence": {
     "en": "No domain could be measured for this yet.",
-    "ar": "لم يُقَس أي نطاق لهذا المعيار بعد."
+    "ar": "لم يقس أي نطاق لهذا المعيار بعد."
   },
   "cite": {
     "en": "Cite",
@@ -205,7 +205,7 @@
   },
   "source_line": {
     "en": "Measured in the week of {date} over {domains}. A share leaves out the domains where its check does not apply or could not be measured.",
-    "ar": "قيس في أسبوع {date} على {domains} وتستبعد كل نسبة النطاقات التي لا ينطبق عليها معيارها أو تعذّر قياسه فيها."
+    "ar": "قيس في أسبوع {date} على {domains} وتستبعد كل نسبة النطاقات التي لا ينطبق عليها معيارها أو تعذر قياسه فيها."
   },
   "row_dmarc": {
     "en": "Can be impersonated in email",
@@ -249,7 +249,7 @@
   },
   "country_retired": {
     "en": "{n} names seen in certificate logs no longer exist in DNS and are not counted.",
-    "ar": "{n} من الأسماء الواردة في سجلات الشهادات لم تعد موجودة في نظام أسماء النطاقات فلم تُحتسب."
+    "ar": "{n} من الأسماء الواردة في سجلات الشهادات لم تعد موجودة في نظام أسماء النطاقات فلم تحتسب."
   },
   "country_table": {
     "en": "Every standard in {place}",
@@ -257,11 +257,11 @@
   },
   "chain_off": {
     "en": "Not signed, so no domain under it can pass DNSSEC until it is.",
-    "ar": "غير موقَّع فلا يجتاز أي نطاق تحته معيار DNSSEC حتى يُوقَّع."
+    "ar": "غير موقع فلا يجتاز أي نطاق تحته معيار DNSSEC حتى يوقع."
   },
   "chain_on": {
     "en": "Signed, so every domain under it can validate.",
-    "ar": "موقَّع فيستطيع كل نطاق تحته أن يجتاز التحقق."
+    "ar": "موقع فيستطيع كل نطاق تحته أن يجتاز التحقق."
   },
   "chain_yes": {
     "en": "DNSSEC possible",
@@ -325,15 +325,15 @@
   },
   "domain_running": {
     "en": "Asking the resolvers",
-    "ar": "جارٍ سؤال المحللين"
+    "ar": "جار سؤال المحللين"
   },
   "domain_invalid": {
     "en": "Enter a domain name such as example.com.",
-    "ar": "أدخل اسم نطاق صحيحاً مثل example.com."
+    "ar": "أدخل اسم نطاق صحيحا مثل example.com."
   },
   "domain_error": {
     "en": "The resolvers could not be reached, so check your connection and try again.",
-    "ar": "تعذّر الوصول إلى المحللين فتحقق من اتصالك ثم أعد المحاولة."
+    "ar": "تعذر الوصول إلى المحللين فتحقق من اتصالك ثم أعد المحاولة."
   },
   "domain_nx": {
     "en": "This domain does not exist in DNS.",
@@ -341,7 +341,7 @@
   },
   "domain_broken": {
     "en": "DNS for this domain is broken, so nothing could be measured.",
-    "ar": "نظام أسماء النطاقات معطّل لهذا النطاق فلم يُقَس شيء."
+    "ar": "نظام أسماء النطاقات معطل لهذا النطاق فلم يقس شيء."
   },
   "domain_privacy": {
     "en": "Your browser asks the resolvers directly, and only the domain name reaches the check server, which keeps nothing.",
@@ -353,7 +353,7 @@
   },
   "domain_running_web": {
     "en": "Measuring the website",
-    "ar": "جارٍ فحص الموقع"
+    "ar": "جار فحص الموقع"
   },
   "domain_web_h": {
     "en": "Websites and vulnerability disclosure",
@@ -377,11 +377,11 @@
   },
   "domain_web_error": {
     "en": "The check server could not be reached, so try again shortly.",
-    "ar": "تعذّر الوصول إلى خادم الفحص فأعد المحاولة بعد قليل."
+    "ar": "تعذر الوصول إلى خادم الفحص فأعد المحاولة بعد قليل."
   },
   "domain_web_off": {
     "en": "The website checks are not available on this site right now.",
-    "ar": "فحص المواقع غير متاح في هذا الموقع حالياً."
+    "ar": "فحص المواقع غير متاح في هذا الموقع حاليا."
   },
   "state_pass": {
     "en": "Passes",
@@ -397,7 +397,7 @@
   },
   "state_unknown": {
     "en": "Not measured",
-    "ar": "لم يُقَس"
+    "ar": "لم يقس"
   },
   "method_title": {
     "en": "Method and data",
@@ -405,12 +405,12 @@
   },
   "m_scope_h": {
     "en": "What is measured",
-    "ar": "ما الذي يُقاس"
+    "ar": "ما الذي يقاس"
   },
   "m_scope": [
     {
       "en": "Every registrable domain under the government, education, health, business, non-profit and network suffixes of the six Arabian Gulf states is measured, each counted once as an organisation rather than every host beneath it. The military, embassy and personal suffixes are left out.",
-      "ar": "يُقاس كل نطاق قابل للتسجيل تحت امتدادات الجهات الحكومية والجامعات والمدارس والقطاع الصحي والشركات والمنظمات غير الربحية والشبكات في دول الخليج العربي الست ويُحتسب كل نطاق مرة واحدة بوصفه جهة واحدة دون كل اسم فرعي تحته بينما تُستثنى امتدادات الجهات العسكرية والسفارات والأفراد."
+      "ar": "يقاس كل نطاق قابل للتسجيل تحت امتدادات الجهات الحكومية والجامعات والمدارس والقطاع الصحي والشركات والمنظمات غير الربحية والشبكات في دول الخليج العربي الست ويحتسب كل نطاق مرة واحدة بوصفه جهة واحدة دون كل اسم فرعي تحته بينما تستثنى امتدادات الجهات العسكرية والسفارات والأفراد."
     }
   ],
   "m_sources_h": {
@@ -420,7 +420,7 @@
   "m_sources": [
     {
       "en": "Names come from public Certificate Transparency logs, read through crt.sh, and from the Tranco list of popular sites. A name stays in the inventory once seen, and each issue counts only the names that still exist in DNS.",
-      "ar": "تأتي الأسماء من سجلات شفافية الشهادات العامة عبر crt.sh ومن قائمة Tranco للمواقع الشائعة ويبقى الاسم في السجل متى ظهر مرة بينما لا يحتسب كل عدد إلا الأسماء الموجودة فعلاً في نظام أسماء النطاقات."
+      "ar": "تأتي الأسماء من سجلات شفافية الشهادات العامة عبر crt.sh ومن قائمة Tranco للمواقع الشائعة ويبقى الاسم في السجل متى ظهر مرة بينما لا يحتسب كل عدد إلا الأسماء الموجودة فعلا في نظام أسماء النطاقات."
     }
   ],
   "m_how_h": {
@@ -430,7 +430,7 @@
   "m_how": [
     {
       "en": "DNS is read over HTTPS through two public validating resolvers, Cloudflare and Google, and a DMARC answer counts only when both agree. Websites and TLS are probed with ordinary single requests from a runner hosted by GitHub, with a user agent that links back to this page. Anything inconclusive is then measured again later in the same run, and a broken DNSSEC result stands only when it is seen twice.",
-      "ar": "يُقرأ نظام أسماء النطاقات عبر HTTPS من محللين عامين يتحققان من التوقيع هما Cloudflare وGoogle ولا تُحتسب إجابة DMARC إلا إذا اتفق عليها المحللان وتُفحص المواقع وTLS بطلبات عادية مفردة من خادم تشغيل تستضيفه GitHub مع وكيل مستخدم يدل على هذه الصفحة ثمّ يُعاد قياس كل نتيجة غير حاسمة لاحقاً في الدورة نفسها ولا تثبت نتيجة تعطل DNSSEC إلا إذا ظهرت مرتين."
+      "ar": "يقرأ نظام أسماء النطاقات عبر HTTPS من محللين عامين يتحققان من التوقيع هما Cloudflare وGoogle ولا تحتسب إجابة DMARC إلا إذا اتفق عليها المحللان وتفحص المواقع وTLS بطلبات عادية مفردة من خادم تشغيل تستضيفه GitHub مع وكيل مستخدم يدل على هذه الصفحة ثم يعاد قياس كل نتيجة غير حاسمة لاحقا في الدورة نفسها ولا تثبت نتيجة تعطل DNSSEC إلا إذا ظهرت مرتين."
     },
     {
       "en": "The live check asks the same two resolvers from the reader's browser, while a check server measures the website with the same probes as the weekly scan, receiving only the domain name and keeping nothing.",
@@ -439,12 +439,12 @@
   ],
   "m_publish_h": {
     "en": "What is published and what is not",
-    "ar": "ما يُنشر وما لا يُنشر"
+    "ar": "ما ينشر وما لا ينشر"
   },
   "m_publish": [
     {
       "en": "Each issue publishes totals by country, sector and check, the weekly series and the open data. No domain is named, and no list or ranking of organisations is published, while anyone can check a single domain live.",
-      "ar": "ينشر كل عدد المجاميع حسب الدولة والقطاع والمعيار والسلسلة الأسبوعية والبيانات المفتوحة دون ذكر اسم أي نطاق أو نشر أي قائمة أو ترتيب للجهات بينما يستطيع أي شخص أن يفحص نطاقاً واحداً مباشرة."
+      "ar": "ينشر كل عدد المجاميع حسب الدولة والقطاع والمعيار والسلسلة الأسبوعية والبيانات المفتوحة دون ذكر اسم أي نطاق أو نشر أي قائمة أو ترتيب للجهات بينما يستطيع أي شخص أن يفحص نطاقا واحدا مباشرة."
     }
   ],
   "m_limits_h": {
@@ -454,11 +454,11 @@
   "m_limits": [
     {
       "en": "The weekly scan runs outside the Arabian Gulf, so a site that blocks foreign traffic is counted as unreachable and left out of the web checks, never counted as failing. DKIM is not measured, because its selectors cannot be listed from outside. Domains registered directly under a country code, or under global extensions such as .com, are not included yet.",
-      "ar": "يجري الفحص الأسبوعي من خارج الخليج العربي لذلك يُعد الموقع الذي يحجب الزيارات الأجنبية غير قابل للوصول ويُستبعد من معايير المواقع دون أن يُحسب راسباً ولا يُقاس DKIM لأن محدداته لا يمكن حصرها من الخارج ولا تُشمل بعد النطاقات المسجلة مباشرة تحت رمز الدولة أو تحت الامتدادات العالمية."
+      "ar": "يجري الفحص الأسبوعي من خارج الخليج العربي لذلك يعد الموقع الذي يحجب الزيارات الأجنبية غير قابل للوصول ويستبعد من معايير المواقع دون أن يحسب راسبا ولا يقاس DKIM لأن محدداته لا يمكن حصرها من الخارج ولا تشمل بعد النطاقات المسجلة مباشرة تحت رمز الدولة أو تحت الامتدادات العالمية."
     },
     {
       "en": "A share is the passing domains divided by the domains where the check applies and could be measured.",
-      "ar": "تُحسب النسبة بقسمة عدد النطاقات المجتازة على عدد النطاقات التي ينطبق عليها المعيار وأمكن قياسها فيه."
+      "ar": "تحسب النسبة بقسمة عدد النطاقات المجتازة على عدد النطاقات التي ينطبق عليها المعيار وأمكن قياسها فيه."
     }
   ],
   "m_suffixes": {
@@ -472,7 +472,7 @@
   "m_data": [
     {
       "en": "Every issue is published as CSV and JSON under the MIT licence, alongside the full weekly series.",
-      "ar": "يُنشر كل عدد بصيغتي CSV وJSON برخصة MIT إلى جانب السلسلة الأسبوعية الكاملة."
+      "ar": "ينشر كل عدد بصيغتي CSV وJSON برخصة MIT إلى جانب السلسلة الأسبوعية الكاملة."
     }
   ],
   "dl_latest_csv": {
@@ -515,7 +515,7 @@
   },
   "q_unreachable": {
     "en": "{n} websites could not be reached from the scanner.",
-    "ar": "تعذّر الوصول من موقع الفحص إلى {n} من المواقع."
+    "ar": "تعذر الوصول من موقع الفحص إلى {n} من المواقع."
   },
   "q_runtime": {
     "en": "The scan took {minutes} and made {queries}.",
@@ -548,12 +548,12 @@
   "m_credits": [
     {
       "en": "The photographs are six night views of the Arabian Gulf's cities that NASA crews took from the International Space Station, one for each state and all in the public domain, while the Alexandria typeface draws both Arabic and Latin and is used under the SIL Open Font License.",
-      "ar": "الصور ست لقطات ليلية لمدن الخليج العربي التقطتها طواقم ناسا من محطة الفضاء الدولية لقطة لكل دولة وكلها في الملك العام بينما يرسم خط Alexandria الحروف العربية واللاتينية ويُستخدم برخصة SIL للخطوط المفتوحة."
+      "ar": "الصور ست لقطات ليلية لمدن الخليج العربي التقطتها طواقم ناسا من محطة الفضاء الدولية لقطة لكل دولة وكلها في الملك العام بينما يرسم خط Alexandria الحروف العربية واللاتينية ويستخدم برخصة SIL للخطوط المفتوحة."
     }
   ],
   "foot_note": {
     "en": "An independent open project whose figures describe public configuration only and are not an audit of any organisation.",
-    "ar": "مشروع مستقل مفتوح المصدر تصف أرقامه الإعدادات العامة فقط ولا تُعد تدقيقاً لأي جهة."
+    "ar": "مشروع مستقل مفتوح المصدر تصف أرقامه الإعدادات العامة فقط ولا تعد تدقيقا لأي جهة."
   },
   "foot_author": {
     "en": "Made by {author}",
@@ -584,7 +584,7 @@
       "نطاق واحد",
       "نطاقان",
       "نطاقات",
-      "نطاقاً",
+      "نطاقا",
       "نطاق"
     ]
   },
@@ -597,7 +597,7 @@
       "نطاق حي واحد",
       "نطاقان حيان",
       "نطاقات حية",
-      "نطاقاً حياً",
+      "نطاقا حيا",
       "نطاق حي"
     ]
   },
@@ -623,7 +623,7 @@
       "استعلام واحد",
       "استعلامان",
       "استعلامات",
-      "استعلاماً",
+      "استعلاما",
       "استعلام"
     ]
   },
@@ -636,7 +636,7 @@
       "معيار واحد",
       "معياران",
       "معايير",
-      "معياراً",
+      "معيارا",
       "معيار"
     ]
   },
@@ -662,7 +662,7 @@
       "اسم واحد",
       "اسمان",
       "أسماء",
-      "اسماً",
+      "اسما",
       "اسم"
     ]
   },
@@ -675,7 +675,7 @@
       "موقع واحد",
       "موقعان",
       "مواقع",
-      "موقعاً",
+      "موقعا",
       "موقع"
     ]
   },
@@ -729,7 +729,7 @@
   },
   "clauses_h": {
     "en": "Six figures to quote",
-    "ar": "ستة أرقام يُستشهد بها"
+    "ar": "ستة أرقام يستشهد بها"
   },
   "clauses_state_h": {
     "en": "Six figures for {place}",
@@ -741,7 +741,7 @@
   },
   "measure_count": {
     "en": "standards in four groups, from the foundations to the frontier",
-    "ar": "معياراً في أربع مجموعات من الأساسيات إلى الأحدث"
+    "ar": "معيارا في أربع مجموعات من الأساسيات إلى الأحدث"
   },
   "measure_outside": {
     "en": "We read what any visitor sees from outside, touch no server and need no permission.",
@@ -749,15 +749,15 @@
   },
   "measure_names": {
     "en": "We name no organisation and rank no state.",
-    "ar": "لا نسمّي أي جهة ولا نرتب الدول."
+    "ar": "لا نسمي أي جهة ولا نرتب الدول."
   },
   "measure_suffixes": {
     "en": "domain suffixes across {states}, from {first} to {last}",
-    "ar": "امتداداً للنطاقات في {states} من {first} إلى {last}"
+    "ar": "امتدادا للنطاقات في {states} من {first} إلى {last}"
   },
   "how_1": {
     "en": "First we gather the names.",
-    "ar": "أولاً نجمع الأسماء."
+    "ar": "أولا نجمع الأسماء."
   },
   "how_1_note": {
     "en": "From Certificate Transparency logs and the Tranco list, {names} in this issue.",
@@ -773,11 +773,11 @@
   },
   "how_3": {
     "en": "Then we look again.",
-    "ar": "ثم نعيد قياس ما لم يُحسم."
+    "ar": "ثم نعيد قياس ما لم يحسم."
   },
   "how_3_note": {
     "en": "The two resolvers agreed on {agree} of the DMARC answers, and every inconclusive result is measured again before the run ends.",
-    "ar": "اتفق المحللان على {agree} من إجابات DMARC وكل نتيجة غير حاسمة تُقاس مرة ثانية قبل نهاية الدورة."
+    "ar": "اتفق المحللان على {agree} من إجابات DMARC وكل نتيجة غير حاسمة تقاس مرة ثانية قبل نهاية الدورة."
   },
   "how_4": {
     "en": "On Monday, the issue.",
@@ -789,7 +789,7 @@
   },
   "field_title": {
     "en": "Type your domain and see where it stands, in seconds.",
-    "ar": "اكتب نطاقك واعرف أين يقف من خط الأساس خلال ثوانٍ."
+    "ar": "اكتب نطاقك واعرف أين يقف من خط الأساس خلال ثوان."
   },
   "foot_monday": {
     "en": "A new issue comes out every Monday morning.",
@@ -801,7 +801,7 @@
   },
   "foot_contact_note": {
     "en": "To report a mistake, or to ask for a domain to be added or left out, open an issue in the repository.",
-    "ar": "للإبلاغ عن خطأ أو لطلب إضافة نطاق أو استبعاده افتح بلاغاً في المستودع."
+    "ar": "للإبلاغ عن خطأ أو لطلب إضافة نطاق أو استبعاده افتح بلاغا في المستودع."
   },
   "chain_h": {
     "en": "Can its suffixes be signed?",
@@ -809,11 +809,11 @@
   },
   "chain_note": {
     "en": "A domain can only pass DNSSEC when the suffix above it is signed, so this is the first thing to look at.",
-    "ar": "لا يجتاز النطاق معيار DNSSEC إلا إذا كان الامتداد الذي يعلوه موقّعاً لذلك يبدأ النظر من هنا."
+    "ar": "لا يجتاز النطاق معيار DNSSEC إلا إذا كان الامتداد الذي يعلوه موقعا لذلك يبدأ النظر من هنا."
   },
   "chain_unknown": {
     "en": "Not measured yet",
-    "ar": "لم يُقَس بعد"
+    "ar": "لم يقس بعد"
   },
   "table_share": {
     "en": "Share passing",
@@ -829,11 +829,11 @@
   },
   "standards_title": {
     "en": "Thirteen standards",
-    "ar": "ثلاثة عشر معياراً"
+    "ar": "ثلاثة عشر معيارا"
   },
   "standards_intro": {
     "en": "Thirteen standards in four groups, from the foundations to the frontier, each with a page on why it matters, when a domain passes and how to fix it.",
-    "ar": "ثلاثة عشر معياراً في أربع مجموعات من الأساسيات إلى الأحدث ولكل معيار صفحة تشرح لماذا يهم ومتى يجتازه النطاق وكيف يُعالج."
+    "ar": "ثلاثة عشر معيارا في أربع مجموعات من الأساسيات إلى الأحدث ولكل معيار صفحة تشرح لماذا يهم ومتى يجتازه النطاق وكيف يعالج."
   },
   "standards_back": {
     "en": "All thirteen standards",
@@ -849,7 +849,7 @@
   },
   "method_intro": {
     "en": "A measurement, not an audit: what is measured, where the names come from, what is published and what is not, and how to cite it.",
-    "ar": "قياس لا تدقيق وهنا ما يُقاس ومن أين تأتي الأسماء وما يُنشر وما لا يُنشر وكيف تستشهد به."
+    "ar": "قياس لا تدقيق وهنا ما يقاس ومن أين تأتي الأسماء وما ينشر وما لا ينشر وكيف تستشهد به."
   },
   "credit_source": {
     "en": "Source page",
@@ -873,7 +873,7 @@
   },
   "issues_intro": {
     "en": "Every issue keeps a page that does not change after it comes out, so a figure quoted from it stays valid, and its open data is archived with it.",
-    "ar": "لكل عدد صفحة لا تتغير بعد صدوره حتى يبقى كل رقم مقتبس منه صالحاً وتُحفظ بياناته المفتوحة معه."
+    "ar": "لكل عدد صفحة لا تتغير بعد صدوره حتى يبقى كل رقم مقتبس منه صالحا وتحفظ بياناته المفتوحة معه."
   },
   "issues_releases": {
     "en": "Every issue's data on GitHub",
@@ -905,7 +905,7 @@
   },
   "nf_body": {
     "en": "Its address may have changed, so start from the home page or from the list of issues.",
-    "ar": "ربما تغيّر عنوانها فابدأ من الصفحة الرئيسية أو من قائمة الأعداد."
+    "ar": "ربما تغير عنوانها فابدأ من الصفحة الرئيسية أو من قائمة الأعداد."
   },
   "nf_home": {
     "en": "The home page",
@@ -928,7 +928,7 @@
     "ar": "المعايير كلها في الخليج العربي"
   },
   "table_how": {
-    "ar": "النسبة حصة النطاقات المقيسة التي تجتاز المعيار والعدد تحت اسمه هو المجتاز من المقيس ولكل معيار صفحة تشرح لماذا يهم وكيف يُعالج.",
+    "ar": "النسبة حصة النطاقات المقيسة التي تجتاز المعيار والعدد تحت اسمه هو المجتاز من المقيس ولكل معيار صفحة تشرح لماذا يهم وكيف يعالج.",
     "en": "Each share is the part of the measured domains that pass the standard, the count under its name says how many passed of how many were measured, and every standard has a page on why it matters and how to fix it."
   },
   "film_title": {
@@ -936,7 +936,7 @@
     "en": "The launch film"
   },
   "film_intro": {
-    "ar": "دقيقة واحدة بالعربية وبالإنجليزية تعرض ما يقيسه خط الأساس كل أسبوع وكيف يُقتبس رقم منه وقد سُجّلت من صفحات الموقع نفسها.",
+    "ar": "دقيقة واحدة بالعربية وبالإنجليزية تعرض ما يقيسه خط الأساس كل أسبوع وكيف يقتبس رقم منه وقد سجلت من صفحات الموقع نفسها.",
     "en": "One minute, in Arabic and in English, on what the baseline measures every week and how a figure is quoted from it, recorded from the pages of the site itself."
   },
   "film_ar": {
@@ -948,7 +948,7 @@
     "en": "In English"
   },
   "film_fallback": {
-    "ar": "متصفحك لا يشغّل الفيديو هنا فحمّل الملف من الروابط التالية.",
+    "ar": "متصفحك لا يشغل الفيديو هنا فحمل الملف من الروابط التالية.",
     "en": "Your browser does not play video here, so download the file from the links below."
   },
   "film_dl_mp4": {
@@ -964,20 +964,20 @@
     "en": "Captions (SRT)"
   },
   "film_about_h": {
-    "ar": "كيف صُنع",
+    "ar": "كيف صنع",
     "en": "How it was made"
   },
   "film_about": [
     {
-      "ar": "سُجّل الفيلم من صفحات الموقع نفسها لقطة لقطة بأرقام العدد 2 الصادر في 19 أكتوبر 2026 فكل رقم فيه رقم منشور يمكن اقتباسه من صفحته.",
+      "ar": "سجل الفيلم من صفحات الموقع نفسها لقطة لقطة بأرقام العدد 2 الصادر في 19 أكتوبر 2026 فكل رقم فيه رقم منشور يمكن اقتباسه من صفحته.",
       "en": "The film is recorded frame by frame from the pages of the site itself, with the figures of issue 2, published on 19 October 2026, so every figure in it is a published figure that can be quoted from its page."
     },
     {
-      "ar": "الصور الست في افتتاحيته صور ناسا من محطة الفضاء الدولية وهي في الملك العام وتُعرض ثابتة كما هي دون أي حركة مولّدة.",
+      "ar": "الصور الست في افتتاحيته صور ناسا من محطة الفضاء الدولية وهي في الملك العام وتعرض ثابتة كما هي دون أي حركة مولدة.",
       "en": "The six photographs in its opening are NASA photographs from the International Space Station, in the public domain, held still as they are with no generated motion."
     },
     {
-      "ar": "الصوت في اللغتين والموسيقى مولّدان بأدوات ElevenLabs وتذكر البطاقة الختامية ذلك بينما لا يستخدم الموقع نفسه أي مادة مولّدة.",
+      "ar": "الصوت في اللغتين والموسيقى مولدان بأدوات ElevenLabs وتذكر البطاقة الختامية ذلك بينما لا يستخدم الموقع نفسه أي مادة مولدة.",
       "en": "The voice in both languages and the music are generated with ElevenLabs, as the closing card says, while the site itself uses no generated material."
     }
   ],
@@ -986,7 +986,7 @@
     "en": "The film in Arabic and the files to download, on its page"
   },
   "film_note": {
-    "ar": "دقيقة واحدة تعرض ما يقيسه خط الأساس وكيف يُقتبس رقم منه وقد سُجّلت من صفحات الموقع نفسها.",
+    "ar": "دقيقة واحدة تعرض ما يقيسه خط الأساس وكيف يقتبس رقم منه وقد سجلت من صفحات الموقع نفسها.",
     "en": "One minute on what the baseline measures and how a figure is quoted from it, recorded from the pages of the site itself."
   },
   "feed_title": {
@@ -1014,7 +1014,7 @@
     "en": "Readiness in {place}"
   },
   "readiness_intro": {
-    "ar": "كلما أُدرجت ثغرة مستغلة في برمجية يراها الزائر من الخارج تُقرأ الصفحة الأولى لكل نطاق حي خلال يوم فنعرف كم من المواقع ما زال يعلن إصداراً مصاباً ثمّ يُعاد القياس بعد كل عدد لنرى كم تسرع الترقيعات.",
+    "ar": "كلما أدرجت ثغرة مستغلة في برمجية يراها الزائر من الخارج تقرأ الصفحة الأولى لكل نطاق حي خلال يوم فنعرف كم من المواقع ما زال يعلن إصدارا مصابا ثم يعاد القياس بعد كل عدد لنرى كم تسرع الترقيعات.",
     "en": "Whenever an exploited vulnerability in software visible from outside is catalogued, the first page of every live domain is read within a day, so we know how many sites still announce an affected version, and the measurement is repeated after every issue to see how fast the patches arrive."
   },
   "readiness_pending": {
@@ -1034,7 +1034,7 @@
     "en": "Exploited vulnerabilities"
   },
   "kev_note": {
-    "ar": "كل ثغرة أدرجتها CISA في كتالوج الثغرات المستغلة وتصيب برمجية تُعلن من الخارج من الأحدث إلى الأقدم ومعها نسبة المواقع التي تعلن إصداراً مصاباً من بين المواقع التي تعلن إصدارها.",
+    "ar": "كل ثغرة أدرجتها CISA في كتالوج الثغرات المستغلة وتصيب برمجية تعلن من الخارج من الأحدث إلى الأقدم ومعها نسبة المواقع التي تعلن إصدارا مصابا من بين المواقع التي تعلن إصدارها.",
     "en": "Every vulnerability CISA has added to its catalogue of exploited vulnerabilities that affects software announced from outside, newest first, with the share of sites announcing an affected version among the sites that announce a version."
   },
   "kev_none": {
@@ -1042,15 +1042,15 @@
     "en": "The catalogue holds no exploited vulnerability in software whose version can be seen from outside."
   },
   "kev_row_basis": {
-    "ar": "{exposed} من {announced} يعلن إصداره كاملاً",
+    "ar": "{exposed} من {announced} يعلن إصداره كاملا",
     "en": "{exposed} of {announced} announcing a full version"
   },
   "kev_none_announce": {
-    "ar": "لا موقع يعلن إصداره كاملاً",
+    "ar": "لا موقع يعلن إصداره كاملا",
     "en": "No site announces its full version"
   },
   "kev_added": {
-    "ar": "أُدرجت في {date}",
+    "ar": "أدرجت في {date}",
     "en": "Catalogued on {date}"
   },
   "kev_was": {
@@ -1070,11 +1070,11 @@
     "en": "Vendor advisory"
   },
   "kev_ransomware": {
-    "ar": "تُستخدم في حملات فدية",
+    "ar": "تستخدم في حملات فدية",
     "en": "Used in ransomware campaigns"
   },
   "kev_unmatched": {
-    "ar": "{n} أخرى أُدرجت لبرمجيات مرئية ولم تُحدَّد إصداراتها المصابة بعد",
+    "ar": "{n} أخرى أدرجت لبرمجيات مرئية ولم تحدد إصداراتها المصابة بعد",
     "en": "{n} more catalogued for visible software whose affected versions are not yet specified"
   },
   "eol_h": {
@@ -1090,7 +1090,7 @@
     "en": "{eol} of {versioned} announcing a version"
   },
   "eol_cycles": {
-    "ar": "الأكثر شيوعاً {cycles}",
+    "ar": "الأكثر شيوعا {cycles}",
     "en": "Most common {cycles}"
   },
   "announce_h": {
@@ -1098,7 +1098,7 @@
     "en": "What sites announce"
   },
   "announce_note": {
-    "ar": "لا يُقاس إلا ما يكتبه الموقع عن نفسه في ترويسات صفحته الأولى أو في وسم المولّد فيها لذلك فالأرقام حد أدنى والمواقع خلف وسيط مثل Cloudflare لا تعلن خادمها.",
+    "ar": "لا يقاس إلا ما يكتبه الموقع عن نفسه في ترويسات صفحته الأولى أو في وسم المولد فيها لذلك فالأرقام حد أدنى والمواقع خلف وسيط مثل Cloudflare لا تعلن خادمها.",
     "en": "Only what a site writes about itself in the headers of its first page or in its generator tag is measured, so the figures are a floor, and sites behind a front such as Cloudflare do not announce their server."
   },
   "announce_server": {
@@ -1118,11 +1118,11 @@
     "en": "Announce their content system"
   },
   "announce_of": {
-    "ar": "{n} من {sites} قُرئت صفحتها الأولى",
+    "ar": "{n} من {sites} قرئت صفحتها الأولى",
     "en": "{n} of {sites} whose first page was read"
   },
   "products_h": {
-    "ar": "الأكثر إعلاناً",
+    "ar": "الأكثر إعلانا",
     "en": "Most announced"
   },
   "products_row": {
@@ -1130,24 +1130,24 @@
     "en": "{sites}, {versioned} of them announcing a version"
   },
   "readiness_how_h": {
-    "ar": "كيف يُقاس",
+    "ar": "كيف يقاس",
     "en": "How it is measured"
   },
   "readiness_how": [
     {
-      "ar": "تُطلب الصفحة الأولى لكل نطاق حي طلباً واحداً عادياً كما يفعل أي متصفح وتُقرأ ترويساتها Server وكذلك ترويسة X-Powered-By ووسم المولّد في أول 64 كيلوبايت منها ولا يُطلب من الموقع شيء آخر.",
+      "ar": "تطلب الصفحة الأولى لكل نطاق حي طلبا واحدا عاديا كما يفعل أي متصفح وتقرأ ترويساتها Server وكذلك ترويسة X-Powered-By ووسم المولد في أول 64 كيلوبايت منها ولا يطلب من الموقع شيء آخر.",
       "en": "The first page of every live domain is requested once, as any browser would, and its Server and X-Powered-By headers and the generator tag in its first 64 kilobytes are read, and nothing else is asked of the site."
     },
     {
-      "ar": "الثغرات تؤخذ من كتالوج CISA للثغرات المستغلة ونطاق الإصدارات المصابة من NVD ودورات الدعم من endoflife.date وتُحدَّث كلها مع كل قياس.",
+      "ar": "الثغرات تؤخذ من كتالوج CISA للثغرات المستغلة ونطاق الإصدارات المصابة من NVD ودورات الدعم من endoflife.date وتحدث كلها مع كل قياس.",
       "en": "The vulnerabilities come from CISA's catalogue of exploited vulnerabilities, the affected version ranges from NVD and the support cycles from endoflife.date, and all three are refreshed with every measurement."
     },
     {
-      "ar": "يُقاس بعد كل عدد أسبوعي وخلال يوم من إدراج ثغرة جديدة في برمجية مرئية ولا يُذكر اسم أي نطاق ولا تُرتب الدول.",
+      "ar": "يقاس بعد كل عدد أسبوعي وخلال يوم من إدراج ثغرة جديدة في برمجية مرئية ولا يذكر اسم أي نطاق ولا ترتب الدول.",
       "en": "It is measured after every weekly issue and within a day of a new entry for visible software, no domain is named and the states are never ranked."
     },
     {
-      "ar": "قد يعلن الموقع إصداراً أقدم من شيفرته حين تنقل توزيعة نظامه الترقيعات إلى الإصدار القديم كما تفعل Red Hat وتوزيعة Debian وقد لا يعلن إلا رقم الإصدار الرئيسي فلا يُحسب حينها إلا إذا كانت كل إصداراته مصابة أو كلها سليمة لذلك تقيس النسبة ما يعلنه الموقع لا ما يعمل فيه بالضبط.",
+      "ar": "قد يعلن الموقع إصدارا أقدم من شيفرته حين تنقل توزيعة نظامه الترقيعات إلى الإصدار القديم كما تفعل Red Hat وتوزيعة Debian وقد لا يعلن إلا رقم الإصدار الرئيسي فلا يحسب حينها إلا إذا كانت كل إصداراته مصابة أو كلها سليمة لذلك تقيس النسبة ما يعلنه الموقع لا ما يعمل فيه بالضبط.",
       "en": "A site can announce a version older than its code when its distribution backports the fixes, as Red Hat and Debian do, and it can announce only its major, in which case it is counted only when every version under it is affected or none is, so the share measures what a site announces, not exactly what runs inside it."
     }
   ],
@@ -1168,11 +1168,11 @@
     "en": "Support cycles on endoflife.date"
   },
   "src_read": {
-    "ar": "قُرئ في {date}",
+    "ar": "قرئ في {date}",
     "en": "Read on {date}"
   },
   "readiness_home_note": {
-    "ar": "كم من مواقع الخليج العربي ما زال يعلن إصداراً مصاباً بثغرة مستغلة أو انتهى دعمه.",
+    "ar": "كم من مواقع الخليج العربي ما زال يعلن إصدارا مصابا بثغرة مستغلة أو انتهى دعمه.",
     "en": "How many of the Arabian Gulf's sites still announce a version hit by an exploited vulnerability or past its support."
   },
   "readiness_more": {
@@ -1192,11 +1192,11 @@
     "en": "{product} on a version past its support"
   },
   "kev_silent": {
-    "ar": "وكذلك {n} أخرى في {products} لا يعلن أي موقع إصدارها كاملاً فلا تُقاس بعد.",
+    "ar": "وكذلك {n} أخرى في {products} لا يعلن أي موقع إصدارها كاملا فلا تقاس بعد.",
     "en": "And {n} more in {products}, which no site announces a full version of, so they are not measured yet."
   },
   "kev_page_intro": {
-    "ar": "ثغرة مستغلة أدرجتها CISA في {date} وتصيب {product} وتتبع هذه الصفحة كم من مواقع الخليج العربي ما زال يعلن إصداراً مصاباً بها مع كل قياس.",
+    "ar": "ثغرة مستغلة أدرجتها CISA في {date} وتصيب {product} وتتبع هذه الصفحة كم من مواقع الخليج العربي ما زال يعلن إصدارا مصابا بها مع كل قياس.",
     "en": "An exploited vulnerability CISA catalogued on {date} in {product}, and this page follows how many of the Arabian Gulf's sites still announce an affected version with every census."
   },
   "kev_exposure_h": {
@@ -1204,7 +1204,7 @@
     "en": "Exposure today"
   },
   "kev_exposure_label": {
-    "ar": "من مواقع الخليج العربي التي تعلن إصدار {product} كاملاً تعلن إصداراً مصاباً",
+    "ar": "من مواقع الخليج العربي التي تعلن إصدار {product} كاملا تعلن إصدارا مصابا",
     "en": "of the Arabian Gulf's sites announcing a full {product} version announce an affected one"
   },
   "kev_states_note": {
@@ -1224,15 +1224,15 @@
     "en": "Affected versions"
   },
   "kev_versions_note": {
-    "ar": "كما تحددها NVD ويُقارن بها ما يعلنه كل موقع.",
+    "ar": "كما تحددها NVD ويقارن بها ما يعلنه كل موقع.",
     "en": "As NVD gives them, and what each site announces is held against them."
   },
   "kev_fix": {
-    "ar": "الحل ترقية {product} إلى إصدار خارج هذه النطاقات أو تطبيق ما يوصي به صانعه ثمّ التوقف عن إعلان رقم الإصدار في ترويسات الموقع.",
+    "ar": "الحل ترقية {product} إلى إصدار خارج هذه النطاقات أو تطبيق ما يوصي به صانعه ثم التوقف عن إعلان رقم الإصدار في ترويسات الموقع.",
     "en": "The fix is to move {product} to a version outside these ranges, or apply what its maker advises, and then stop announcing the version in the site's headers."
   },
   "kev_due": {
-    "ar": "وحددت CISA يوم {date} موعداً لمعالجتها في الجهات الاتحادية الأمريكية.",
+    "ar": "وحددت CISA يوم {date} موعدا لمعالجتها في الجهات الاتحادية الأمريكية.",
     "en": "CISA set {date} as the deadline for US federal agencies to fix it."
   },
   "kev_cite_h": {
@@ -1240,7 +1240,7 @@
     "en": "How to cite"
   },
   "kev_cite": {
-    "ar": "{pct} من مواقع {place} التي تعلن إصدار {product} كاملاً تعلن إصداراً مصاباً بالثغرة المستغلة {cve}",
+    "ar": "{pct} من مواقع {place} التي تعلن إصدار {product} كاملا تعلن إصدارا مصابا بالثغرة المستغلة {cve}",
     "en": "{pct} of the sites in {place} announcing a full {product} version announce one affected by the exploited vulnerability {cve}"
   },
   "kev_cite_src": {
@@ -1268,7 +1268,7 @@
     "en": "The Arabian Gulf against exploited vulnerabilities"
   },
   "report_intro": {
-    "ar": "ما تعلنه المواقع العامة في الدول الست عن برمجياتها مقيساً على كتالوج CISA للثغرات المستغلة وعلى دورات الدعم التي ينشرها صانعو البرمجيات.",
+    "ar": "ما تعلنه المواقع العامة في الدول الست عن برمجياتها مقيسا على كتالوج CISA للثغرات المستغلة وعلى دورات الدعم التي ينشرها صانعو البرمجيات.",
     "en": "What the public websites of the six states announce about their software, held against CISA's catalogue of exploited vulnerabilities and against the support cycles their makers publish."
   },
   "report_census": {
@@ -1284,7 +1284,7 @@
     "en": "of live domains answered with their first page"
   },
   "report_key_kev": {
-    "ar": "من المواقع التي تعلن إصدار {product} كاملاً تعلن إصداراً مصاباً بالثغرة {cve}",
+    "ar": "من المواقع التي تعلن إصدار {product} كاملا تعلن إصدارا مصابا بالثغرة {cve}",
     "en": "of the sites announcing a full {product} version announce one affected by {cve}"
   },
   "report_key_eol": {
@@ -1308,7 +1308,7 @@
     "en": "Vulnerability"
   },
   "report_col_added": {
-    "ar": "أُدرجت",
+    "ar": "أدرجت",
     "en": "Catalogued"
   },
   "report_col_count": {
@@ -1324,7 +1324,7 @@
     "en": "Software"
   },
   "report_col_cycles": {
-    "ar": "الدورات الأكثر شيوعاً",
+    "ar": "الدورات الأكثر شيوعا",
     "en": "Most common cycles"
   },
   "report_col_eol": {
@@ -1344,7 +1344,7 @@
     "en": "Method and limits"
   },
   "report_states": {
-    "ar": "لكل دولة أرقامها في صفحتها على الموقع دون مقارنة بغيرها ولا يُذكر اسم أي نطاق.",
+    "ar": "لكل دولة أرقامها في صفحتها على الموقع دون مقارنة بغيرها ولا يذكر اسم أي نطاق.",
     "en": "Each state has its own figures on its own page of the site, never set beside another, and no domain is named."
   },
   "report_cite_h": {
@@ -1368,7 +1368,7 @@
     "en": "Print this page"
   },
   "report_page_note": {
-    "ar": "يُعاد إصدار التقرير مع كل قياس وهذه نسخته الأحدث.",
+    "ar": "يعاد إصدار التقرير مع كل قياس وهذه نسخته الأحدث.",
     "en": "The report is issued again with every census, and this is its latest edition."
   },
   "readiness_report_link": {
@@ -1380,7 +1380,7 @@
     "en": "Follow the alerts"
   },
   "readiness_follow": {
-    "ar": "حين يقيس المؤشر الخليج العربي أول مرة على ثغرة مستغلة حديثة يُفتح بلاغ في المستودع بالرقم والرابط فيصلك إشعار من GitHub إن تابعت بلاغاته ويمكنك كذلك متابعة خلاصة Atom.",
+    "ar": "حين يقيس المؤشر الخليج العربي أول مرة على ثغرة مستغلة حديثة يفتح بلاغ في المستودع بالرقم والرابط فيصلك إشعار من GitHub إن تابعت بلاغاته ويمكنك كذلك متابعة خلاصة Atom.",
     "en": "When the index first measures the Arabian Gulf against a recent exploited vulnerability, an issue opens in the repository with the figure and the link, so GitHub tells you if you watch its issues, and the Atom feed carries it too."
   },
   "readiness_follow_issues": {
@@ -1396,11 +1396,11 @@
     "en": "CIS Controls in {place}"
   },
   "cis_intro": {
-    "ar": "ما يمكن رؤيته من الخارج لكل ضابط حماية من ضوابط CIS الإصدار 8.1 مقيساً على النطاقات العامة في {place} وهو دليل ظاهر على الضابط لا تقييم كامل له.",
+    "ar": "ما يمكن رؤيته من الخارج لكل ضابط حماية من ضوابط CIS الإصدار 8.1 مقيسا على النطاقات العامة في {place} وهو دليل ظاهر على الضابط لا تقييم كامل له.",
     "en": "What can be seen from outside for each CIS Controls v8.1 safeguard, measured across the public domains of {place}, as visible evidence for the safeguard and not a full assessment of it."
   },
   "cis_note": {
-    "ar": "كل رقم نسبة ما يجتاز الدليل الظاهر ولا يعني الامتثال للضابط لأن أغلب متطلباته داخلية لا تُرى من الخارج.",
+    "ar": "كل رقم نسبة ما يجتاز الدليل الظاهر ولا يعني الامتثال للضابط لأن أغلب متطلباته داخلية لا ترى من الخارج.",
     "en": "Each figure is the share meeting the visible evidence, and it does not mean the safeguard is met, since most of what it asks happens inside and cannot be seen from outside."
   },
   "cis_ig": {
@@ -1408,7 +1408,7 @@
     "en": "Implementation Group {n}"
   },
   "cis_ev_supported": {
-    "ar": "تعلن إصداراً ما زال مدعوماً",
+    "ar": "تعلن إصدارا ما زال مدعوما",
     "en": "Announce a version still supported"
   },
   "cis_ev_patched": {
@@ -1416,7 +1416,7 @@
     "en": "On the latest release of their support cycle"
   },
   "cis_ev_unexposed": {
-    "ar": "لا تعلن إصداراً مصاباً بثغرة مستغلة",
+    "ar": "لا تعلن إصدارا مصابا بثغرة مستغلة",
     "en": "Announce no version hit by an exploited vulnerability"
   },
   "cis_ev_sites": {
@@ -1428,7 +1428,7 @@
     "en": "Appears with the next readiness census"
   },
   "cis_credit": {
-    "ar": "ضوابط CIS من مركز أمن الإنترنت (CIS) وتُستخدم أرقام الضوابط وعناوينها ومجموعات تنفيذها كما نشرها دون تعديل بموجب رخصة CC BY-NC-ND 4.0.",
+    "ar": "ضوابط CIS من مركز أمن الإنترنت (CIS) وتستخدم أرقام الضوابط وعناوينها ومجموعات تنفيذها كما نشرها دون تعديل بموجب رخصة CC BY-NC-ND 4.0.",
     "en": "CIS Controls® by the Center for Internet Security, Inc. Safeguard numbers, titles and Implementation Groups are used as CIS publishes them, unchanged, under CC BY-NC-ND 4.0."
   },
   "cis_more": {
@@ -1476,7 +1476,7 @@
     "en": "The same figures read against the CIS Controls"
   },
   "kev_clear_h": {
-    "ar": "ثغرات لا يعلن أي موقع إصداراً مصاباً بها ({n})",
+    "ar": "ثغرات لا يعلن أي موقع إصدارا مصابا بها ({n})",
     "en": "No site announces an affected version ({n})"
   },
   "kev_clear_of": {

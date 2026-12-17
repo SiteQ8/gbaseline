@@ -35,7 +35,7 @@ export function alertText(R, e, project) {
   const body = [
     `## ${e.cve} · ${name('ar')}`,
     '',
-    `أدرجت CISA هذه الثغرة في كتالوج الثغرات المستغلة يوم ${dateLong(e.added, 'ar')} وقرأ قياس ${dateLong(R.date, 'ar')} الصفحة الأولى لكل نطاق حي في الخليج العربي فتبيّن أن ${pct('ar')} من المواقع التي تعلن إصدار ${name('ar')} كاملاً تعلن إصداراً مصاباً بها أي ${number(g.exposed)} من ${number(g.announced)}.`,
+    `أدرجت CISA هذه الثغرة في كتالوج الثغرات المستغلة يوم ${dateLong(e.added, 'ar')} وقرأ قياس ${dateLong(R.date, 'ar')} الصفحة الأولى لكل نطاق حي في الخليج العربي فتبين أن ${pct('ar')} من المواقع التي تعلن إصدار ${name('ar')} كاملا تعلن إصدارا مصابا بها أي ${number(g.exposed)} من ${number(g.announced)}.`,
     '',
     `الصفحة الكاملة مع السلسلة والإصدارات المصابة والحل وصيغة الاقتباس ${site}/${`readiness/${e.cve.toLowerCase()}/`}`,
     '',
@@ -51,7 +51,7 @@ export function alertText(R, e, project) {
     '',
     `Sources: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=${e.cve} and https://nvd.nist.gov/vuln/detail/${e.cve}`,
     '',
-    'The figures count only what a site announces about itself, so they are a floor. No domain is named and the states are never ranked. لا يُذكر اسم أي نطاق ولا تُرتب الدول.',
+    'The figures count only what a site announces about itself, so they are a floor. No domain is named and the states are never ranked. لا يذكر اسم أي نطاق ولا ترتب الدول.',
   ].join('\n');
   return { title, body };
 }

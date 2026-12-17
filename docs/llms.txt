@@ -32,6 +32,6 @@ The readiness index: whenever CISA catalogues an exploited vulnerability in soft
 Every figure on the site has a citation in Arabic and in English with the issue number, the clause number and a link that opens the same figure. Cite the site as Ali AlEnezi (2026). Gulf Cybersecurity Baseline, issue N. https://gbaseline.3li.info/issues/N/
 
 ## بالعربية
-قياس أسبوعي مفتوح لمدى حماية النطاقات العامة في دول الخليج العربي الست للبريد الإلكتروني ونظام أسماء النطاقات والمواقع ينشر مجاميع يستطيع أي شخص الاستشهاد بها مع فحص مباشر لأي نطاق. مشروع مستقل مفتوح المصدر تصف أرقامه الإعدادات العامة فقط ولا تُعد تدقيقاً لأي جهة. يصدر عدد جديد صباح كل اثنين.
-كلما أُدرجت ثغرة مستغلة في برمجية يراها الزائر من الخارج تُقرأ الصفحة الأولى لكل نطاق حي خلال يوم فنعرف كم من المواقع ما زال يعلن إصداراً مصاباً ثمّ يُعاد القياس بعد كل عدد لنرى كم تسرع الترقيعات.
+قياس أسبوعي مفتوح لمدى حماية النطاقات العامة في دول الخليج العربي الست للبريد الإلكتروني ونظام أسماء النطاقات والمواقع ينشر مجاميع يستطيع أي شخص الاستشهاد بها مع فحص مباشر لأي نطاق. مشروع مستقل مفتوح المصدر تصف أرقامه الإعدادات العامة فقط ولا تعد تدقيقا لأي جهة. يصدر عدد جديد صباح كل اثنين.
+كلما أدرجت ثغرة مستغلة في برمجية يراها الزائر من الخارج تقرأ الصفحة الأولى لكل نطاق حي خلال يوم فنعرف كم من المواقع ما زال يعلن إصدارا مصابا ثم يعاد القياس بعد كل عدد لنرى كم تسرع الترقيعات.
 الصفحات: الرئيسية https://gbaseline.3li.info/ والأعداد https://gbaseline.3li.info/issues/ والاستعدادية https://gbaseline.3li.info/readiness/ والدول الست https://gbaseline.3li.info/countries/ والمعايير https://gbaseline.3li.info/standards/ والمنهجية والبيانات https://gbaseline.3li.info/method/ وفحص نطاق https://gbaseline.3li.info/check/ وفيلم الإطلاق https://gbaseline.3li.info/film/
