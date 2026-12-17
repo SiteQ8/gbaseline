@@ -210,6 +210,13 @@ test('web observations become verdicts', async () => {
   obs.web = { ...webOk, tls: { tls13: false, pq: false, tls10: true, tls11: false } };
   const legacy = evaluate(obs, { chain: true });
   assert.deepEqual([legacy.tls13.level, legacy.pq_kex.level, legacy.legacy_tls.level], ['not-supported', 'no-tls13', 'tls10']);
+  // A machine whose Node.js cannot offer ML-KEM says so instead of a bare failure, unless TLS 1.3 already rules it out.
+  obs.web = { ...webOk, tls: { tls13: true, pq: null, pqOffered: false, tls10: false, tls11: false } };
+  assert.deepEqual(evaluate(obs).pq_kex, { state: 'unknown', level: 'no-mlkem-here' });
+  obs.web = { ...webOk, tls: { tls13: false, pq: null, pqOffered: false, tls10: false, tls11: false } };
+  assert.deepEqual(evaluate(obs).pq_kex, { state: 'fail', level: 'no-tls13' });
+  obs.web = { ...webOk, tls: { tls13: true, pq: null, pqOffered: true, tls10: false, tls11: false } };
+  assert.deepEqual(evaluate(obs).pq_kex, { state: 'unknown', level: 'probe-failed' }, 'a handshake that timed out is still an open question');
   obs.web = { ...webOk, https: { ok: true, certOk: false, certProblem: 'expired', hsts: null } };
   const expired = evaluate(obs);
   assert.deepEqual([expired.https.level, expired.hsts.level], ['expired', 'no-https']);

@@ -37,7 +37,7 @@ export const LEVELS = {
   hsts: ['preload-ready', 'one-year', 'short', 'disabled', 'missing', 'no-https'],
   tls13: ['supported', 'not-supported', 'no-https'],
   legacy_tls: ['refused', 'tls10', 'tls11', 'no-https'],
-  pq_kex: ['hybrid', 'classical', 'no-tls13', 'no-https', 'probe-failed'],
+  pq_kex: ['hybrid', 'classical', 'no-tls13', 'no-https', 'probe-failed', 'no-mlkem-here'],
   security_txt: ['valid', 'expired', 'incomplete', 'missing', 'fetch-error'],
 };
 export const SPF_LOOKUP_LIMIT = 10;
@@ -244,9 +244,16 @@ export function evaluate(obs, ctx = {}) {
   else if (!obs.caa.records.length) out.caa = R('fail', 'none');
   else out.caa = R('pass', obs.caa.inherited ? 'inherited' : 'own');
 
-  const w = obs.web;
-  const web = ['https', 'redirect', 'hsts', 'tls13', 'legacy_tls', 'pq_kex', 'security_txt'];
-  const set = (level, st) => { for (const id of web) out[id] = R(st, level); };
+  return Object.assign(out, evaluateWeb(obs.web));
+}
+
+export const WEB_CHECKS = ['https', 'redirect', 'hsts', 'tls13', 'legacy_tls', 'pq_kex', 'security_txt'];
+
+// The website's results alone, from what the Node probes observed (src/probe.mjs observeWeb). The live check's server
+// measures only these, so it evaluates them without the DNS observation.
+export function evaluateWeb(w) {
+  const out = {};
+  const set = (level, st) => { for (const id of WEB_CHECKS) out[id] = R(st, level); };
   if (!w) set('not-measured', 'unknown');
   else if (w.state === 'none') set('no-web', 'na');
   else if (w.state === 'unreachable') set('unreachable', 'unknown');
@@ -274,6 +281,9 @@ export function evaluate(obs, ctx = {}) {
       out.tls13 = t.tls13 ? R('pass', 'supported') : R('fail', 'not-supported');
       if (t.pq === true) out.pq_kex = R('pass', 'hybrid');
       else if (t.pq === false) out.pq_kex = R('fail', t.tls13 ? 'classical' : 'no-tls13');
+      // The machine running the probe could not offer the hybrid group (OpenSSL older than 3.5). A server without
+      // TLS 1.3 still fails, because the hybrid group needs TLS 1.3; otherwise the answer waits for a newer Node.js.
+      else if (t.pqOffered === false) out.pq_kex = t.tls13 ? R('unknown', 'no-mlkem-here') : R('fail', 'no-tls13');
       else out.pq_kex = R('unknown', 'probe-failed');
     }
     if (!h || !h.ok) out.legacy_tls = R('unknown', 'no-https');

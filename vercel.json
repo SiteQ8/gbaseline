@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "true",
+  "buildCommand": "true",
+  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- api src docs/assets/engine docs/data/bundle.json vercel.json .vercelignore package.json",
+  "regions": ["dxb1"],
+  "functions": {
+    "api/check.mjs": { "maxDuration": 60 }
+  },
+  "redirects": [
+    { "source": "/", "destination": "https://gbaseline.3li.info/check/", "permanent": false }
+  ],
+  "headers": [
+    { "source": "/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
+  ]
+}

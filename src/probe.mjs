@@ -21,7 +21,7 @@ export function pqCapable() {
 }
 
 // One request, no redirects followed, the body read up to maxBytes. TLS facts are captured from the socket.
-export function request(url, { timeout = 10000, maxBytes = 32768, agent = 'observatory', body = false, html = false, port } = {}) {
+export function request(url, { timeout = 10000, maxBytes = 32768, agent = 'observatory', body = false, html = false, port, lookup } = {}) {
   return new Promise((resolve) => {
     let u;
     try { u = new URL(url); } catch { resolve({ error: 'bad-url' }); return; }
@@ -36,6 +36,7 @@ export function request(url, { timeout = 10000, maxBytes = 32768, agent = 'obser
       servername: u.hostname,
       rejectUnauthorized: false,
       agent: false,
+      lookup,
       headers: { 'user-agent': agent, accept: body && !html ? 'text/plain, */*;q=0.5' : 'text/html, */*;q=0.5', connection: 'close' },
       timeout,
     }, (res) => {
@@ -82,10 +83,10 @@ export function certVerdict(host, info, now = Date.now()) {
 }
 
 // One TLS handshake with chosen limits. Resolves { ok, protocol, error }.
-export function handshake(host, { min, max, groups, ciphers, timeout = 8000, port = 443 } = {}) {
+export function handshake(host, { min, max, groups, ciphers, timeout = 8000, port = 443, lookup } = {}) {
   return new Promise((resolve) => {
     let done = false;
-    const opts = { host, port, servername: host, rejectUnauthorized: false, ALPNProtocols: ['http/1.1'] };
+    const opts = { host, port, servername: host, rejectUnauthorized: false, ALPNProtocols: ['http/1.1'], lookup };
     if (min) opts.minVersion = min;
     if (max) opts.maxVersion = max;
     if (groups) opts.ecdhCurve = groups;
@@ -102,7 +103,7 @@ export function handshake(host, { min, max, groups, ciphers, timeout = 8000, por
 const verdictOf = (r) => (r.ok ? true : NO_ROUTE.has(r.error) ? null : false);
 
 export async function probeTls(host, opts = {}) {
-  const t = { timeout: opts.timeout, port: opts.port || 443 };
+  const t = { timeout: opts.timeout, port: opts.port || 443, lookup: opts.lookup };
   const base = await handshake(host, { min: 'TLSv1.2', max: 'TLSv1.3', ...t });
   if (!base.ok) return { reachable: false, error: base.error };
   const [pq, tls10, tls11] = await Promise.all([
@@ -115,6 +116,8 @@ export async function probeTls(host, opts = {}) {
     protocol: base.protocol,
     tls13: base.protocol === 'TLSv1.3',
     pq: pq === null ? null : verdictOf(pq),
+    // False when this runtime cannot offer the hybrid group at all, so a missing answer is not read as a failed probe.
+    pqOffered: pq !== null,
     tls10: verdictOf(tls10),
     tls11: verdictOf(tls11),
   };
@@ -209,7 +212,7 @@ export async function observeWeb(domain, hosts, opts = {}) {
     res = r2;
   }
   const hsts = parseHsts(res.headers['strict-transport-security']);
-  const tlsFacts = await probeTls(host, { timeout: opts.timeout, port: opts.httpsPort });
+  const tlsFacts = await probeTls(host, { timeout: opts.timeout, port: opts.httpsPort, lookup: opts.lookup });
   const origins = [...new Set([`https://${host}${sp}`, `https://${first.host}${sp}`])];
   const sec = await securityTxt(origins, opts);
   return {

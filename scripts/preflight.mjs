@@ -42,7 +42,7 @@ run([join(root, 'mcp/server.mjs'), '--selftest'], 'mcp selftest');
 const links = spawnSync(process.execPath, [join(root, 'scripts/links.mjs')], { cwd: root, encoding: 'utf8' });
 if (links.status !== 0) problems.push(`external links failed:\n${links.stdout}\n${links.stderr}`);
 const linkSummary = (links.stdout.match(/^links: .*$/m) || [''])[0];
-const tests = ['engine', 'probe', 'pipeline', 'data', 'name', 'mcp', 'site'].map((n) => join(root, 'test', `${n}.test.mjs`));
+const tests = ['engine', 'probe', 'pipeline', 'data', 'name', 'mcp', 'site', 'live'].map((n) => join(root, 'test', `${n}.test.mjs`));
 const t = run(['--test', ...tests], 'tests');
 let pw = process.env.PW_MODULE || null;
 if (!pw) { try { createRequire(import.meta.url).resolve('playwright'); pw = 'playwright'; } catch { pw = null; } }

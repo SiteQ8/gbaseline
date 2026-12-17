@@ -35,6 +35,7 @@ test('web probes against real local servers: chains, names, HSTS, redirects, sec
     assert.equal(o.full.https.hsts.maxAge, 63072000);
     assert.equal(o.full.http.state, 'redirects-https');
     assert.deepEqual([o.full.tls.tls13, o.full.tls.pq, o.full.tls.tls10, o.full.tls.tls11], [true, true, false, false]);
+    assert.equal(o.full.tls.pqOffered, true, 'this runtime offered the hybrid group');
     assert.equal(o.full.securityTxt.valid, true);
     assert.deepEqual([o.gap.https.certOk, o.gap.https.chainComplete], [true, false], 'a missing intermediate is noted but passes');
     assert.equal(o.self.https.certProblem, 'self-signed');

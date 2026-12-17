@@ -799,6 +799,10 @@
         "probe-failed": {
           "en": "Could not be measured",
           "ar": "تعذّر القياس"
+        },
+        "no-mlkem-here": {
+          "en": "Needs Node.js 22.20 or later",
+          "ar": "يحتاج إلى Node.js 22.20 أو أحدث"
         }
       }
     },
