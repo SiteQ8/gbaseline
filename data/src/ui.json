@@ -312,8 +312,8 @@
     "ar": "افحص نطاقك"
   },
   "domain_intro": {
-    "en": "Your browser checks email and DNS live through two public resolvers, while the website and TLS checks need the command line tool, because a browser cannot read them.",
-    "ar": "يفحص متصفحك البريد ونظام أسماء النطاقات مباشرة عبر محللين عامين أما معايير المواقع وTLS فتحتاج إلى أداة سطر الأوامر لأن المتصفح لا يستطيع قراءتها."
+    "en": "Your browser checks email and DNS live through two public resolvers, and the check server opens a TLS handshake with the site to measure HTTPS, the TLS versions and the post quantum key exchange.",
+    "ar": "يفحص متصفحك البريد ونظام أسماء النطاقات مباشرة عبر محللين عامين بينما يصافح خادم الفحص الموقع عبر TLS ليقيس HTTPS وإصدارات TLS وتبادل المفاتيح المقاوم للحوسبة الكمية."
   },
   "domain_label": {
     "en": "Domain",
@@ -348,12 +348,44 @@
     "ar": "شغّل الفحص كاملاً بما فيه المواقع وTLS من جهازك."
   },
   "domain_privacy": {
-    "en": "Nothing you type is sent to this site, because your browser asks the resolvers directly.",
-    "ar": "لا يصل ما تكتبه إلى هذا الموقع لأن متصفحك يسأل المحللين مباشرة."
+    "en": "Your browser asks the resolvers directly, and only the domain name reaches the check server, which keeps nothing.",
+    "ar": "يسأل متصفحك المحللين مباشرة ولا يصل إلى خادم الفحص إلا اسم النطاق ثم لا يحتفظ الخادم بشيء."
   },
   "domain_summary": {
     "en": "{pass} of the {checks} measured here pass.",
     "ar": "اجتاز النطاق {pass} من أصل {checks} قيست هنا."
+  },
+  "domain_running_web": {
+    "en": "Measuring the website",
+    "ar": "جارٍ فحص الموقع"
+  },
+  "domain_web_h": {
+    "en": "Websites and vulnerability disclosure",
+    "ar": "المواقع والإبلاغ عن الثغرات"
+  },
+  "domain_web_site": {
+    "en": "The check server measured {site} just now.",
+    "ar": "قاس خادم الفحص {site} الآن."
+  },
+  "domain_web_running": {
+    "en": "The check server is opening a TLS handshake with the site, which takes a few seconds.",
+    "ar": "يصافح خادم الفحص الموقع الآن عبر TLS وقد يستغرق ذلك ثواني."
+  },
+  "domain_web_busy": {
+    "en": "The check server has had many requests from you, so try again in a minute.",
+    "ar": "وصلت طلباتك إلى حد خادم الفحص فأعد المحاولة بعد دقيقة."
+  },
+  "domain_web_private": {
+    "en": "This domain points only to private addresses, so the check server does not contact it.",
+    "ar": "لا يشير هذا النطاق إلا إلى عناوين خاصة لذلك لا يتصل به خادم الفحص."
+  },
+  "domain_web_error": {
+    "en": "The check server could not be reached, so try again shortly.",
+    "ar": "تعذّر الوصول إلى خادم الفحص فأعد المحاولة بعد قليل."
+  },
+  "domain_web_off": {
+    "en": "The website checks are not available on this site right now.",
+    "ar": "فحص المواقع غير متاح في هذا الموقع حالياً."
   },
   "state_pass": {
     "en": "Passes",
@@ -403,6 +435,10 @@
     {
       "en": "DNS is read over HTTPS through two public validating resolvers, Cloudflare and Google, and a DMARC answer counts only when both agree. Websites and TLS are probed with ordinary single requests from a runner hosted by GitHub, with a user agent that links back to this page. Anything inconclusive is then measured again later in the same run, and a broken DNSSEC result stands only when it is seen twice.",
       "ar": "يُقرأ نظام أسماء النطاقات عبر HTTPS من محللين عامين يتحققان من التوقيع هما Cloudflare وGoogle ولا تُحتسب إجابة DMARC إلا إذا اتفق عليها المحللان وتُفحص المواقع وTLS بطلبات عادية مفردة من خادم تشغيل تستضيفه GitHub مع وكيل مستخدم يدل على هذه الصفحة ثمّ يُعاد قياس كل نتيجة غير حاسمة لاحقاً في الدورة نفسها ولا تثبت نتيجة تعطل DNSSEC إلا إذا ظهرت مرتين."
+    },
+    {
+      "en": "The live check asks the same two resolvers from the reader's browser, while a check server measures the website with the same probes as the weekly scan, receiving only the domain name and keeping nothing.",
+      "ar": "يسأل الفحص المباشر المحللين أنفسهم من متصفح القارئ بينما يقيس خادم الفحص الموقع بأدوات القياس الأسبوعي نفسها فلا يصله إلا اسم النطاق ولا يحتفظ بشيء."
     }
   ],
   "m_publish_h": {

@@ -18,7 +18,9 @@ import { tr } from '../docs/assets/engine/i18n.js';
 
 const here = join(dirname(fileURLToPath(import.meta.url)), '..');
 
-export const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflare-dns.com https://dns.google; object-src 'none'; base-uri 'self'; form-action 'self'";
+// The pages connect to nothing but this site, the two resolvers and, once it is set, the live check's server.
+export const cspFor = (B) => `default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflare-dns.com https://dns.google${B && B.project && B.project.probe ? ` ${new URL(B.project.probe).origin}` : ''}; object-src 'none'; base-uri 'self'; form-action 'self'`;
+export const CSP = cspFor(null);
 const COLOUR = '#0f1928';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -174,7 +176,7 @@ export function documentFor(data, route, lang) {
   const head = [
     '<meta charset="utf-8">',
     '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
-    `<meta http-equiv="Content-Security-Policy" content="${CSP}">`,
+    `<meta http-equiv="Content-Security-Policy" content="${cspFor(B)}">`,
     '<meta name="referrer" content="no-referrer">',
     `<title>${esc(title)}</title>`,
     `<meta name="description" content="${esc(description)}">`,

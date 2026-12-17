@@ -159,8 +159,27 @@ function copies() {
   });
 }
 
+// The website half of the live check: the check server opens the TLS handshakes a browser cannot, with the weekly
+// scan's own probes, and answers the seven website results. The name travels in the body and nowhere else.
+async function website(probe, domain) {
+  if (!probe) return { state: 'off' };
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 55000);
+  try {
+    const r = await fetch(`${probe}/api/check`, { method: 'POST', body: domain, headers: { 'content-type': 'text/plain' }, credentials: 'omit', referrerPolicy: 'no-referrer', signal: ctrl.signal });
+    if (r.status === 429) return { state: 'busy' };
+    if (r.status === 422) return { state: 'private' };
+    const body = r.ok ? await r.json() : null;
+    return body && body.results ? { state: 'done', results: body.results, site: body.site } : { state: 'error' };
+  } catch {
+    return { state: 'error' };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 // The live check: the browser asks two public resolvers and evaluates the answers with the same engine as the
-// weekly scan. Nothing typed here reaches this site.
+// weekly scan, and the check server measures the website at the same time; each half is drawn as it arrives.
 async function live() {
   const form = doc.querySelector('.p-check .check-form');
   if (!form) return;
@@ -175,30 +194,44 @@ async function live() {
   const k = views.kit({ B, D: { summary: summary && summary.checks ? summary : null, history: [] }, lang, route: { page: 'check', rel: 'check/' }, pictures: [] });
   const t = (key) => k.t(key);
   const suffixFor = (domain) => [...B.scope.suffixes].sort((a, b) => b.suffix.length - a.suffix.length).find((x) => domain.endsWith(`.${x.suffix}`));
+  let runs = 0;
   async function run() {
     const domain = dns.cleanDomain(input.value);
     status.classList.remove('error');
     if (!domain) { status.textContent = t('domain_invalid'); status.classList.add('error'); return; }
     history.replaceState(null, '', `?d=${encodeURIComponent(domain)}`);
+    const ticket = (runs += 1);
     button.disabled = true;
     status.textContent = t('domain_running');
     box.replaceChildren();
+    const site = website(B.project.probe, domain);
     try {
       const resolver = dns.createResolver({ timeout: 8000 });
       const hit = suffixFor(domain);
       const chain = hit ? await checks.suffixChain(hit.suffix, resolver) : undefined;
       const obs = await checks.observeDns(domain, resolver);
+      if (ticket !== runs) return;
       if (obs.dns.state === 'nxdomain') { status.textContent = t('domain_nx'); return; }
       if (obs.dns.state !== 'live') { status.textContent = obs.dns.rcode === 'ERROR' ? t('domain_error') : t('domain_broken'); status.classList.add('error'); return; }
-      status.textContent = '';
-      box.replaceChildren(toDom(views.checkResult(k, domain, checks.evaluate(obs, { chain }))));
+      const results = checks.evaluate(obs, { chain });
+      const draw = (web) => box.replaceChildren(toDom(views.checkResult(k, domain, { ...results, ...(web.results || {}) }, web)));
+      draw({ state: 'running' });
+      status.textContent = t('domain_running_web');
       box.querySelector('h2').setAttribute('tabindex', '-1');
       box.querySelector('h2').focus({ preventScroll: false });
+      button.disabled = false;
+      const web = await site;
+      if (ticket !== runs) return;
+      status.textContent = '';
+      const y = window.scrollY;
+      draw(web);
+      window.scrollTo(0, y);
     } catch {
+      if (ticket !== runs) return;
       status.textContent = t('domain_error');
       status.classList.add('error');
     } finally {
-      button.disabled = false;
+      if (ticket === runs) button.disabled = false;
     }
   }
   form.addEventListener('submit', (e) => { e.preventDefault(); run(); });

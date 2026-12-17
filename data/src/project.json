@@ -5,6 +5,7 @@
   "version": "0.1.0",
   "domain": "gbaseline.3li.info",
   "repo": "https://github.com/SiteQ8/gbaseline",
+  "probe": "https://gbaseline.vercel.app",
   "updated": "2026-10-15",
   "author": {
     "en": "Ali AlEnezi",

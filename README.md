@@ -53,7 +53,7 @@
 
 ### الفحص المباشر
 
-يجري المتصفح فحوص نظام أسماء النطاقات مباشرة عبر محللَي Cloudflare وGoogle دون أن يمر أي شيء عبر الموقع. أما الفحص الكامل بما فيه المواقع وTLS فتجريه أداة سطر الأوامر من جهازك.
+يجري المتصفح فحوص البريد ونظام أسماء النطاقات مباشرة عبر محللَي Cloudflare وGoogle بينما يقيس خادم الفحص في `api/check.mjs` الموقع نفسه بأدوات القياس الأسبوعي فيصافحه عبر TLS ليعرف إصدارات TLS التي يقبلها وهل يقبل التبادل الهجين X25519MLKEM768 ثمّ يقرأ HSTS والتحويل وملف security.txt. لا يصل إلى الخادم إلا اسم النطاق في متن الطلب ولا يتصل إلا بالعناوين العامة ولا يحتفظ بشيء ويعمل على Vercel من هذا المستودع نفسه. أما أداة سطر الأوامر فتجري الفحص كاملاً من جهازك.
 
 ```sh
 npx -y github:SiteQ8/gbaseline check example.com --lang ar
@@ -147,6 +147,8 @@ Each site is asked for its first page once, as any browser would ask, and only w
 No published file names a domain. The inventory of names is rebuilt every week from the public certificate logs and the Tranco list, and passes from one run to the next as the run's working data: it is never committed or published.
 
 ### Check any domain
+
+The check page measures email and DNS in the browser through Cloudflare and Google, and the check server in `api/check.mjs` measures the website with the same probes as the weekly scan: HTTPS, the redirect, HSTS, the TLS versions, the hybrid post quantum group X25519MLKEM768 and security.txt. Only the domain name reaches it, in the body of the request; it contacts public addresses only and keeps nothing. It runs on Vercel from this repository (`vercel.json`), and the command line runs every check from your own machine:
 
 ```sh
 npx -y github:SiteQ8/gbaseline check example.com

@@ -6,7 +6,7 @@ import { spawnSync } from 'node:child_process';
 import { root, textFiles, readJson, pairs, pair, arabicLabel } from './helpers.mjs';
 import { parseSecurityTxt } from '../docs/assets/engine/records.js';
 import { readText, PROVENANCE_KEY } from '../scripts/og.mjs';
-import { loadData, renderSite, checkSite, CSP } from '../scripts/prerender.mjs';
+import { loadData, renderSite, checkSite, CSP, cspFor } from '../scripts/prerender.mjs';
 import { routes, pathOf, LANGS } from '../docs/assets/views.js';
 
 const read = (p) => readFileSync(join(root, p), 'utf8');
@@ -35,14 +35,19 @@ test('every page is printed from the data, and the printed pages are current', (
   assert.ok(want.length >= 2 * (1 + 1 + 6 + 1 + 13 + 3), 'both languages, the home page, the states, the standards, the check, the method and the issues');
 });
 
-test('every page declares the same strict CSP, whose only outside connections are the two resolvers', () => {
-  assert.match(CSP, /default-src 'self'; script-src 'self'; style-src 'self'/);
-  assert.match(CSP, /connect-src 'self' https:\/\/cloudflare-dns\.com https:\/\/dns\.google;/);
-  assert.match(CSP, /object-src 'none'/);
-  assert.match(CSP, /base-uri 'self'/);
-  assert.match(CSP, /form-action 'self'/, 'the check form posts to this site only');
-  assert.ok(!/unsafe-/.test(CSP));
-  for (const p of pages()) assert.ok(read(`docs/${p}`).includes(`<meta http-equiv="Content-Security-Policy" content="${CSP}">`), p);
+test('every page declares the same strict CSP, whose only outside connections are the two resolvers and the check server', () => {
+  const B = JSON.parse(read('docs/data/bundle.json'));
+  const csp = cspFor(B);
+  const server = B.project.probe ? ` ${new URL(B.project.probe).origin}` : '';
+  assert.ok(!B.project.probe || /^https:\/\/[a-z0-9.-]+$/.test(B.project.probe), 'the check server is an https origin with no path');
+  assert.equal(CSP, cspFor(null));
+  assert.match(csp, /default-src 'self'; script-src 'self'; style-src 'self'/);
+  assert.ok(csp.includes(`connect-src 'self' https://cloudflare-dns.com https://dns.google${server};`), 'nothing else is ever contacted');
+  assert.match(csp, /object-src 'none'/);
+  assert.match(csp, /base-uri 'self'/);
+  assert.match(csp, /form-action 'self'/, 'the check form posts to this site only');
+  assert.ok(!/unsafe-/.test(csp));
+  for (const p of pages()) assert.ok(read(`docs/${p}`).includes(`<meta http-equiv="Content-Security-Policy" content="${csp}">`), p);
 });
 
 test('Arabic at the root and English under /en/, own assets only, no inline code or styles', () => {

@@ -586,25 +586,33 @@ function viewCheck(k) {
   return { title: k.t('domain_title'), description: k.t('domain_intro'), main: textPage(k, 'check', { lines: [k.t('domain_title')], standfirst: k.t('domain_intro') }, body) };
 }
 
-// The answer for one domain, rendered in the browser: each standard, what was found, and the Gulf beside it.
-export function checkResult(k, domain, results) {
+// The answer for one domain, rendered in the browser: each standard, what was found, and the Gulf beside it. Email and
+// DNS come from the browser; the website comes from the check server, so until it answers (or when it cannot) its
+// standards wait under one line that says why, never as rows that look unmeasured.
+export function checkResult(k, domain, results, web = { state: 'done' }) {
   const measured = Object.values(results).filter((x) => x.state === 'pass' || x.state === 'fail');
   const passed = measured.filter((x) => x.state === 'pass').length;
   const s = k.D.summary;
   const gulf = (id) => { const c = s ? s.checks[id].GCC.all : null; const m = c ? c.pass + c.fail : 0; return m ? k.t('result_gulf', { pct: k.pct((c.pass / m) * 100) }) : ''; };
+  const shown = (c) => results[c.id].level !== 'not-measured';
+  const waiting = CHECKS.some((c) => !shown(c));
   return frag(
     h('h2', { class: 'res-h' }, ltr(domain)),
     h('p', { class: 'lead' }, k.t('domain_summary', { pass: k.num(passed), checks: k.words(measured.length, 'w_check') })),
-    GROUPS.map((g) => h('section', { class: 'res-group' },
+    web.state === 'done' && web.site ? h('p', { class: 'small soft' }, rich(k, 'domain_web_site', { site: ltr(web.site) }, [])) : null,
+    GROUPS.filter((g) => CHECKS.some((c) => c.group === g && shown(c))).map((g) => h('section', { class: 'res-group' },
       h('h3', {}, k.P(k.B.groups[g])),
-      h('ul', { class: 'res' }, CHECKS.filter((c) => c.group === g).map((c) => {
+      h('ul', { class: 'res' }, CHECKS.filter((c) => c.group === g && shown(c)).map((c) => {
         const r = results[c.id];
         return h('li', { class: r.state },
           h('span', { class: 'dot', 'aria-hidden': 'true' }),
           h('a', { class: 'what', href: k.href(`standards/${SLUGS[c.id]}/`) }, k.P(k.B.checks[c.id].short)),
           h('span', { class: 'lvl' }, `${k.t(`state_${r.state}`)} · ${levelText(k, c.id, r.level)}`),
           r.state === 'pass' || r.state === 'fail' ? h('span', { class: 'gulf' }, gulf(c.id)) : null);
-      })))));
+      })))),
+    waiting ? h('section', { class: 'res-group', 'aria-labelledby': 'res-web-h' },
+      h('h3', { id: 'res-web-h' }, k.t('domain_web_h')),
+      h('p', { class: web.state === 'running' ? 'soft' : null }, k.t(`domain_web_${web.state === 'done' ? 'error' : web.state}`))) : null);
 }
 
 /* ---------- method and data ---------- */

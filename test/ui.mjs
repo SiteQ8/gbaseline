@@ -22,7 +22,10 @@ const PORT = Number(process.env.PORT || 8911);
 const shots = process.env.SHOTS || '';
 const scope = JSON.parse(readFileSync(join(root, 'data/src/scope.json'), 'utf8'));
 const ui = JSON.parse(readFileSync(join(root, 'data/src/ui.json'), 'utf8'));
-const B = JSON.parse(readFileSync(join(root, 'docs/data/bundle.json'), 'utf8'));
+// The bundle as published, pointed at a check server the browser below answers for itself.
+const PROBE = 'https://probe.test';
+const real = JSON.parse(readFileSync(join(root, 'docs/data/bundle.json'), 'utf8'));
+const B = { ...real, project: { ...real.project, probe: PROBE } };
 const pictures = JSON.parse(readFileSync(join(root, 'data/src/pictures.json'), 'utf8')).pictures;
 
 // A synthetic issue: twelve domains spread over the six states, every state seen at least once.
@@ -67,7 +70,7 @@ function printSite(D) {
   const dir = mkdtempSync(join(tmpdir(), 'gbaseline-ui-'));
   for (const f of ['assets', 'fonts', 'img', 'favicon.svg', 'og.png']) cpSync(join(root, 'docs', f), join(dir, f), { recursive: true });
   mkdirSync(join(dir, 'data'), { recursive: true });
-  cpSync(join(root, 'docs/data/bundle.json'), join(dir, 'data/bundle.json'));
+  writeFileSync(join(dir, 'data/bundle.json'), JSON.stringify(B));
   if (D.summary) {
     writeFileSync(join(dir, 'data/summary.json'), JSON.stringify(D.summary));
     writeFileSync(join(dir, 'data/history.json'), JSON.stringify(D.history));
@@ -93,6 +96,10 @@ const pageText = (pg, exclude = []) => pg.evaluate((ex) => {
   return clone.textContent;
 }, exclude);
 
+// What the check server answers for example.com: a site that accepts the hybrid post quantum group.
+const probed = [];
+const probeAnswer = { domain: 'example.com', at: '2026-10-19T08:00:00.000Z', site: 'www.example.com', results: { https: { state: 'pass', level: 'valid' }, redirect: { state: 'pass', level: 'redirects-https' }, hsts: { state: 'pass', level: 'preload-ready' }, tls13: { state: 'pass', level: 'supported' }, legacy_tls: { state: 'pass', level: 'refused' }, pq_kex: { state: 'pass', level: 'hybrid' }, security_txt: { state: 'fail', level: 'missing' } }, probe: { pq: true } };
+
 // DNS over HTTPS answers for the live check: example.com is well configured, everything else does not exist.
 function dohAnswer(url) {
   const u = new URL(url);
@@ -117,6 +124,12 @@ async function preparePage(viewport, scale = 1) {
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
   await page.route(/https:\/\/(cloudflare-dns\.com|dns\.google)\/.*/, (r) => r.fulfill({ contentType: 'application/dns-json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(dohAnswer(r.request().url())) }));
+  await page.route(`${PROBE}/api/check`, async (r) => {
+    probed.push(r.request().postData());
+    const down = r.request().postData() !== 'example.com';
+    await new Promise((ok) => setTimeout(ok, 600));
+    await r.fulfill(down ? { status: 502, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{"error":"failed"}' } : { contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(probeAnswer) });
+  });
   return page;
 }
 const go = (page, path, port = PORT) => page.goto(`http://127.0.0.1:${port}/${path}`, { waitUntil: 'networkidle' });
@@ -280,10 +293,30 @@ try {
   await page.waitForSelector('.result h2');
   assert.equal(new URL(page.url()).pathname, '/check/');
   assert.equal(await page.textContent('.result h2'), 'example.com');
+  // The website half arrives from the check server a moment later: one line says it is on its way, never rows that
+  // look unmeasured, then the seven standards take their places beside the others.
+  const away = CHECKS.filter((c) => ['web', 'disclosure'].includes(c.group));
+  assert.equal(await page.textContent('#res-web-h'), ui.domain_web_h.ar);
+  assert.match(await page.textContent('.result'), new RegExp(ui.domain_web_running.ar.slice(0, 20)));
+  assert.equal(await page.locator('.res li').count(), CHECKS.length - away.length);
+  await page.waitForFunction((n) => document.querySelectorAll('.res li').length === n, CHECKS.length);
+  assert.equal(await page.locator('#res-web-h').count(), 0, 'nothing waits once the server has answered');
+  const pq = page.locator('.res li', { has: page.locator('a[href="/standards/pq-kex/"]') });
+  assert.match(await pq.textContent(), new RegExp(B.checks.pq_kex.levels.hybrid.ar), 'the post quantum standard is measured on the page');
+  assert.equal(await pq.getAttribute('class'), 'pass');
+  assert.match(await page.textContent('.result'), /قاس خادم الفحص www\.example\.com الآن/);
+  assert.ok(!(await page.textContent('.result')).includes(B.common_levels['not-measured'].ar), 'no row waits for another check');
+  assert.equal(await page.textContent('.status'), '', 'the status clears once both halves are in');
+  assert.deepEqual(probed, ['example.com'], 'only the name reaches the check server, in the body');
   assert.ok(await page.locator('.res li.pass').count() >= 3, 'DMARC, SPF and DNSSEC pass');
   assert.match(await page.textContent('.res li.pass .gulf >> nth=0'), /يجتازه .* من نطاقات الخليج العربي/, 'each result stands beside the Arabian Gulf');
   assert.ok(!STRAY.test(await page.textContent('.result')), 'the result prints no stray null');
   assert.match(page.url(), /\?d=example\.com/);
+  // A server that cannot answer leaves the email and DNS results standing, with one line that says so.
+  await go(page, 'check/?d=down.example.com');
+  await page.waitForFunction((t) => document.querySelector('.result') && document.querySelector('.result').textContent.includes(t), ui.domain_web_error.ar);
+  assert.equal(await page.locator('.res li').count(), CHECKS.length - away.length);
+  await go(page, 'check/');
   await page.fill('#check-input', 'gone.gov.kw');
   await page.click('.live .check-form button');
   await page.waitForFunction(() => /غير موجود/.test(document.querySelector('.status').textContent));
@@ -310,6 +343,11 @@ try {
     const cut = await phone.evaluate(() => [...document.querySelectorAll('table')].filter((t) => t.offsetParent).map((t) => t.getBoundingClientRect()).filter((r) => r.left < -1 || r.right > innerWidth + 1).length);
     assert.equal(cut, 0, `${path || 'home'}: every table fits the width of a phone`);
   }
+  // The whole answer on a phone, the website half included, fits the width.
+  await go(phone, 'check/?d=example.com');
+  await phone.waitForFunction((n) => document.querySelectorAll('.res li').length === n, CHECKS.length);
+  assert.ok(await phone.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth) <= 1, 'check answer: no sideways scroll on a phone');
+  if (shots) await phone.screenshot({ path: `${shots}/ui-mobile-check-ar.png`, fullPage: true });
   await go(phone, '');
   // Nothing in a row of figures is sent to the far edge: the figure stands on the edge the page reads from, its words
   // beside it, and the count and the citation under the words on the same line.
@@ -340,7 +378,7 @@ try {
   }
   await go(before1, 'readiness/', PORT + 1);
   assert.match(await before1.textContent('main'), /أول قياس للاستعدادية يجري الآن/, 'before the first census the readiness page says so');
-  assert.deepEqual(errors.filter((e) => !/404/.test(e)), [], 'no console errors');
+  assert.deepEqual(errors.filter((e) => !/404|status of 502/.test(e)), [], 'no console errors beyond the missing pages and the check server that was made to fail');
   console.log('ui: all checks passed');
 } finally {
   await browser.close();
