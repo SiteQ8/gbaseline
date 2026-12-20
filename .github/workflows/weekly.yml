@@ -1,6 +1,6 @@
 name: Weekly issue
 
-# Every Monday, and whenever the scope or this file changes on main: refresh the inventory from the certificate logs
+# Every Sunday, the first day of the week in Kuwait and the Gulf, and whenever the scope or this file changes on main: refresh the inventory from the certificate logs
 # and Tranco, scan every domain across several runners, publish the totals, print every page of the site with them,
 # test what is about to be published, commit it, archive the issue as a release with its open data, and ask Pages to
 # publish it. Nothing is done by hand.
@@ -8,7 +8,7 @@ name: Weekly issue
 # committed, so the repository holds totals only.
 on:
   schedule:
-    - cron: '17 2 * * 1'
+    - cron: '17 2 * * 0'
   workflow_dispatch:
   push:
     branches: [main]

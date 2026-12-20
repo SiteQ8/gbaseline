@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ar">
   <title>أعداد خط الأساس الخليجي للأمن السيبراني</title>
-  <subtitle>عدد جديد كل اثنين بالأرقام الستة للخليج العربي ورابط صفحته.</subtitle>
+  <subtitle>عدد جديد كل أحد بالأرقام الستة للخليج العربي ورابط صفحته.</subtitle>
   <link rel="alternate" type="text/html" href="https://gbaseline.3li.info/"/>
   <link rel="self" type="application/atom+xml" href="https://gbaseline.3li.info/feed.xml"/>
   <id>https://gbaseline.3li.info/</id>

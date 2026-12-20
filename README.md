@@ -292,7 +292,7 @@ node bin/cli.mjs readiness          # count the census against the exploited vul
 node bin/cli.mjs watch              # whether the catalogue holds a new exploited vulnerability the index should measure
 ```
 
-The weekly workflow in `.github/workflows/weekly.yml` runs by itself every Monday, and again whenever the scope or the workflow changes on `main`: it refreshes the inventory, scans it across six runners at once (`scan --shard i/6`), publishes and tests the totals, commits them, archives the issue as a release named `issue-N` with its CSV and JSON attached, and asks Pages to publish it. No step is done by hand.
+The weekly workflow in `.github/workflows/weekly.yml` runs by itself every Sunday, the first day of the week in Kuwait and the Gulf, and again whenever the scope or the workflow changes on `main`: it refreshes the inventory, scans it across six runners at once (`scan --shard i/6`), publishes and tests the totals, commits them, archives the issue as a release named `issue-N` with its CSV and JSON attached, and asks Pages to publish it. No step is done by hand.
 
 ### Develop
 

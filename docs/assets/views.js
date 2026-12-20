@@ -269,7 +269,7 @@ function footer(k) {
     h('div', { class: 'foot-top' },
       h('div', { class: 'notes' },
         h('p', {}, k.t('foot_note')),
-        h('p', {}, k.t('foot_monday')),
+        h('p', {}, k.t('foot_weekly')),
         s ? h('p', {}, h('a', { href: k.href(issueRel(s.issue, 'GCC')) }, k.t('hero_issue', { n: s.issue, date: k.date(s.date) }))) : null),
       h('ul', { class: 'links' },
         h('li', {}, h('a', { href: k.href('issues/') }, k.t('nav_issues'))),

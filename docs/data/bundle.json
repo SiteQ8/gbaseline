@@ -2169,8 +2169,8 @@
    "ar": "اتفق المحللان على {agree} من إجابات DMARC وكل نتيجة غير حاسمة تقاس مرة ثانية قبل نهاية الدورة."
   },
   "how_4": {
-   "en": "On Monday, the issue.",
-   "ar": "وصباح كل اثنين يصدر العدد."
+   "en": "On Sunday, the issue.",
+   "ar": "وصباح كل أحد يصدر العدد."
   },
   "how_4_note": {
    "en": "Totals only, with no organisation named, and the open data as CSV and JSON with an archive of every issue.",
@@ -2180,9 +2180,9 @@
    "en": "Type your domain and see where it stands, in seconds.",
    "ar": "اكتب نطاقك واعرف أين يقف من خط الأساس خلال ثوان."
   },
-  "foot_monday": {
-   "en": "A new issue comes out every Monday morning.",
-   "ar": "يصدر عدد جديد صباح كل اثنين."
+  "foot_weekly": {
+   "en": "A new issue comes out every Sunday morning.",
+   "ar": "يصدر عدد جديد صباح كل أحد."
   },
   "foot_top": {
    "en": "Back to the top",
@@ -2383,8 +2383,8 @@
    "en": "Issues of the Gulf Cybersecurity Baseline"
   },
   "feed_intro": {
-   "ar": "عدد جديد كل اثنين بالأرقام الستة للخليج العربي ورابط صفحته.",
-   "en": "A new issue every Monday with the six figures for the Arabian Gulf and the link to its page."
+   "ar": "عدد جديد كل أحد بالأرقام الستة للخليج العربي ورابط صفحته.",
+   "en": "A new issue every Sunday with the six figures for the Arabian Gulf and the link to its page."
   },
   "nav_home": {
    "ar": "الرئيسية",
