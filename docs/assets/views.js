@@ -655,45 +655,86 @@ function viewMethod(k) {
 /* ---------- about ---------- */
 
 const bareUrl = (url) => ltr(url.replace(/^https:\/\//, '').replace(/\/$/, ''));
+// Each language has its book: the textbook in English and the reference in Arabic, and the page leads with its own.
+const bookOf = (k) => k.B.project.books[k.lang];
 
-// The cover of the book, which leads to the book's own site.
-function bookCard(k) {
-  const { book } = k.B.project;
-  return h('aside', { class: 'book' },
-    h('a', { href: book.url }, h('img', { src: book.cover, width: 420, height: 672, alt: k.P(book.name), loading: 'lazy', decoding: 'async' })),
-    h('p', {}, h('a', { href: book.url }, k.t('about_site_link')), h('span', { class: 'small soft' }, bareUrl(book.url))));
-}
+const booksImg = (k, eager = false) => h('img', { src: `/assets/books-${k.lang}.webp`, srcset: `/assets/books-${k.lang}-800.webp 800w, /assets/books-${k.lang}.webp 1400w`, sizes: '(max-width: 960px) 92vw, 680px', width: 1400, height: 1180, alt: k.t('about_books_alt'), loading: eager ? null : 'lazy', decoding: 'async', fetchpriority: eager ? 'high' : null });
 
-// On the home page: who runs the site and what its figures are for, with the way to the page that says more.
+// On the home page: the books, what the figures are for, and the way to the page that says more.
 function aboutSection(k) {
-  return section(k, 'about', k.t('about_title'), h('div', { class: 'about' },
+  return h('section', { class: 'sec wrap about', id: 'about', 'aria-labelledby': 'about-h' },
     h('div', { class: 'about-say' },
-      h('p', { class: 'lead' }, k.P(k.B.ui.about_book[0])),
-      h('p', {}, h('strong', {}, k.t('about_author_h')), k.lang === 'ar' ? '، ' : '. ', k.P(k.B.ui.about_author[0]).replace(/^Ali AlEnezi is a/, 'A')),
-      h('p', { class: 'actions' }, h('a', { class: 'textbtn', href: k.href('about/') }, k.t('about_more')))),
-    bookCard(k)));
+      h('h2', { id: 'about-h' }, k.t('about_title')),
+      h('p', { class: 'lead' }, k.t('about_intro')),
+      h('p', { class: 'actions' }, h('a', { class: 'btn', href: k.href('about/') }, k.t('about_more')), h('a', { class: 'textbtn', href: bookOf(k).url }, k.t('about_book_link')))),
+    h('a', { class: 'books', href: bookOf(k).url }, booksImg(k)));
 }
 
-// The chapters of the book that the figures reach, each with the page its figures come from.
-const CHAPTERS = [[2, 'standards/dmarc/'], [4, 'countries/'], [5, 'standards/pq-kex/'], [7, 'standards/dnssec/'], [8, 'readiness/']];
+// The week's figures that reach the book, in the order of its chapters, so their lines never cross.
+function bookFigures(k) {
+  const s = k.D.summary;
+  if (!s) return [];
+  const issue = issueOf(k.D, s.issue);
+  const R = k.D.readiness;
+  const top = R ? R.kev.map((e) => ({ e, x: exposureOf(R.places.GCC, e.cve) })).find((r) => r.x) : null;
+  const fig = {
+    domains: () => ({ v: k.num(issue.live('GCC', 'all') ?? 0), what: k.t('about_domains'), rel: 'countries/' }),
+    readiness: () => (top ? { v: share(k, top.x.share), what: rich(k, 'about_readiness', { product: productName(k, top.e.product) }, []), rel: 'readiness/', of: k.t('kev_row_basis', { exposed: k.num(top.x.exposed), announced: k.num(top.x.announced) }) } : null),
+  };
+  return bookOf(k).figures.map(([id, chapter]) => {
+    if (fig[id]) { const f = fig[id](); return f && { ...f, chapter }; }
+    const f = clauseShare(issue.cell(id, 'GCC', 'all'), CLAUSES.find((c) => c.id === id).mode);
+    return f.measured ? { v: share(k, f.v), what: k.t(`row_${id}`), rel: `standards/${SLUGS[id]}/`, of: k.t('of_count', { pass: k.num(f.count), measured: k.num(f.measured) }), chapter } : null;
+  }).filter(Boolean);
+}
+
+// The figures on one side, the contents of the book on the other and a line from each figure to its chapter. On a
+// phone the figures stand under their chapters and the lines are not needed.
+function flow(k) {
+  const s = k.D.summary;
+  const { chapters, name, url } = bookOf(k);
+  const figs = bookFigures(k);
+  const step = chapters.length / figs.length;
+  const line = ({ chapter }, i) => { const y = +((i + 0.5) * step).toFixed(2); return h('path', { d: `M0 ${y}C48 ${y} 52 ${chapter - 0.5} 100 ${chapter - 0.5}` }); };
+  const cell = (f) => [h('span', { class: 'fig' }, f.v), ' ', h('span', { class: 'flow-say' }, h('a', { class: 'what', href: k.href(f.rel) }, f.what), f.of ? [' ', h('span', { class: 'small soft' }, f.of)] : null)];
+  return h('div', { class: 'flow' },
+    h('p', { class: 'flow-h' }, h('a', { href: k.href(issueRel(s.issue, 'GCC')) }, k.t('hero_issue', { n: s.issue, date: k.date(s.date) }))),
+    h('p', { class: 'flow-h of' }, h('a', { href: url }, name)),
+    h('ul', { class: 'flow-figs' }, figs.map((f) => h('li', {}, cell(f)))),
+    h('svg', { class: 'flow-lines', viewBox: `0 0 100 ${chapters.length}`, preserveAspectRatio: 'none', 'aria-hidden': 'true', focusable: 'false' }, figs.map(line)),
+    h('ol', { class: `flow-toc n${chapters.length}` }, chapters.map((title, i) => {
+      const own = figs.filter((f) => f.chapter === i + 1);
+      return h('li', { class: own.length ? 'on' : null }, h('span', { class: 'n' }, k.num(i + 1)), ' ', h('span', { class: 't' }, title),
+        own.length ? h('ul', { class: 'own' }, own.map((f) => h('li', {}, cell(f)))) : null);
+    })));
+}
 
 function viewAbout(k) {
-  const paras = (key) => k.B.ui[key].map((x) => h('p', {}, k.P(x)));
-  const sec = (id, key, ...kids) => h('section', { id, 'aria-labelledby': `${id}-h` }, h('h2', { id: `${id}-h` }, k.t(key)), ...kids);
   const { project } = k.B;
-  const chapter = ([n, to], i) => h('tr', {},
-    h('th', { scope: 'row' }, h('span', { class: 'ch' }, h('b', {}, k.num(n)), ' ', h('span', {}, k.P(k.B.ui.about_adds_name_h[i])))),
-    h('td', {}, h('a', { href: k.href(to) }, k.P(k.B.ui.about_adds[i]))));
-  const body = [
-    sec('author', 'about_author_h', paras('about_author'),
-      h('p', { class: 'actions' }, h('a', { class: 'textbtn', href: project.author_url, rel: 'author' }, bareUrl(project.author_url)), h('a', { class: 'textbtn', href: project.repo.replace(/\/[^/]+$/, '') }, 'GitHub'))),
-    sec('book', 'about_book_h', paras('about_book')),
-    sec('adds', 'about_adds_h', h('table', { class: 'plain adds' },
-      h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, k.t('about_chapter')), h('th', { scope: 'col' }, k.t('about_adds_col')))),
-      h('tbody', {}, CHAPTERS.map(chapter)))),
-    sec('note', 'foot_note_h', h('p', {}, k.t('foot_note'))),
+  const other = project.books[k.other];
+  const paper = 'https://www.researchgate.net/publication/384449388';
+  const links = { 4: paper, 5: project.repo.replace(/\/[^/]+$/, '') };
+  const facts = k.B.ui.about_facts_h.map((head, i) => h('div', {}, h('dt', {}, k.P(head)), h('dd', {}, links[i] ? h('a', { href: links[i] }, k.P(k.B.ui.about_facts[i])) : k.P(k.B.ui.about_facts[i]))));
+  const main = [
+    h('div', { class: 'cover about-cover' },
+      h('div', { class: 'sea', 'aria-hidden': 'true' }, h('img', { src: '/assets/sea.svg', width: 3448, height: 1352, alt: '' }), h('span', {}, k.t('about_sea'))),
+      h('div', { class: 'wrap' },
+        h('div', { class: 'cover-text' },
+          h('h1', { class: 'title' }, k.t('about_title')),
+          h('p', { class: 'about-lead' }, k.t('about_intro')),
+          h('p', { class: 'actions' }, h('a', { class: 'btn', href: bookOf(k).url }, k.t('about_book_link')), h('a', { class: 'textbtn', href: other.url }, k.t('about_other')))),
+        h('a', { class: 'books', href: bookOf(k).url }, booksImg(k, true)))),
+    h('section', { class: 'who', id: 'author', 'aria-labelledby': 'author-h' },
+      h('div', { class: 'wrap' },
+        h('div', { class: 'who-head' },
+          h('img', { class: 'who-face', src: '/assets/author.webp', width: 440, height: 440, alt: k.t('about_author_h'), loading: 'lazy', decoding: 'async' }),
+          h('h2', { id: 'author-h' }, k.t('about_author_h')),
+          h('p', {}, k.t('about_role')),
+          h('p', {}, h('a', { href: project.author_url, rel: 'author' }, bareUrl(project.author_url)))),
+        h('dl', { class: 'who-facts' }, facts))),
+    k.D.summary ? section(k, 'flow', k.t('about_flow_h'), flow(k), { note: k.t('about_flow') }) : null,
   ];
-  return { active: 'about', title: k.t('about_title'), description: k.t('about_intro'), main: [cover(k, { lines: [k.t('about_title')], standfirst: k.t('about_intro') }), h('div', { class: 'text wrap beside' }, h('div', { class: 'body' }, body), bookCard(k))] };
+  return { active: 'about', title: k.t('about_title'), description: k.t('about_intro'), main };
 }
 
 /* ---------- issues ---------- */

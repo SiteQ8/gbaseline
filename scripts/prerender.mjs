@@ -322,7 +322,7 @@ export function llms(data) {
     `- [CIS Controls](${site}/cis/): what can be seen from outside for CIS Controls v8.1 safeguards 9.5, 3.10, 16.2, 2.2, 7.4 and 7.7, for the Gulf and on each state's page; visible evidence, not an assessment`,
     `- [The thirteen standards](${site}/standards/): each with why it matters, how a domain passes and how to fix it`,
     `- [Method and data](${site}/method/)`,
-    `- [About](${site}/about/): the author, and what the figures add to his Arabic book ${tr(B.project.book.name, 'en')} (${B.project.book.url})`,
+    `- [About](${site}/about/): the author, and the chapters of his books the figures reach: ${B.project.books.en.name} (${B.project.books.en.url}) in English and ${B.project.books.ar.name} (${B.project.books.ar.url}) in Arabic`,
     `- [Check a domain](${site}/check/)`,
     `- [The launch film](${site}/film/)`,
     '',

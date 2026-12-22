@@ -16,12 +16,112 @@
     "en": "A weekly report on how well internet domains in the six Arabian Gulf states are protected, covering email, DNS and the web. The site publishes results anyone can quote with their data files, and a live check for any domain.",
     "ar": "تقرير أسبوعي عن حماية نطاقات الإنترنت في دول الخليج العربي الست، يشمل البريد الإلكتروني ونظام أسماء النطاقات والمواقع. ينشر الموقع نتائج يمكن الاستشهاد بها مع ملفات بياناتها، ويتيح فحص أي نطاق مباشرة."
   },
-  "book": {
-    "url": "https://gulfcyber.3li.info/",
-    "cover": "/assets/book.webp",
-    "name": {
-      "en": "The Comprehensive Gulf Reference in Cybersecurity",
-      "ar": "المرجع الخليجي الشامل في الأمن السيبراني"
+  "books": {
+    "ar": {
+      "url": "https://gulfcyber.3li.info/",
+      "name": "المرجع الخليجي الشامل في الأمن السيبراني",
+      "chapters": [
+        "مدخل إلى أمن المعلومات",
+        "التهديدات والمهاجمون",
+        "إدارة المخاطر",
+        "الحوكمة والسياسات والأطر والامتثال",
+        "التشفير",
+        "الهوية والمصادقة وإدارة الصلاحيات",
+        "أمن الشبكات",
+        "أمن الأنظمة ونقاط النهاية",
+        "أمن التطبيقات والتطوير الآمن",
+        "أمن الحوسبة السحابية",
+        "أمن البيانات والخصوصية",
+        "أمن الأنظمة الصناعية وإنترنت الأشياء",
+        "المعمارية الأمنية",
+        "مراقبة الأمن والعمليات الأمنية",
+        "الاستجابة للحوادث والتحقيق الرقمي",
+        "استمرارية الأعمال والتعافي من الكوارث",
+        "العنصر البشري والتوعية الأمنية",
+        "الذكاء الاصطناعي وأمن المعلومات",
+        "المسيرة المهنية في أمن المعلومات"
+      ],
+      "figures": [
+        [
+          "dmarc",
+          2
+        ],
+        [
+          "domains",
+          4
+        ],
+        [
+          "hsts",
+          5
+        ],
+        [
+          "pq_kex",
+          5
+        ],
+        [
+          "dnssec",
+          7
+        ],
+        [
+          "readiness",
+          8
+        ]
+      ]
+    },
+    "en": {
+      "url": "https://cyberingulf.3li.info/",
+      "name": "Cybersecurity in the Gulf",
+      "chapters": [
+        "The Gulf as a Cyber Theatre",
+        "Threat Actors and Landmark Incidents",
+        "National Cybersecurity Governance",
+        "Laws, Regulations, and Standards",
+        "Principles of Security Engineering and Risk",
+        "Identity, Access and National Digital Identity",
+        "Cryptography and Trust Infrastructure",
+        "Network and Cloud Security, Residency and Sovereignty",
+        "Application Security and Open Banking",
+        "Data Protection and Privacy Engineering",
+        "Security Architecture in Practice",
+        "Zero Trust Architecture",
+        "Post Quantum Migration",
+        "Critical Infrastructure and Operational Technology",
+        "Telecommunications and Digital Infrastructure",
+        "Healthcare Security",
+        "Financial Services Security",
+        "Government, Smart Cities and Digital Services",
+        "Security Operations, Threat Intelligence and Incident Response",
+        "Offensive Security and Assurance",
+        "People, Culture and Workforce",
+        "Emerging Technologies",
+        "Cyber Resilience and National Strategy"
+      ],
+      "figures": [
+        [
+          "domains",
+          4
+        ],
+        [
+          "hsts",
+          7
+        ],
+        [
+          "dmarc",
+          8
+        ],
+        [
+          "dnssec",
+          8
+        ],
+        [
+          "pq_kex",
+          13
+        ],
+        [
+          "readiness",
+          20
+        ]
+      ]
     }
   }
 }

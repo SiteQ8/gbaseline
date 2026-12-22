@@ -156,13 +156,13 @@ npx -y github:SiteQ8/gbaseline check example.com --lang ar
 
 ### عن المشروع والكتاب
 
-<a href="https://gulfcyber.3li.info/"><img src="docs/assets/book.webp" width="150" align="left" alt="غلاف كتاب المرجع الخليجي الشامل في الأمن السيبراني"></a>
+<a href="https://gulfcyber.3li.info/"><img src="docs/assets/books-ar-800.webp" width="400" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
 
 أعد هذا المشروع [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
 
-تستخدم معلومات المشروع البحثية في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/). يصدر عدد جديد كل أحد، فتؤخذ الأرقام عند تحديث الكتاب من أحدث عدد، ويذكر معها رقم العدد وتاريخه.
+تستخدم معلومات المشروع البحثية في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/). يصدر عدد جديد كل أحد، وعند تحديث الكتاب تؤخذ الأرقام من أحدث عدد ويذكر معها رقمه وتاريخه.
 
-في صفحة [عن الموقع](https://gbaseline.3li.info/about/) الفصول التي تصل إليها هذه الأرقام وما يضيفه الموقع إلى كل منها.
+في صفحة [عن الموقع](https://gbaseline.3li.info/about/) مسار أرقام الأسبوع إلى فصول الكتاب.
 
 <br clear="both">
 
@@ -347,11 +347,11 @@ Every issue keeps a page that does not change after it comes out, such as `https
 
 ### The author and the book
 
-<a href="https://gulfcyber.3li.info/"><img src="docs/assets/book.webp" width="150" align="right" alt="The cover of The Comprehensive Gulf Reference in Cybersecurity"></a>
+<a href="https://cyberingulf.3li.info/"><img src="docs/assets/books-en-800.webp" width="400" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
 
 This is a research project by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
 
-Its results are used to update his Arabic reference book, [The Comprehensive Gulf Reference in Cybersecurity](https://gulfcyber.3li.info/). When the book is updated its figures are taken from the latest weekly issue, with the number and the date of that issue beside them. The [About page](https://gbaseline.3li.info/en/about/) lists the chapters the figures reach and what the site adds to each.
+Its results are used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/), and his Arabic reference book, [المرجع الخليجي الشامل في الأمن السيبراني](https://gulfcyber.3li.info/). When a book is updated its figures are taken from the latest weekly issue, with the number and the date of that issue beside them. The [About page](https://gbaseline.3li.info/en/about/) shows this week's figures running to the chapters they reach.
 
 <br clear="both">
 

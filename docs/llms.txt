@@ -15,7 +15,7 @@ The readiness index: whenever CISA catalogues an exploited vulnerability in soft
 - [CIS Controls](https://gbaseline.3li.info/cis/): what can be seen from outside for CIS Controls v8.1 safeguards 9.5, 3.10, 16.2, 2.2, 7.4 and 7.7, for the Gulf and on each state's page; visible evidence, not an assessment
 - [The thirteen standards](https://gbaseline.3li.info/standards/): each with why it matters, how a domain passes and how to fix it
 - [Method and data](https://gbaseline.3li.info/method/)
-- [About](https://gbaseline.3li.info/about/): the author, and what the figures add to his Arabic book The Comprehensive Gulf Reference in Cybersecurity (https://gulfcyber.3li.info/)
+- [About](https://gbaseline.3li.info/about/): the author, and the chapters of his books the figures reach: Cybersecurity in the Gulf (https://cyberingulf.3li.info/) in English and المرجع الخليجي الشامل في الأمن السيبراني (https://gulfcyber.3li.info/) in Arabic
 - [Check a domain](https://gbaseline.3li.info/check/)
 - [The launch film](https://gbaseline.3li.info/film/)
 

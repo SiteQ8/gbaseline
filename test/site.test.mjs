@@ -208,6 +208,20 @@ test('one typeface under the Open Font License, and nothing that sets the states
   assert.ok(!/compare|ranking/i.test(views), 'the site has no comparison of states');
 });
 
+test('the figures of the About page run to real chapters of the book in each language, in the order of the book', () => {
+  const { books } = readJson('data/src/project.json');
+  assert.deepEqual(Object.keys(books).sort(), ['ar', 'en']);
+  for (const [lang, b] of Object.entries(books)) {
+    const at = b.figures.map(([, chapter]) => chapter);
+    assert.deepEqual(at, [...at].sort((x, y) => x - y), `${lang}: the lines never cross`);
+    for (const chapter of at) assert.ok(b.chapters[chapter - 1], `${lang}: chapter ${chapter} exists`);
+    for (const f of [`books-${lang}.webp`, `books-${lang}-800.webp`]) assert.ok(existsSync(join(root, 'docs/assets', f)), f);
+    const page = read(`docs/${lang === 'ar' ? '' : 'en/'}about/index.html`);
+    assert.ok(page.includes(b.url) && page.includes(b.name), `${lang}: the page leads to its book`);
+    assert.equal((page.match(/<path d="M0 /g) || []).length, b.figures.length, `${lang}: a line for every figure`);
+  }
+});
+
 test('every word the pages use is written in both languages', () => {
   const used = new Set([...views.matchAll(/\bt[l]?\('([a-z0-9_]+)'/g), ...site.matchAll(/\bt\('([a-z0-9_]+)'/g)].map((m) => m[1]));
   for (const k of used) assert.ok(ui[k], `ui.json has ${k}`);

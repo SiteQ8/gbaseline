@@ -18,12 +18,112 @@
    "en": "A weekly report on how well internet domains in the six Arabian Gulf states are protected, covering email, DNS and the web. The site publishes results anyone can quote with their data files, and a live check for any domain.",
    "ar": "تقرير أسبوعي عن حماية نطاقات الإنترنت في دول الخليج العربي الست، يشمل البريد الإلكتروني ونظام أسماء النطاقات والمواقع. ينشر الموقع نتائج يمكن الاستشهاد بها مع ملفات بياناتها، ويتيح فحص أي نطاق مباشرة."
   },
-  "book": {
-   "url": "https://gulfcyber.3li.info/",
-   "cover": "/assets/book.webp",
-   "name": {
-    "en": "The Comprehensive Gulf Reference in Cybersecurity",
-    "ar": "المرجع الخليجي الشامل في الأمن السيبراني"
+  "books": {
+   "ar": {
+    "url": "https://gulfcyber.3li.info/",
+    "name": "المرجع الخليجي الشامل في الأمن السيبراني",
+    "chapters": [
+     "مدخل إلى أمن المعلومات",
+     "التهديدات والمهاجمون",
+     "إدارة المخاطر",
+     "الحوكمة والسياسات والأطر والامتثال",
+     "التشفير",
+     "الهوية والمصادقة وإدارة الصلاحيات",
+     "أمن الشبكات",
+     "أمن الأنظمة ونقاط النهاية",
+     "أمن التطبيقات والتطوير الآمن",
+     "أمن الحوسبة السحابية",
+     "أمن البيانات والخصوصية",
+     "أمن الأنظمة الصناعية وإنترنت الأشياء",
+     "المعمارية الأمنية",
+     "مراقبة الأمن والعمليات الأمنية",
+     "الاستجابة للحوادث والتحقيق الرقمي",
+     "استمرارية الأعمال والتعافي من الكوارث",
+     "العنصر البشري والتوعية الأمنية",
+     "الذكاء الاصطناعي وأمن المعلومات",
+     "المسيرة المهنية في أمن المعلومات"
+    ],
+    "figures": [
+     [
+      "dmarc",
+      2
+     ],
+     [
+      "domains",
+      4
+     ],
+     [
+      "hsts",
+      5
+     ],
+     [
+      "pq_kex",
+      5
+     ],
+     [
+      "dnssec",
+      7
+     ],
+     [
+      "readiness",
+      8
+     ]
+    ]
+   },
+   "en": {
+    "url": "https://cyberingulf.3li.info/",
+    "name": "Cybersecurity in the Gulf",
+    "chapters": [
+     "The Gulf as a Cyber Theatre",
+     "Threat Actors and Landmark Incidents",
+     "National Cybersecurity Governance",
+     "Laws, Regulations, and Standards",
+     "Principles of Security Engineering and Risk",
+     "Identity, Access and National Digital Identity",
+     "Cryptography and Trust Infrastructure",
+     "Network and Cloud Security, Residency and Sovereignty",
+     "Application Security and Open Banking",
+     "Data Protection and Privacy Engineering",
+     "Security Architecture in Practice",
+     "Zero Trust Architecture",
+     "Post Quantum Migration",
+     "Critical Infrastructure and Operational Technology",
+     "Telecommunications and Digital Infrastructure",
+     "Healthcare Security",
+     "Financial Services Security",
+     "Government, Smart Cities and Digital Services",
+     "Security Operations, Threat Intelligence and Incident Response",
+     "Offensive Security and Assurance",
+     "People, Culture and Workforce",
+     "Emerging Technologies",
+     "Cyber Resilience and National Strategy"
+    ],
+    "figures": [
+     [
+      "domains",
+      4
+     ],
+     [
+      "hsts",
+      7
+     ],
+     [
+      "dmarc",
+      8
+     ],
+     [
+      "dnssec",
+      8
+     ],
+     [
+      "pq_kex",
+      13
+     ],
+     [
+      "readiness",
+      20
+     ]
+    ]
    }
   }
  },
@@ -3075,104 +3175,104 @@
    "ar": "عن الموقع"
   },
   "about_intro": {
-   "en": "A research site by Ali AlEnezi. What it measures is used to update his Arabic reference book on cybersecurity.",
+   "en": "A research site by Ali AlEnezi. What it measures is used to update his textbook, Cybersecurity in the Gulf.",
    "ar": "موقع بحثي أعده علي العنزي، وتستخدم معلوماته في تحديث كتابه «المرجع الخليجي الشامل في الأمن السيبراني»."
+  },
+  "about_book_link": {
+   "en": "The book’s website",
+   "ar": "موقع الكتاب"
+  },
+  "about_other": {
+   "en": "His Arabic reference book",
+   "ar": "كتابه بالإنجليزية"
+  },
+  "about_books_alt": {
+   "en": "The two books standing side by side, the English textbook in front and the Arabic reference behind it",
+   "ar": "الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"
   },
   "about_author_h": {
    "en": "Ali AlEnezi",
    "ar": "علي العنزي"
   },
-  "about_author": [
+  "about_role": {
+   "en": "Senior security architect in Kuwait",
+   "ar": "مهندس وقيادي في أمن المعلومات في الكويت"
+  },
+  "about_facts_h": [
    {
-    "en": "Ali AlEnezi is a senior security architect in Kuwait. He leads security architecture at one of the largest financial institutions in Kuwait, and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.",
-    "ar": "مهندس وقيادي في أمن المعلومات، يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي."
+    "en": "Security architecture",
+    "ar": "هندسة الأمن"
    },
    {
-    "en": "He is a former board member of one of the largest information technology companies in Kuwait. He holds two master’s degrees from Kuwait University and a number of professional certifications.",
-    "ar": "شغل عضوية مجلس إدارة إحدى كبرى شركات تقنية المعلومات في الكويت، ويحمل درجتي ماجستير من جامعة الكويت وعددا من الشهادات المهنية."
+    "en": "Committees",
+    "ar": "اللجان"
    },
    {
-    "en": "He has published research on applying security controls in Kuwaiti organisations. He also builds cybersecurity tools for the Arabian Gulf and publishes their code on GitHub.",
-    "ar": "له أوراق بحثية منشورة عن تطبيق الضوابط الأمنية في المؤسسات الكويتية، ويطور أدوات في الأمن السيبراني تخدم دول الخليج العربي وينشر شيفرتها على GitHub."
+    "en": "Board",
+    "ar": "مجلس الإدارة"
+   },
+   {
+    "en": "Education",
+    "ar": "التعليم"
+   },
+   {
+    "en": "Research",
+    "ar": "الأبحاث"
+   },
+   {
+    "en": "Tools",
+    "ar": "الأدوات"
    }
   ],
-  "about_book_h": {
-   "en": "The site and the book",
-   "ar": "الموقع والكتاب"
-  },
-  "about_book": [
+  "about_facts": [
    {
-    "en": "The research on this site is used to update The Comprehensive Gulf Reference in Cybersecurity. It is an Arabic book of nineteen chapters for universities, government bodies and practitioners.",
-    "ar": "تستخدم معلومات هذا الموقع البحثية في تحديث كتاب «المرجع الخليجي الشامل في الأمن السيبراني»، وهو كتاب عربي من تسعة عشر فصلا للجامعات والجهات الحكومية والممارسين."
+    "en": "Leads security architecture at one of the largest financial institutions in Kuwait.",
+    "ar": "يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت."
    },
    {
-    "en": "A new issue comes out every Sunday. When the book is updated its figures are taken from the latest issue, with the number and the date of that issue beside them.",
-    "ar": "يصدر عدد جديد كل أحد، فتؤخذ الأرقام عند تحديث الكتاب من أحدث عدد، ويذكر معها رقم العدد وتاريخه."
+    "en": "Chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.",
+    "ar": "يرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي."
+   },
+   {
+    "en": "A former board member of one of the largest information technology companies in Kuwait.",
+    "ar": "عضو سابق في مجلس إدارة إحدى كبرى شركات تقنية المعلومات في الكويت."
+   },
+   {
+    "en": "Two master’s degrees from Kuwait University, in information technology and in library and information science.",
+    "ar": "درجتا ماجستير من جامعة الكويت في تقنية المعلومات وفي علم المكتبات والمعلومات."
+   },
+   {
+    "en": "Published papers on applying security controls in Kuwaiti organisations.",
+    "ar": "أوراق منشورة عن تطبيق الضوابط الأمنية في المؤسسات الكويتية."
+   },
+   {
+    "en": "Cybersecurity tools for the Arabian Gulf, with their code on GitHub.",
+    "ar": "أدوات في الأمن السيبراني تخدم دول الخليج العربي، وشيفرتها منشورة على GitHub."
    }
   ],
-  "about_adds_h": {
-   "en": "What the site adds to the book",
-   "ar": "ما يضيفه الموقع إلى الكتاب"
+  "about_flow_h": {
+   "en": "This week’s figures in the chapters of the book",
+   "ar": "أرقام الأسبوع في فصول الكتاب"
   },
-  "about_chapter": {
-   "en": "Chapter",
-   "ar": "الفصل"
+  "about_flow": {
+   "en": "A new issue comes out every Sunday. When the book is updated its figures are taken from the latest issue, with the number and the date of that issue beside them.",
+   "ar": "يصدر عدد جديد كل أحد، وعند تحديث الكتاب تؤخذ الأرقام من أحدث عدد ويذكر معها رقمه وتاريخه."
   },
-  "about_adds_col": {
-   "en": "What the site adds",
-   "ar": "ما يضيفه الموقع"
+  "about_domains": {
+   "en": "live domains in six sectors",
+   "ar": "نطاقات نشطة في ستة قطاعات"
   },
-  "about_adds_name_h": [
-   {
-    "en": "Threats and attackers",
-    "ar": "التهديدات والمهاجمون"
-   },
-   {
-    "en": "Governance, policies, frameworks and compliance",
-    "ar": "الحوكمة والسياسات والأطر والامتثال"
-   },
-   {
-    "en": "Cryptography",
-    "ar": "التشفير"
-   },
-   {
-    "en": "Network security",
-    "ar": "أمن الشبكات"
-   },
-   {
-    "en": "System and endpoint security",
-    "ar": "أمن الأنظمة ونقاط النهاية"
-   }
-  ],
-  "about_adds": [
-   {
-    "en": "The share of domains that stop others from sending email in their name.",
-    "ar": "نسبة النطاقات المحمية من انتحال بريدها الإلكتروني."
-   },
-   {
-    "en": "How each sector applies the standards, among them government, education and health.",
-    "ar": "مدى تطبيق كل قطاع للمعايير، ومنها الحكومة والتعليم والصحة."
-   },
-   {
-    "en": "The spread of encrypted connections and of key exchange that resists quantum computers.",
-    "ar": "انتشار الاتصال المشفر وتبادل المفاتيح المقاوم للحوسبة الكمية."
-   },
-   {
-    "en": "The share of domains whose DNS records are signed against tampering.",
-    "ar": "نسبة النطاقات التي وقعت سجلاتها في DNS لحمايتها من التزوير."
-   },
-   {
-    "en": "Websites that show a version with a vulnerability attackers are using, or one whose support has ended.",
-    "ar": "المواقع التي يظهر فيها إصدار متأثر بثغرة يستغلها المهاجمون، أو إصدار انتهى دعمه."
-   }
-  ],
-  "about_site_link": {
-   "en": "The book’s website",
-   "ar": "موقع الكتاب"
+  "about_readiness": {
+   "en": "Run a version of {product} affected by the latest exploited vulnerability",
+   "ar": "مواقع تعمل بإصدار من {product} متأثر بأحدث ثغرة مستغلة"
   },
   "about_more": {
-   "en": "More about the site and the book",
-   "ar": "المزيد عن الموقع والكتاب"
+   "en": "About the site and the author",
+   "ar": "عن الموقع والمؤلف"
+  },
+  "about_sea": {
+   "en": "Arabian Gulf",
+   "ar": "الخليج العربي"
   }
  }
 }
