@@ -238,7 +238,7 @@ const allTable = (k, issue, place) => section(k, 'all', place === 'GCC' ? k.t('a
 
 // The places a page can be read for: the Gulf and the six states, the one shown filled.
 function placesNav(k, places, href, current = null, label = k.t('issue_places')) {
-  return h('nav', { class: 'places', 'aria-label': label }, h('ul', {}, places.map((p) => h('li', {}, h('a', { href: href(p), 'aria-current': p === current ? 'page' : null }, k.place(p))))));
+  return h('nav', { class: places.length === 6 ? 'places of-six' : 'places', 'aria-label': label }, h('ul', {}, places.map((p) => h('li', {}, h('a', { href: href(p), 'aria-current': p === current ? 'page' : null }, k.place(p))))));
 }
 
 /* ---------- the footer ---------- */
@@ -315,16 +315,16 @@ function tourBox(k) {
 
 /* ---------- home ---------- */
 
-// The issue in one sentence, over the figures it sums up.
+// The issue in one sentence, over the figures it sums up. The cover of a state has said how many domains were measured.
 function lede(k, issue, place) {
   const g = (id) => clauseShare(issue.cell(id, place, 'all'), CLAUSES.find((c) => c.id === id).mode);
   const vars = {
     live: k.words(issue.live(place, 'all') ?? 0, 'w_live_domain'),
-    where: place === 'GCC' ? k.t('where_GCC') : k.t('where_state', { place: k.t(`in_${place}`) }),
+    where: k.t('where_GCC'),
     dmarc: k.pct(g('dmarc').v),
     dnssec: k.pct(g('dnssec').v),
   };
-  return h('div', { class: 'lede' }, h('p', { class: 'statement' }, rich(k, 'lede', vars, ['live', 'dmarc', 'dnssec'])));
+  return h('div', { class: 'lede' }, h('p', { class: 'statement' }, rich(k, place === 'GCC' ? 'lede' : 'lede_state', vars, ['live', 'dmarc', 'dnssec'])));
 }
 
 // The six figures of a place: the issue they belong to, unless the head of the page has named it, the issue in one
@@ -582,7 +582,7 @@ export function checkResult(k, domain, results, web = { state: 'done' }) {
           return h('li', { class: r.state },
             h('span', { class: 'dot', 'aria-hidden': 'true' }),
             h('a', { class: 'what', href: k.href(`standards/${SLUGS[c.id]}/`) }, k.P(k.B.checks[c.id].short)),
-            h('span', { class: 'lvl' }, h('b', {}, k.t(`state_${r.state}`)), ' ', levelText(k, c.id, r.level)),
+            h('span', { class: 'lvl' }, h('b', {}, `${k.t(`state_${r.state}`)}:`), ' ', levelText(k, c.id, r.level)),
             r.state === 'pass' || r.state === 'fail' ? h('span', { class: 'gulf' }, gulf(c.id)) : null);
         })))),
       waiting ? h('section', { class: 'res-group', 'aria-labelledby': 'res-web-h' },
@@ -625,7 +625,7 @@ function viewMethod(k) {
     sec('how', 'm_how_h', stepList(steps), h('h3', { id: 'live-check' }, k.t('m_live_h')), h('p', {}, k.t('m_live'))),
     sec('share', 'm_share_h', h('div', { class: 'formula', role: 'math', 'aria-label': `${k.t('m_share_is')} = ${k.t('m_share_top')} ÷ ${k.t('m_share_under')}` },
       h('span', {}, k.t('m_share_is')), h('span', {}, '='), h('span', { class: 'frac' }, h('span', {}, k.t('m_share_top')), h('span', {}, k.t('m_share_under'))))),
-    sec('limits', 'm_limits_h', h('ul', { class: 'bullets' }, all('m_limits').map((x) => h('li', {}, x)))),
+    sec('limits', 'm_limits_h', h('ul', { class: 'bullets' }, [...all('m_limits'), k.t('series_note')].map((x) => h('li', {}, x)))),
     q ? sec('quality', 'm_quality_h', h('ul', { class: 'pairs numbers' },
       figRow('li', {}, share(k, agreeShown(agreement(q))), k.t('q_agree')),
       figRow('li', {}, k.num(q.web.unreachable), k.t('q_unreachable')),
@@ -724,14 +724,14 @@ function viewAbout(k) {
           h('p', { class: 'about-lead' }, k.t('about_intro')),
           h('p', { class: 'actions' }, h('a', { class: 'btn', href: bookOf(k).url }, k.t('about_book_link')), h('a', { class: 'textbtn', href: other.url }, k.t('about_other')))),
         h('a', { class: 'books', href: bookOf(k).url }, booksImg(k, true)))),
-    h('section', { class: 'who', id: 'author', 'aria-labelledby': 'author-h' },
+    h('section', { class: 'author', id: 'author', 'aria-labelledby': 'author-h' },
       h('div', { class: 'wrap' },
-        h('div', { class: 'who-head' },
-          h('img', { class: 'who-face', src: '/assets/author.webp', width: 440, height: 440, alt: k.t('about_author_h'), loading: 'lazy', decoding: 'async' }),
+        h('div', { class: 'author-head' },
+          h('img', { class: 'author-face', src: '/assets/author.webp', width: 440, height: 440, alt: k.t('about_author_h'), loading: 'lazy', decoding: 'async' }),
           h('h2', { id: 'author-h' }, k.t('about_author_h')),
           h('p', {}, k.t('about_role')),
           h('p', {}, h('a', { href: project.author_url, rel: 'author' }, bareUrl(project.author_url)))),
-        h('dl', { class: 'who-facts' }, facts))),
+        h('dl', { class: 'author-facts' }, facts))),
     k.D.summary ? section(k, 'flow', k.t('about_flow_h'), flow(k), { note: k.t('about_flow') }) : null,
   ];
   return { active: 'about', title: k.t('about_title'), description: k.t('about_intro'), main };
@@ -786,7 +786,7 @@ function viewIssues(k) {
   }
   const main = [
     cover(k, { lines: [k.t('issues_title')], standfirst: k.t('issues_intro') }),
-    h('section', { class: 'wrap issues-sec', 'aria-label': k.t('issues_title') }, h('ol', { class: 'issues' }, rows), h('p', {}, h('a', { href: `${k.B.project.repo}/releases` }, k.t('issues_releases')))),
+    h('section', { class: 'wrap issues-sec', 'aria-label': k.t('issues_title') }, h('ol', { class: 'issues' }, rows), h('p', { class: 'soft' }, k.t('series_note')), h('p', {}, h('a', { href: `${k.B.project.repo}/releases` }, k.t('issues_releases')))),
   ];
   return { active: 'issues', title: k.t('issues_title'), description: k.t('issues_intro'), main };
 }
@@ -802,7 +802,7 @@ function viewIssue(k, n, place) {
     h('div', { class: 'wrap ways' },
       n < latest ? h('p', { class: 'past', role: 'note' }, k.t('stats_past', { n, date: k.date(issue.date), latest }), ' ', h('a', { href: k.href(issueRel(latest, place)) }, k.t('stats_latest'))) : null,
       placesNav(k, ['GCC', ...states], (p) => k.href(issueRel(n, p)), place)),
-    clausesSection(k, issue, place),
+    clausesSection(k, issue, place, { named: true }),
     allTable(k, issue, place),
     section(k, 'cite', k.t('cite_issue_h'), [
       citeBlock(k, issue),
@@ -1138,7 +1138,7 @@ export function reportChunks(rows, withNote = false) {
 function sheetHead(k, R, n) {
   return h('header', { class: 'sheet-head' },
     h('span', {}, k.lang === 'ar' ? k.B.project.name_ar : k.B.project.name_en),
-    h('span', {}, `${k.t('report_title')} · ${k.date(R.date)}`),
+    h('span', {}, `${k.t('report_title')}${k.lang === 'ar' ? '،' : ','} ${k.date(R.date)}`),
     h('span', { class: 'sheet-n' }, ltr(String(n))));
 }
 
@@ -1150,6 +1150,7 @@ function viewReport(k) {
   const photo = pictureOf(k, states[(R.history.length + 2) % states.length]);
   const measured = R.kev.filter((e) => exposureOf(g, e.cve));
   const silent = R.kev.filter((e) => !exposureOf(g, e.cve));
+  const of = (n, all) => k.t('of_count', { pass: k.num(n), measured: k.num(all) });
   const key = (v, label, detail) => figRow('li', {}, share(k, v), label, detail ? [basis(detail)] : null);
   const front = sheet('cover-sheet',
     h('p', { class: 'r-name' }, mark(), name),
@@ -1159,7 +1160,7 @@ function viewReport(k) {
     h('p', { class: 'r-intro' }, k.t('report_intro')),
     h('h2', { class: 'r-h' }, k.t('report_key_h')),
     h('ul', { class: 'r-keys' },
-      key((g.sites / g.live) * 100, k.t('report_key_sites'), [ltr(`${k.num(g.sites)} / ${k.num(g.live)}`), ' · ', k.t('report_census', { date: k.date(R.date) })]),
+      key((g.sites / g.live) * 100, k.t('report_key_sites'), of(g.sites, g.live)),
       kev ? key(kev.x.share, rich(k, 'report_key_kev', { product: productName(k, kev.e.product), cve: cveId(kev.e.cve) }, []), k.t('kev_row_basis', { exposed: k.num(kev.x.exposed), announced: k.num(kev.x.announced) })) : null,
       eol ? key((eol[1].eol / eol[1].versioned) * 100, rich(k, 'report_key_eol', { product: productName(k, eol[0]) }, []), k.t('eol_row_basis', { eol: k.num(eol[1].eol), versioned: k.num(eol[1].versioned) })) : null,
       key((g.announce.version / g.sites) * 100, k.t('report_key_version'), k.t('announce_of', { n: k.num(g.announce.version), sites: k.num(g.sites) }))),
@@ -1178,7 +1179,7 @@ function viewReport(k) {
         return h('tr', {},
           h('td', { class: 'n share' }, share(k, x.share), bar(x.share)),
           h('th', { scope: 'row' }, h('span', { class: 'r-cve' }, productName(k, e.product), ' ', cveId(e.cve)), h('span', { class: 'r-sub', dir: 'ltr', lang: 'en' }, e.name), e.ransomware === 'Known' ? h('span', { class: 'flag' }, k.t('kev_ransomware')) : null),
-          h('td', { class: 'n' }, ltr(`${k.num(x.exposed)} / ${k.num(x.announced)}`)),
+          h('td', { class: 'n' }, of(x.exposed, x.announced)),
           h('td', { class: 'n' }, k.date(e.added)));
       }))),
     silent.length && i === chunks.length - 1 ? h('p', { class: 'r-note' }, silentText(k, silent)) : null));
@@ -1193,15 +1194,15 @@ function viewReport(k) {
       h('tbody', {}, eolRows.map(([id, x]) => h('tr', {},
         h('td', { class: 'n share' }, share(k, (x.eol / x.versioned) * 100), bar((x.eol / x.versioned) * 100)),
         h('th', { scope: 'row' }, productName(k, id)),
-        h('td', { class: 'n' }, ltr(`${k.num(x.eol)} / ${k.num(x.versioned)}`)),
-        h('td', {}, ltr(Object.entries(x.cycles || {}).sort((p0, p1) => p1[1] - p0[1]).slice(0, 3).map(([c]) => c).join('  ·  '))))))),
+        h('td', { class: 'n' }, of(x.eol, x.versioned)),
+        h('td', {}, ltr(Object.entries(x.cycles || {}).sort((p0, p1) => p1[1] - p0[1]).slice(0, 3).map(([c]) => c).join(', '))))))),
     h('h2', { class: 'r-h2' }, k.t('report_announce_h')),
     h('p', { class: 'r-note' }, k.t('announce_note')),
     h('table', { class: 'r-table' },
       h('tbody', {}, [['announce_server', a.server], ['announce_version', a.version], ['announce_cms', a.cms], ['announce_front', a.front]].map(([key0, n]) => h('tr', {},
         h('td', { class: 'n share' }, share(k, (n / g.sites) * 100), bar((n / g.sites) * 100)),
         h('th', { scope: 'row' }, k.t(key0)),
-        h('td', { class: 'n' }, ltr(`${k.num(n)} / ${k.num(g.sites)}`)))))));
+        h('td', { class: 'n' }, of(n, g.sites)))))));
   const cisSheet = k.D.summary ? sheet('',
     sheetHead(k, R, ++n),
     h('h2', { class: 'r-h2' }, k.t('cis_h_state', { place: k.t('in_GCC') })),
@@ -1213,12 +1214,12 @@ function viewReport(k) {
         g.evidence.map((x) => h('tr', {},
           h('td', { class: 'n share' }, x.of ? [share(k, x.share), bar(x.share)] : k.t('no_data')),
           h('th', { scope: 'row' }, x.kind === 'check' ? k.P(k.B.checks[x.id].short) : k.t(`cis_ev_${x.id}`)),
-          h('td', { class: 'n' }, x.of ? ltr(`${k.num(x.pass)} / ${k.num(x.of)}`) : '')))))),
+          h('td', { class: 'n' }, x.of ? of(x.pass, x.of) : '')))))),
     h('p', { class: 'r-note' }, k.t('cis_credit'))) : null;
   const year = R.date.slice(0, 4);
   const cite = (lang) => k.tl('report_cite', lang, { author: tr(k.B.project.author, lang), year, name: lang === 'ar' ? k.B.project.name_ar : k.B.project.name_en, date: dateLong(R.date, lang), url: k.abs(REPORT_REL, lang) });
   const src = (R.sources || {});
-  const read = (x) => (x && x.fetched ? ` · ${k.t('src_read', { date: k.date(String(x.fetched).slice(0, 10)) })}` : '');
+  const source = (key0, x, url) => h('li', {}, h('span', {}, k.t(key0)), ' ', ltr(url), x && x.fetched ? [' ', h('span', {}, k.t('src_read', { date: k.date(String(x.fetched).slice(0, 10)) }))] : null);
   const methodSheet = sheet('',
     sheetHead(k, R, ++n),
     h('h2', { class: 'r-h2' }, k.t('report_method_h')),
@@ -1226,9 +1227,9 @@ function viewReport(k) {
     h('p', { class: 'r-p' }, k.t('report_states')),
     h('h2', { class: 'r-h2' }, k.t('readiness_sources_h')),
     h('ul', { class: 'r-sources' },
-      h('li', {}, k.t('src_kev'), read(src.kev), ' ', ltr('cisa.gov/known-exploited-vulnerabilities-catalog')),
-      h('li', {}, k.t('src_nvd'), read(src.nvd), ' ', ltr('nvd.nist.gov')),
-      h('li', {}, k.t('src_eol'), read(src.eol), ' ', ltr('endoflife.date'))),
+      source('src_kev', src.kev, 'cisa.gov/known-exploited-vulnerabilities-catalog'),
+      source('src_nvd', src.nvd, 'nvd.nist.gov'),
+      source('src_eol', src.eol, 'endoflife.date')),
     h('h2', { class: 'r-h2' }, k.t('report_cite_h')),
     h('div', { class: 'cite-issue' }, bothWays(k).map((lang) => { const [before, after = ''] = cite(lang).split(k.abs(REPORT_REL, lang)); return quoteBox(lang, h('p', {}, before, ltr(k.abs(REPORT_REL, lang)), after)); }), copies(k, bothWays(k))),
     h('p', { class: 'r-imprint' }, k.t('foot_note'), ' ', k.t('foot_imprint')));

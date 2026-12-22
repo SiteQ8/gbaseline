@@ -871,7 +871,7 @@
     "ar": "هل يفتح الموقع عبر HTTPS بشهادة صالحة؟"
    },
    "why": {
-    "en": "HTTPS encrypts the connection and proves that the visitor reached the real site. An expired, self signed or mismatched certificate trains people to click through warnings, which is exactly what an attacker relies on.",
+    "en": "HTTPS encrypts the connection and proves that the visitor reached the real site. An expired, self-signed or mismatched certificate trains people to click through warnings, which is exactly what an attacker relies on.",
     "ar": "يشفر HTTPS الاتصال، ويثبت للزائر أنه وصل إلى الموقع الحقيقي. أما الشهادة المنتهية، أو الموقعة ذاتيا، أو التي لا تطابق اسم الموقع، فتجعل الناس يعتادون تجاهل التحذيرات، وهذا ما يعتمد عليه المهاجم."
    },
    "pass": {
@@ -913,7 +913,7 @@
      "ar": "شهادة منتهية"
     },
     "self-signed": {
-     "en": "Self signed certificate",
+     "en": "Self-signed certificate",
      "ar": "شهادة موقعة ذاتيا"
     },
     "name-mismatch": {
@@ -1726,7 +1726,7 @@
   },
   "copied": {
    "en": "Copied",
-   "ar": "تم النسخ"
+   "ar": "النص في الحافظة"
   },
   "table_check": {
    "en": "Standard",
@@ -1968,6 +1968,10 @@
     "ar": "لا يشمل القياس بعد النطاقات المسجلة مباشرة تحت رمز الدولة أو تحت الامتدادات العالمية."
    }
   ],
+  "series_note": {
+   "en": "The list of company domains grew between issues 2 and 4 and raised the number of live domains by a quarter, so weeks can be compared with each other from issue 4 onwards.",
+   "ar": "اتسع سجل نطاقات الشركات بين العددين 2 و4، فزاد عدد النطاقات النشطة بمقدار الربع، لذلك تصح المقارنة بين الأسابيع من العدد 4 فما بعده."
+  },
   "m_suffixes": {
    "en": "The suffixes",
    "ar": "الامتدادات المشمولة"
@@ -2294,13 +2298,13 @@
    "en": "Of {live} {where}, {dmarc} can be spoofed in email and {dnssec} pass DNSSEC validation.",
    "ar": "شمل القياس {live} {where}، يمكن انتحال أسماء {dmarc} منها عبر البريد الإلكتروني، ولدى {dnssec} منها توقيع DNSSEC صحيح."
   },
+  "lede_state": {
+   "en": "{dmarc} of its domains can be spoofed in email and {dnssec} pass DNSSEC validation.",
+   "ar": "يمكن انتحال أسماء {dmarc} من نطاقاتها عبر البريد الإلكتروني، ولدى {dnssec} منها توقيع DNSSEC صحيح."
+  },
   "where_GCC": {
    "en": "in the Arabian Gulf",
    "ar": "في الخليج العربي"
-  },
-  "where_state": {
-   "en": "in {place}",
-   "ar": "في {place}"
   },
   "clauses_h": {
    "en": "Key figures",
@@ -2311,7 +2315,7 @@
    "ar": "أبرز الأرقام في {place}"
   },
   "measure_outside": {
-   "en": "We read the public settings any visitor can see, so we enter no server and need no permission.",
+   "en": "We read the public settings any visitor can see, so we enter no server and need no special access.",
    "ar": "نقرأ الإعدادات العامة التي يراها أي زائر، فلا ندخل إلى أي خادم ولا نحتاج إلى أي صلاحية."
   },
   "how_1": {
@@ -2629,7 +2633,7 @@
    "ar": "ما يظهر عن برمجيات المواقع"
   },
   "announce_note": {
-   "en": "Only what a site writes about itself in the headers of its first page or in its Generator tag is measured, so the figures are a minimum, and a site behind a front such as Cloudflare does not show its server.",
+   "en": "We read only what a site writes about itself in the headers of its first page or in its Generator tag, so the figures are a minimum. A site behind a proxy such as Cloudflare does not show its server.",
    "ar": "نعتمد على ما يكتبه الموقع عن نفسه في ترويسات صفحته الرئيسية أو في وسم Generator، لذلك تمثل الأرقام حدا أدنى. لا يظهر نوع الخادم في المواقع التي تقف خلف خدمة وسيطة مثل Cloudflare."
   },
   "announce_server": {
@@ -2642,10 +2646,10 @@
   },
   "announce_front": {
    "ar": "مواقع خلف خدمة وسيطة تخفي الخادم",
-   "en": "Behind a front that hides the server"
+   "en": "Behind a proxy that hides the server"
   },
   "announce_cms": {
-   "en": "Show their content system",
+   "en": "Show their content management system",
    "ar": "مواقع يظهر فيها نظام إدارة المحتوى"
   },
   "announce_of": {
@@ -2999,7 +3003,7 @@
    "ar": "النتائج حسب ضوابط CIS"
   },
   "kev_clear_h": {
-   "en": "Vulnerabilities no site shows an affected version of ({n})",
+   "en": "No affected version seen on any site ({n})",
    "ar": "ثغرات لا يظهر في أي موقع إصدار متأثر بها ({n})"
   },
   "kev_clear_of": {
@@ -3179,7 +3183,7 @@
    "ar": "موقع بحثي أعده علي العنزي، وتستخدم معلوماته في تحديث كتابه «المرجع الخليجي الشامل في الأمن السيبراني»."
   },
   "about_book_link": {
-   "en": "The book’s website",
+   "en": "The book's website",
    "ar": "موقع الكتاب"
   },
   "about_other": {
@@ -3238,7 +3242,7 @@
     "ar": "عضو سابق في مجلس إدارة إحدى كبرى شركات تقنية المعلومات في الكويت."
    },
    {
-    "en": "Two master’s degrees from Kuwait University, in information technology and in library and information science.",
+    "en": "Two master's degrees from Kuwait University, in information technology and in library and information science.",
     "ar": "درجتا ماجستير من جامعة الكويت في تقنية المعلومات وفي علم المكتبات والمعلومات."
    },
    {
@@ -3251,7 +3255,7 @@
    }
   ],
   "about_flow_h": {
-   "en": "This week’s figures in the chapters of the book",
+   "en": "This week's figures in the chapters of the book",
    "ar": "أرقام الأسبوع في فصول الكتاب"
   },
   "about_flow": {

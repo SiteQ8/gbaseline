@@ -104,9 +104,9 @@
 | القطاع | الكويت | السعودية | الإمارات | قطر | البحرين | عمان |
 |---|---|---|---|---|---|---|
 | الحكومة | gov.kw | gov.sa | gov.ae | gov.qa | gov.bh | gov.om |
-| التعليم | edu.kw | edu.sa · sch.sa | ac.ae · sch.ae | edu.qa · sch.qa | edu.bh | edu.om |
+| التعليم | edu.kw | edu.sa, sch.sa | ac.ae, sch.ae | edu.qa, sch.qa | edu.bh | edu.om |
 | الصحة | | med.sa | | | | med.om |
-| الشركات | com.kw | com.sa | co.ae | com.qa | com.bh | com.om · co.om |
+| الشركات | com.kw | com.sa | co.ae | com.qa | com.bh | com.om, co.om |
 | القطاع غير الربحي | org.kw | org.sa | org.ae | org.qa | org.bh | org.om |
 | الشبكات | net.kw | net.sa | net.ae | net.qa | net.bh | net.om |
 
@@ -149,6 +149,7 @@ npx -y github:SiteQ8/gbaseline check example.com --lang ar
 - يجري القياس من خارج الخليج العربي، لذلك يظهر الموقع الذي يحجب الزيارات الخارجية على أنه غير متاح. نستبعد هذا الموقع من معايير المواقع، ولا نحسبه راسبا.
 - لا نقيس DKIM، لأن محدداته لا يمكن معرفتها من الخارج.
 - لا يشمل القياس بعد النطاقات المسجلة مباشرة تحت رمز الدولة أو تحت الامتدادات العالمية، أما امتدادات الجهات العسكرية والسفارات والأفراد فمستبعدة عن قصد.
+- اتسع سجل نطاقات الشركات بين العددين 2 و4، فزاد عدد النطاقات النشطة بمقدار الربع، لذلك تصح المقارنة بين الأسابيع من العدد 4 فما بعده.
 
 ### الاستشهاد بالأرقام
 
@@ -199,9 +200,9 @@ Talks, articles, papers and policy notes about cybersecurity in the Arabian Gulf
 | Sector | Kuwait | Saudi Arabia | UAE | Qatar | Bahrain | Oman |
 |---|---|---|---|---|---|---|
 | Government | gov.kw | gov.sa | gov.ae | gov.qa | gov.bh | gov.om |
-| Universities and schools | edu.kw | edu.sa · sch.sa | ac.ae · sch.ae | edu.qa · sch.qa | edu.bh | edu.om |
+| Universities and schools | edu.kw | edu.sa, sch.sa | ac.ae, sch.ae | edu.qa, sch.qa | edu.bh | edu.om |
 | Healthcare | | med.sa | | | | med.om |
-| Companies | com.kw | com.sa | co.ae | com.qa | com.bh | com.om · co.om |
+| Companies | com.kw | com.sa | co.ae | com.qa | com.bh | com.om, co.om |
 | Non-profit | org.kw | org.sa | org.ae | org.qa | org.bh | org.om |
 | Network | net.kw | net.sa | net.ae | net.qa | net.bh | net.om |
 
@@ -330,6 +331,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
 - The scan runs outside the Arabian Gulf, so a site that blocks foreign traffic is counted as unreachable and left out of the web checks.
 - DKIM is not measured, because selectors cannot be listed from outside.
 - Domains registered directly under a country code, or under global extensions such as .com, are not included yet. The military, embassy and personal suffixes are left out on purpose.
+- The list of company domains grew between issues 2 and 4 and raised the number of live domains by a quarter, so weeks can be compared with each other from issue 4 onwards.
 
 ### The site
 

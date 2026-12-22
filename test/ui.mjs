@@ -391,6 +391,11 @@ try {
   const cards = await wide.evaluate(() => [...document.querySelectorAll('.states > li')].map((n) => n.getBoundingClientRect()).map((r) => ({ l: r.left, r: r.right })));
   assert.equal(cards.length, 6);
   assert.ok(Math.max(...cards.map((c) => c.r)) - Math.min(...cards.map((c) => c.l)) >= 1190, 'the states fill the page from margin to margin');
+  const names = await wide.evaluate(() => [...document.querySelectorAll('.states h2')].map((n) => ({ h: n.getBoundingClientRect().height, bg: getComputedStyle(n).backgroundColor })));
+  assert.ok(names.every((n) => n.h < 60 && n.bg === 'rgba(0, 0, 0, 0)'), 'the name of a state is one plain line under its picture');
+  await go(wide, 'about/');
+  const chapters = await wide.evaluate(() => [...document.querySelectorAll('.flow-toc .t')].map((n) => n.getBoundingClientRect().height / parseFloat(getComputedStyle(n).fontSize)));
+  assert.ok(chapters.length && Math.min(...chapters) >= 1.7, 'the titles of the chapters keep the dots under their letters');
   // The whole answer on a phone, the website half included, fits the width.
   await go(phone, 'check/?d=example.com');
   await phone.waitForFunction((n) => document.querySelectorAll('.res li').length === n, CHECKS.length);

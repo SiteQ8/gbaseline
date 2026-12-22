@@ -442,7 +442,7 @@
         "ar": "هل يفتح الموقع عبر HTTPS بشهادة صالحة؟"
       },
       "why": {
-        "en": "HTTPS encrypts the connection and proves that the visitor reached the real site. An expired, self signed or mismatched certificate trains people to click through warnings, which is exactly what an attacker relies on.",
+        "en": "HTTPS encrypts the connection and proves that the visitor reached the real site. An expired, self-signed or mismatched certificate trains people to click through warnings, which is exactly what an attacker relies on.",
         "ar": "يشفر HTTPS الاتصال، ويثبت للزائر أنه وصل إلى الموقع الحقيقي. أما الشهادة المنتهية، أو الموقعة ذاتيا، أو التي لا تطابق اسم الموقع، فتجعل الناس يعتادون تجاهل التحذيرات، وهذا ما يعتمد عليه المهاجم."
       },
       "pass": {
@@ -484,7 +484,7 @@
           "ar": "شهادة منتهية"
         },
         "self-signed": {
-          "en": "Self signed certificate",
+          "en": "Self-signed certificate",
           "ar": "شهادة موقعة ذاتيا"
         },
         "name-mismatch": {

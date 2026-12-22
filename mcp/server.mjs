@@ -123,8 +123,8 @@ export function makeHandlers(data) {
       const place = pick(args.place, PLACES, 'GCC');
       const sector = pick(args.sector, SECTORS, 'all');
       const series = data.history.map((h, i) => { const [pass, measured] = (((h.c || {})[id] || {})[place] || {})[sector] || [0, 0]; return { issue: i + 1, date: h.date, pass, measured, share: measured ? Math.round((pass / measured) * 1000) / 10 : null }; });
-      const out = { check: id, place, sector, series };
-      const md = [`# ${J(lang, tr(bundle.checks[id].short, lang), placeName(place, lang), sectorName(sector, lang))}`, '', ...series.map((p) => `- ${KV(J(lang, ui(bundle, 'issue', lang, { n: p.issue }), p.date), pctText(p.share, lang))} ${C(lang, p.pass, p.measured)}`)].join('\n');
+      const out = { check: id, place, sector, series, note: ui(bundle, 'series_note', lang) };
+      const md = [`# ${J(lang, tr(bundle.checks[id].short, lang), placeName(place, lang), sectorName(sector, lang))}`, '', ...series.map((p) => `- ${KV(J(lang, ui(bundle, 'issue', lang, { n: p.issue }), p.date), pctText(p.share, lang))} ${C(lang, p.pass, p.measured)}`), '', out.note].join('\n');
       return result(out, md, args);
     },
     [T('readiness')](args) {
@@ -178,7 +178,7 @@ export function makeHandlers(data) {
         ['m_how_h', all('m_steps').map((x, i) => `${i + 1}. ${KV(all('m_steps_h')[i], x)}`).join('\n')],
         ['m_live_h', t('m_live')],
         ['m_share_h', `${t('m_share_is')} = ${t('m_share_top')} ÷ ${t('m_share_under')}`],
-        ['m_limits_h', all('m_limits').map((x) => `- ${x}`).join('\n')],
+        ['m_limits_h', [...all('m_limits'), t('series_note')].map((x) => `- ${x}`).join('\n')],
         ['m_cite_h', all('m_cite').join('\n\n')],
       ].map(([key, text]) => ({ heading: t(key), text }));
       const out = { sections, suffixes: scope.suffixes, quality: data.summary ? data.summary.quality : null, scanner: data.summary ? data.summary.scanner : null };

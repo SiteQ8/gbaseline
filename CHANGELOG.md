@@ -4,6 +4,8 @@ What changes in what is measured and how it is published, newest first. The figu
 
 ## Unreleased
 
+- Weeks can be compared with each other from issue 4 onwards, since the list of company domains grew between issues 2 and 4. The method page, the list of issues, the README and the MCP server now say so.
+- The names of the six states stand under their pictures as plain text again, the chapter titles of the About page keep the dots under their letters, and the readiness report writes its counts in words. The browser checks look at all three.
 - An About page, linked from the header: the author, his two books, and this week's figures running to the chapters they reach, so a reader sees what an update of the book takes from the site. Its head is a chart of the Arabian Gulf drawn from the logo's idea, lines at equal distances from the coast of the six states (`docs/assets/sea.svg`), and the books are rendered from their printed covers.
 - The Arabic was rewritten from beginning to end by reading it as Arabic. The site calls itself a weekly report on internet domains, a version appears on a site instead of the site announcing it, and the readiness index is مؤشر الجاهزية. Sentences breathe with commas, a figure and its date are no longer two bare numbers side by side, and the gap that showed between و and an English word is gone. The rules are in the tests.
 - The project has a logo: the coast of the six states with Bahrain beside Qatar, and lines at equal distances from it, since the coast is the baseline that distances at sea are measured from. It is in the header, the tab icon, the home screen icon and the share card, and its files are in `docs/brand/`.
