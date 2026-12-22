@@ -18,10 +18,10 @@ const latinTokens = (s) => clean(s).match(/[A-Za-z][A-Za-z0-9/&+-]*/g) || [];
 
 // Words readers stumbled on, each with a plain one in its place: a domain in use is نطاق نشط, a resolver is خادم DNS,
 // the readiness index is مؤشر الجاهزية, a security fix is a تحديث, and a photograph anyone may use says so. The site is
-// a weekly report on internet domains, never an "open measurement" of "public domains", which are English in Arabic
-// letters. Two of the rest read two ways without vowel marks: عامين is also "two years", and in تظهر إصدارا nobody can
+// a weekly report on internet domains with data files to download, never an "open measurement" of "public domains" with
+// "open data", which are English in Arabic letters. Two of the rest read two ways without vowel marks: عامين is also "two years", and in تظهر إصدارا nobody can
 // tell whether the site shows a version or a version shows.
-const RETIRED = /قياس[^،.]{0,16} مفتوح|النطاقات العامة|عامين|المقيس|الصفحة الأولى|تظهر (?:إصدار|رقم|نوع|نظام|الإصدار|أحدث)|استعدادية|الملك العام|كتالوج|ترقيع|إصدار(ا|ات)? مصاب|نطاق(ا|ان|ات)? (حي|حية|حيا|حيان)(?![ء-ي])|المحلل|محللين|محللان|مصافحة|يصافح|مدخل BibTeX|الماسح|وكيل مستخدم|وسم المولد|غير حاسم/;
+const RETIRED = /مفتوح|النطاقات العامة|عامين|المقيس|الصفحة الأولى|تظهر (?:إصدار|رقم|نوع|نظام|الإصدار|أحدث)|استعدادية|الملك العام|كتالوج|ترقيع|إصدار(ا|ات)? مصاب|نطاق(ا|ان|ات)? (حي|حية|حيا|حيان)(?![ء-ي])|المحلل|محللين|محللان|مصافحة|يصافح|مدخل BibTeX|الماسح|وكيل مستخدم|وسم المولد|غير حاسم/;
 const words = (s) => s.split(/\s+/).filter(Boolean).length;
 // The sentence with a word in place of each placeholder, version and name, so only its own marks are left to read.
 const shape = (s) => stripNames(s.replace(/\{[^}]*\}/g, 'س').replace(/\d+(?:\.\d+)+/g, '1'));

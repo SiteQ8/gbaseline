@@ -153,9 +153,9 @@ p { text-wrap: pretty; }
 .fig-row .fig-label { grid-column: 2; grid-row: 1; font-weight: 500; line-height: 1.6; }
 .fig-row .fig-detail { grid-column: 2; grid-row: 2; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s-4); font-size: var(--small); line-height: 1.8; color: var(--soft); }
 /* a label that leads somewhere keeps the colour of the words, so amber is left to the figures and the actions */
-.fig-label a, .std-table tbody th a, .res .what, .kev-clear a { color: var(--ink); text-decoration-color: color-mix(in srgb, var(--amber) 70%, transparent); }
+.fig-label a, .std-table tbody th a, .adds td a, .res .what, .kev-clear a { color: var(--ink); text-decoration-color: color-mix(in srgb, var(--amber) 70%, transparent); }
 @media (hover: hover) and (pointer: fine) {
-  .fig-label a:hover, .std-table tbody th a:hover, .res .what:hover, .kev-clear a:hover { color: var(--amber); text-decoration-color: currentColor; }
+  .fig-label a:hover, .std-table tbody th a:hover, .adds td a:hover, .res .what:hover, .kev-clear a:hover { color: var(--amber); text-decoration-color: currentColor; }
 }
 .pairs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-8); }
 .pairs > li { border-bottom: 1px solid var(--line); }
@@ -265,6 +265,19 @@ details:not([open]) > .slip { display: none; }
 .tour-card.up { inset-block: var(--s-4) auto; }
 .tour-n { font-size: var(--small); color: var(--soft); }
 .tour-go { margin-top: var(--s-3); }
+
+/* ---------- about: the author, the book and the chapters the figures reach ---------- */
+.about { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-9); align-items: center; }
+.about-say { display: grid; gap: var(--s-4); }
+.about-say p { max-width: 66ch; }
+.about-say .lead { max-width: 54ch; }
+.book { display: grid; gap: var(--s-3); justify-items: center; width: 210px; text-align: center; }
+.book img { width: 100%; border: 1px solid var(--edge); }
+.book p { display: grid; gap: var(--s-1); }
+.text .book { justify-self: center; width: 260px; }
+.adds th[scope='row'] { width: 42%; font-weight: 500; }
+.adds .ch { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); }
+.adds .ch b { font-weight: 600; color: var(--amber); }
 
 /* ---------- pages of text ---------- */
 .text { display: grid; align-items: start; padding-block: var(--s-7) var(--s-9); border-top: 1px solid var(--line); }
@@ -557,16 +570,24 @@ td.n, th.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
   .act .long, .photos .long { display: none; }
   .act .short { display: inline; }
   .ends .act { padding-inline: 14px; }
+  .tab ul { gap: 0 var(--s-2); }
+  .tab a { font-size: 0.875rem; }
 }
 @media (max-width: 374px) {
   .logo { width: 36px; height: 36px; }
   .name { font-size: 0.75rem; }
   .ends { gap: var(--s-2); }
   .ends .act { padding-inline: 10px; }
-  .tab ul { gap: 0 var(--s-2); }
-  .tab a { font-size: 0.875rem; }
+  .tab ul { gap: 0 var(--s-1); }
+  .tab a { font-size: 0.8125rem; }
   .photos { font-size: 0.8125rem; }
   .photos th, .photos td { padding-inline-end: var(--s-2); }
+}
+@media (max-width: 339px) {
+  .mark { gap: 6px; }
+  .bar-top { gap: 0 6px; }
+  .ends { gap: 6px; }
+  .ends .act { padding-inline: 8px; }
 }
 
 @media print {

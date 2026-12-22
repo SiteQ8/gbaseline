@@ -11,7 +11,7 @@
 
 <p align="center" dir="rtl">
   <b>تقرير أسبوعي عن حماية نطاقات الإنترنت في دول الخليج العربي الست</b><br>
-  يشمل البريد الإلكتروني ونظام أسماء النطاقات والمواقع، مع بيانات مفتوحة، وفحص مباشر لأي نطاق، وأدوات للباحثين والمطورين.
+  يشمل البريد الإلكتروني ونظام أسماء النطاقات والمواقع، مع ملفات بيانات للتحميل، وفحص مباشر لأي نطاق، وأدوات للباحثين والمطورين.
 </p>
 
 <p align="center">
@@ -153,6 +153,18 @@ npx -y github:SiteQ8/gbaseline check example.com --lang ar
 ### الاستشهاد بالأرقام
 
 لكل عدد صفحة ثابتة لا تتغير بعد صدوره، مثل [العدد الأول](https://gbaseline.3li.info/issues/1/)، وفيه صفحة لكل دولة. لكل رقم صيغة اقتباس بالعربية والإنجليزية يفتح رابطها الرقم كما صدر، وفي كل عدد مرجع BibTeX جاهز للنسخ. للاستشهاد بالمشروع كله استخدم الملف `CITATION.cff`.
+
+### عن المشروع والكتاب
+
+<a href="https://gulfcyber.3li.info/"><img src="docs/assets/book.webp" width="150" align="left" alt="غلاف كتاب المرجع الخليجي الشامل في الأمن السيبراني"></a>
+
+أعد هذا المشروع [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
+
+تستخدم معلومات المشروع البحثية في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/). يصدر عدد جديد كل أحد، فتؤخذ الأرقام عند تحديث الكتاب من أحدث عدد، ويذكر معها رقم العدد وتاريخه.
+
+في صفحة [عن الموقع](https://gbaseline.3li.info/about/) الفصول التي تصل إليها هذه الأرقام وما يضيفه الموقع إلى كل منها.
+
+<br clear="both">
 
 </div>
 
@@ -332,6 +344,16 @@ A launch film of about a minute, in Arabic and in English, shows the site as it 
 ### Citing
 
 Every issue keeps a page that does not change after it comes out, such as `https://gbaseline.3li.info/en/issues/1/`, with a page per state inside it. Every figure has a citation in Arabic and English whose link opens that figure as it was published, and every issue page gives its full reference and a BibTeX entry. To cite the project as a whole, use `CITATION.cff`, which GitHub shows as "Cite this repository".
+
+### The author and the book
+
+<a href="https://gulfcyber.3li.info/"><img src="docs/assets/book.webp" width="150" align="right" alt="The cover of The Comprehensive Gulf Reference in Cybersecurity"></a>
+
+This is a research project by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
+
+Its results are used to update his Arabic reference book, [The Comprehensive Gulf Reference in Cybersecurity](https://gulfcyber.3li.info/). When the book is updated its figures are taken from the latest weekly issue, with the number and the date of that issue beside them. The [About page](https://gbaseline.3li.info/en/about/) lists the chapters the figures reach and what the site adds to each.
+
+<br clear="both">
 
 ### Security
 

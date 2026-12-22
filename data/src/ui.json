@@ -11,6 +11,10 @@
     "en": "States",
     "ar": "الدول الست"
   },
+  "nav_states": {
+    "en": "States",
+    "ar": "الدول"
+  },
   "nav_method": {
     "en": "Method",
     "ar": "المنهجية"
@@ -472,13 +476,13 @@
     "ar": "الامتدادات المشمولة"
   },
   "m_data_h": {
-    "en": "Open data",
-    "ar": "البيانات المفتوحة"
+    "en": "Data files",
+    "ar": "ملفات البيانات"
   },
   "m_data": [
     {
       "en": "Every issue comes with open data files holding the results of each state, sector and standard, under the MIT licence.",
-      "ar": "ننشر مع كل عدد ملفات بيانات مفتوحة، فيها نتائج كل دولة وكل قطاع وكل معيار، وهي متاحة برخصة MIT."
+      "ar": "ننشر مع كل عدد ملفات بيانات فيها نتائج كل دولة وكل قطاع وكل معيار، وهي متاحة للجميع برخصة MIT."
     }
   ],
   "dl_latest_csv": {
@@ -517,8 +521,8 @@
   },
   "m_code": [
     {
-      "en": "The measuring tool, this site and the MCP server are open source. To report a mistake, or to ask for a domain to be added or left out, open an issue on GitHub.",
-      "ar": "أداة القياس وهذا الموقع وخادم MCP مفتوحة المصدر. للإبلاغ عن خطأ، أو لطلب إضافة نطاق أو استبعاده، افتح بلاغا في GitHub."
+      "en": "The code of the measuring tool, this site and the MCP server is on GitHub. To report a mistake, or to ask for a domain to be added or left out, open an issue there.",
+      "ar": "شيفرة أداة القياس والموقع وخادم MCP منشورة على GitHub، ومن هناك يمكنك الإبلاغ عن خطأ أو طلب إضافة نطاق أو استبعاده."
     }
   ],
   "m_cli_h": {
@@ -626,8 +630,8 @@
     "ar": "بقية الموقع"
   },
   "tour_more": {
-    "en": "Past issues, the open data and the tools are here, and so is this tour whenever you want it again.",
-    "ar": "هنا الأعداد السابقة والبيانات المفتوحة والأدوات، ويمكنك إعادة هذه الجولة متى شئت."
+    "en": "Past issues, the data files and the tools are here, and so is this tour whenever you want it again.",
+    "ar": "هنا الأعداد السابقة وملفات البيانات والأدوات، ويمكنك إعادة هذه الجولة متى شئت."
   },
   "foot_note_h": {
     "en": "Disclaimer",
@@ -642,8 +646,8 @@
     "ar": "الشيفرة المصدرية"
   },
   "foot_data": {
-    "en": "Open data",
-    "ar": "البيانات المفتوحة"
+    "en": "Data files",
+    "ar": "ملفات البيانات"
   },
   "foot_tools": {
     "en": "Checking tools",
@@ -843,7 +847,7 @@
   },
   "how_4_note": {
     "en": "A new issue comes out every Sunday morning with the results of each state and sector and the open data files.",
-    "ar": "يصدر العدد صباح كل أحد، وفيه نتائج كل دولة وكل قطاع، مع ملفات البيانات المفتوحة."
+    "ar": "يصدر العدد صباح كل أحد، وفيه نتائج كل دولة وكل قطاع مع ملفات البيانات."
   },
   "field_title": {
     "en": "Type your domain and see its result in seconds.",
@@ -927,7 +931,7 @@
   },
   "issues_intro": {
     "en": "Every issue keeps a page that does not change after it comes out, so a figure quoted from it stays valid, and its open data is archived with it.",
-    "ar": "لكل عدد صفحة ثابتة لا تتغير بعد صدوره، فيبقى كل رقم مقتبس منه صالحا، وتحفظ بياناته المفتوحة معه."
+    "ar": "لكل عدد صفحة ثابتة لا تتغير بعد صدوره، فيبقى كل رقم مقتبس منه صالحا، وتحفظ ملفات بياناته معه."
   },
   "issues_releases": {
     "en": "Every issue's data on GitHub",
@@ -1607,7 +1611,7 @@
   },
   "m_type": {
     "en": "The typeface is Alexandria, under the SIL Open Font License.",
-    "ar": "خط الموقع هو Alexandria، وهو متاح برخصة SIL للخطوط المفتوحة."
+    "ar": "خط الموقع هو Alexandria، وهو متاح للجميع برخصة SIL Open Font License."
   },
   "ph_place": {
     "en": "City",
@@ -1664,5 +1668,113 @@
   "film_since": {
     "en": "An issue now comes out on Sunday morning instead of Monday, and in the live check the domain name reaches the check server, which measures the website and keeps nothing.",
     "ar": "يصدر العدد الآن صباح الأحد بدلا من الاثنين، ويصل اسم النطاق في الفحص المباشر إلى خادم الفحص الذي يقيس الموقع ولا يحتفظ بأي بيانات."
+  },
+  "nav_about": {
+    "en": "About",
+    "ar": "عن الموقع"
+  },
+  "about_title": {
+    "en": "About the site",
+    "ar": "عن الموقع"
+  },
+  "about_intro": {
+    "en": "A research site by Ali AlEnezi. What it measures is used to update his Arabic reference book on cybersecurity.",
+    "ar": "موقع بحثي أعده علي العنزي، وتستخدم معلوماته في تحديث كتابه «المرجع الخليجي الشامل في الأمن السيبراني»."
+  },
+  "about_author_h": {
+    "en": "Ali AlEnezi",
+    "ar": "علي العنزي"
+  },
+  "about_author": [
+    {
+      "en": "Ali AlEnezi is a senior security architect in Kuwait. He leads security architecture at one of the largest financial institutions in Kuwait, and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.",
+      "ar": "مهندس وقيادي في أمن المعلومات، يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي."
+    },
+    {
+      "en": "He is a former board member of one of the largest information technology companies in Kuwait. He holds two master’s degrees from Kuwait University and a number of professional certifications.",
+      "ar": "شغل عضوية مجلس إدارة إحدى كبرى شركات تقنية المعلومات في الكويت، ويحمل درجتي ماجستير من جامعة الكويت وعددا من الشهادات المهنية."
+    },
+    {
+      "en": "He has published research on applying security controls in Kuwaiti organisations. He also builds cybersecurity tools for the Arabian Gulf and publishes their code on GitHub.",
+      "ar": "له أوراق بحثية منشورة عن تطبيق الضوابط الأمنية في المؤسسات الكويتية، ويطور أدوات في الأمن السيبراني تخدم دول الخليج العربي وينشر شيفرتها على GitHub."
+    }
+  ],
+  "about_book_h": {
+    "en": "The site and the book",
+    "ar": "الموقع والكتاب"
+  },
+  "about_book": [
+    {
+      "en": "The research on this site is used to update The Comprehensive Gulf Reference in Cybersecurity. It is an Arabic book of nineteen chapters for universities, government bodies and practitioners.",
+      "ar": "تستخدم معلومات هذا الموقع البحثية في تحديث كتاب «المرجع الخليجي الشامل في الأمن السيبراني»، وهو كتاب عربي من تسعة عشر فصلا للجامعات والجهات الحكومية والممارسين."
+    },
+    {
+      "en": "A new issue comes out every Sunday. When the book is updated its figures are taken from the latest issue, with the number and the date of that issue beside them.",
+      "ar": "يصدر عدد جديد كل أحد، فتؤخذ الأرقام عند تحديث الكتاب من أحدث عدد، ويذكر معها رقم العدد وتاريخه."
+    }
+  ],
+  "about_adds_h": {
+    "en": "What the site adds to the book",
+    "ar": "ما يضيفه الموقع إلى الكتاب"
+  },
+  "about_chapter": {
+    "en": "Chapter",
+    "ar": "الفصل"
+  },
+  "about_adds_col": {
+    "en": "What the site adds",
+    "ar": "ما يضيفه الموقع"
+  },
+  "about_adds_name_h": [
+    {
+      "en": "Threats and attackers",
+      "ar": "التهديدات والمهاجمون"
+    },
+    {
+      "en": "Governance, policies, frameworks and compliance",
+      "ar": "الحوكمة والسياسات والأطر والامتثال"
+    },
+    {
+      "en": "Cryptography",
+      "ar": "التشفير"
+    },
+    {
+      "en": "Network security",
+      "ar": "أمن الشبكات"
+    },
+    {
+      "en": "System and endpoint security",
+      "ar": "أمن الأنظمة ونقاط النهاية"
+    }
+  ],
+  "about_adds": [
+    {
+      "en": "The share of domains that stop others from sending email in their name.",
+      "ar": "نسبة النطاقات المحمية من انتحال بريدها الإلكتروني."
+    },
+    {
+      "en": "How each sector applies the standards, among them government, education and health.",
+      "ar": "مدى تطبيق كل قطاع للمعايير، ومنها الحكومة والتعليم والصحة."
+    },
+    {
+      "en": "The spread of encrypted connections and of key exchange that resists quantum computers.",
+      "ar": "انتشار الاتصال المشفر وتبادل المفاتيح المقاوم للحوسبة الكمية."
+    },
+    {
+      "en": "The share of domains whose DNS records are signed against tampering.",
+      "ar": "نسبة النطاقات التي وقعت سجلاتها في DNS لحمايتها من التزوير."
+    },
+    {
+      "en": "Websites that show a version with a vulnerability attackers are using, or one whose support has ended.",
+      "ar": "المواقع التي يظهر فيها إصدار متأثر بثغرة يستغلها المهاجمون، أو إصدار انتهى دعمه."
+    }
+  ],
+  "about_site_link": {
+    "en": "The book’s website",
+    "ar": "موقع الكتاب"
+  },
+  "about_more": {
+    "en": "More about the site and the book",
+    "ar": "المزيد عن الموقع والكتاب"
   }
 }

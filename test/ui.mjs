@@ -199,12 +199,12 @@ try {
   assert.equal((await page.textContent('#c1 .v')).trim(), '41.7%', 'issue 1 had five of twelve domains open to impersonation');
   assert.ok(await page.locator('#c1.stamped details[open]').count(), 'the cited clause is marked and open');
   // Every other page renders, in Arabic, with the same three sections and the action.
-  for (const [path, expect] of [['countries/', /الكويت/], ['countries/sa/', /أبرز الأرقام في السعودية/], ['standards/', /الحماية من انتحال البريد/], ['standards/pq-kex/', /X25519MLKEM768/], ['method/', /خطوات القياس/], ['issues/', /العدد 2/], ['issues/2/kw/', /الكويت/], ['check/', /افحص نطاقك/], ['film/', /كيف صنع/], ['readiness/', /الثغرات المستغلة/], ['readiness/kw/', /الكويت/]]) {
+  for (const [path, expect] of [['countries/', /الكويت/], ['countries/sa/', /أبرز الأرقام في السعودية/], ['standards/', /الحماية من انتحال البريد/], ['standards/pq-kex/', /X25519MLKEM768/], ['method/', /خطوات القياس/], ['about/', /المرجع الخليجي الشامل في الأمن السيبراني/], ['issues/', /العدد 2/], ['issues/2/kw/', /الكويت/], ['check/', /افحص نطاقك/], ['film/', /كيف صنع/], ['readiness/', /الثغرات المستغلة/], ['readiness/kw/', /الكويت/]]) {
     await go(page, path);
     assert.match(await page.textContent('main'), expect, path);
     assert.ok(!STRAY.test(await pageText(page)), `${path}: no stray null, undefined or NaN`);
     await wellSet(page, path);
-    assert.equal(await page.locator('.top .tab a').count(), 4, `${path}: four sections in the header`);
+    assert.equal(await page.locator('.top .tab a').count(), 5, `${path}: five sections in the header`);
     assert.equal(await page.locator('.top .act').getAttribute('href'), '/check/');
   }
   // The readiness index: the exploited vulnerability with its exposure, the software past its support, what the
@@ -355,7 +355,7 @@ try {
   if (shots) await page.screenshot({ path: `${shots}/ui-desktop-en.png`, fullPage: true });
   // A phone: no sideways scroll on any page.
   const phone = await preparePage({ width: 390, height: 860 }, 2);
-  for (const path of ['', 'countries/kw/', 'standards/dmarc/', 'check/', 'method/', 'film/', 'issues/2/', 'readiness/', 'readiness/cve-2026-1001/', 'readiness/report/', 'cis/', 'en/', 'en/readiness/report/', 'en/readiness/cve-2026-1001/', 'en/countries/sa/', 'en/standards/dmarc/', 'en/issues/2/', 'en/readiness/kw/']) {
+  for (const path of ['', 'countries/kw/', 'standards/dmarc/', 'check/', 'method/', 'about/', 'film/', 'issues/2/', 'readiness/', 'readiness/cve-2026-1001/', 'readiness/report/', 'cis/', 'en/', 'en/readiness/report/', 'en/readiness/cve-2026-1001/', 'en/countries/sa/', 'en/standards/dmarc/', 'en/issues/2/', 'en/readiness/kw/']) {
     await go(phone, path);
     const overflow = await phone.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     assert.ok(overflow <= 1, `${path || 'home'}: no sideways scroll on a phone (overflow ${overflow}px)`);
@@ -367,7 +367,7 @@ try {
   const wide = await preparePage({ width: 1440, height: 900 });
   for (const width of [320, 390, 700, 768, 1024, 1440, 1920]) {
     await wide.setViewportSize({ width, height: 900 });
-    for (const base of ['', 'en/']) for (const path of ['', 'countries/', 'countries/kw/', 'standards/', 'standards/dmarc/', 'method/', 'issues/', 'issues/2/', 'film/', 'readiness/', 'readiness/kw/', 'cis/', 'check/']) {
+    for (const base of ['', 'en/']) for (const path of ['', 'countries/', 'countries/kw/', 'standards/', 'standards/dmarc/', 'method/', 'about/', 'issues/', 'issues/2/', 'film/', 'readiness/', 'readiness/kw/', 'cis/', 'check/']) {
       await go(wide, base + path);
       const out = await wide.evaluate(() => {
         const W = document.documentElement.clientWidth;

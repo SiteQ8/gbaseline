@@ -30,7 +30,7 @@ export function routes(B, D) {
   out.push({ page: 'cis', rel: 'cis/' });
   out.push({ page: 'standards', rel: 'standards/' });
   for (const c of CHECKS) out.push({ page: 'standard', id: c.id, rel: `standards/${SLUGS[c.id]}/` });
-  out.push({ page: 'check', rel: 'check/' }, { page: 'method', rel: 'method/' }, { page: 'film', rel: 'film/' }, { page: 'issues', rel: 'issues/' });
+  out.push({ page: 'check', rel: 'check/' }, { page: 'method', rel: 'method/' }, { page: 'about', rel: 'about/' }, { page: 'film', rel: 'film/' }, { page: 'issues', rel: 'issues/' });
   for (let n = 1; n <= issueCount(D); n += 1) {
     out.push({ page: 'issue', n, place: 'GCC', rel: `issues/${n}/` });
     for (const c of cc) out.push({ page: 'issue', n, place: c, rel: `issues/${n}/${c.toLowerCase()}/` });
@@ -125,7 +125,7 @@ function nameLines(k, lang = k.lang) {
 }
 const nameTag = (k) => { const [a, b] = nameLines(k); return h('span', { class: 'name' }, h('span', {}, a), ' ', h('span', {}, b)); };
 
-const NAV = [['standards', 'standards/', 'nav_standards'], ['countries', 'countries/', 'nav_countries'], ['readiness', 'readiness/', 'nav_readiness'], ['method', 'method/', 'nav_method']];
+const NAV = [['standards', 'standards/', 'nav_standards'], ['countries', 'countries/', 'nav_states'], ['readiness', 'readiness/', 'nav_readiness'], ['method', 'method/', 'nav_method'], ['about', 'about/', 'nav_about']];
 
 function header(k, active) {
   return h('header', { class: 'top' },
@@ -268,6 +268,7 @@ function footer(k) {
             to(`${k.href('method/')}#cli`, k.t('foot_tools')),
             to(repo, k.t('foot_code'))]),
           list('foot_more_h', [
+            to(k.href('about/'), k.t('about_title')),
             to(`${k.href('')}#tour`, k.t('tour_name')),
             to(`${repo}/issues`, k.t('foot_report')),
             to(k.href('feed.xml'), k.t('foot_feed')),
@@ -394,6 +395,7 @@ function viewHome(k) {
     readinessSection(k),
     standardsSection(k),
     s ? howWeMeasure(k) : null,
+    aboutSection(k),
     fieldSection(k),
   ];
   return { active: 'home', title: k.t('title_full'), description: k.P(k.B.project.about), main };
@@ -648,6 +650,50 @@ function viewMethod(k) {
   ];
   const toc = h('nav', { class: 'toc', 'aria-label': k.t('contents_label') }, groups.map(([head, items]) => h('div', {}, h('p', {}, k.t(head)), h('ul', {}, items.filter(Boolean).map(([id, key]) => h('li', {}, h('a', { href: `#${id}` }, k.t(key))))))));
   return { active: 'method', title: k.t('method_title'), description: k.t('method_intro'), main: [cover(k, { lines: [k.t('method_title')], standfirst: k.t('method_intro') }), h('div', { class: 'text wrap indexed' }, toc, h('div', { class: 'body' }, body))] };
+}
+
+/* ---------- about ---------- */
+
+const bareUrl = (url) => ltr(url.replace(/^https:\/\//, '').replace(/\/$/, ''));
+
+// The cover of the book, which leads to the book's own site.
+function bookCard(k) {
+  const { book } = k.B.project;
+  return h('aside', { class: 'book' },
+    h('a', { href: book.url }, h('img', { src: book.cover, width: 420, height: 672, alt: k.P(book.name), loading: 'lazy', decoding: 'async' })),
+    h('p', {}, h('a', { href: book.url }, k.t('about_site_link')), h('span', { class: 'small soft' }, bareUrl(book.url))));
+}
+
+// On the home page: who runs the site and what its figures are for, with the way to the page that says more.
+function aboutSection(k) {
+  return section(k, 'about', k.t('about_title'), h('div', { class: 'about' },
+    h('div', { class: 'about-say' },
+      h('p', { class: 'lead' }, k.P(k.B.ui.about_book[0])),
+      h('p', {}, h('strong', {}, k.t('about_author_h')), k.lang === 'ar' ? '، ' : '. ', k.P(k.B.ui.about_author[0]).replace(/^Ali AlEnezi is a/, 'A')),
+      h('p', { class: 'actions' }, h('a', { class: 'textbtn', href: k.href('about/') }, k.t('about_more')))),
+    bookCard(k)));
+}
+
+// The chapters of the book that the figures reach, each with the page its figures come from.
+const CHAPTERS = [[2, 'standards/dmarc/'], [4, 'countries/'], [5, 'standards/pq-kex/'], [7, 'standards/dnssec/'], [8, 'readiness/']];
+
+function viewAbout(k) {
+  const paras = (key) => k.B.ui[key].map((x) => h('p', {}, k.P(x)));
+  const sec = (id, key, ...kids) => h('section', { id, 'aria-labelledby': `${id}-h` }, h('h2', { id: `${id}-h` }, k.t(key)), ...kids);
+  const { project } = k.B;
+  const chapter = ([n, to], i) => h('tr', {},
+    h('th', { scope: 'row' }, h('span', { class: 'ch' }, h('b', {}, k.num(n)), ' ', h('span', {}, k.P(k.B.ui.about_adds_name_h[i])))),
+    h('td', {}, h('a', { href: k.href(to) }, k.P(k.B.ui.about_adds[i]))));
+  const body = [
+    sec('author', 'about_author_h', paras('about_author'),
+      h('p', { class: 'actions' }, h('a', { class: 'textbtn', href: project.author_url, rel: 'author' }, bareUrl(project.author_url)), h('a', { class: 'textbtn', href: project.repo.replace(/\/[^/]+$/, '') }, 'GitHub'))),
+    sec('book', 'about_book_h', paras('about_book')),
+    sec('adds', 'about_adds_h', h('table', { class: 'plain adds' },
+      h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, k.t('about_chapter')), h('th', { scope: 'col' }, k.t('about_adds_col')))),
+      h('tbody', {}, CHAPTERS.map(chapter)))),
+    sec('note', 'foot_note_h', h('p', {}, k.t('foot_note'))),
+  ];
+  return { active: 'about', title: k.t('about_title'), description: k.t('about_intro'), main: [cover(k, { lines: [k.t('about_title')], standfirst: k.t('about_intro') }), h('div', { class: 'text wrap beside' }, h('div', { class: 'body' }, body), bookCard(k))] };
 }
 
 /* ---------- issues ---------- */
@@ -1241,6 +1287,7 @@ export function page(ctx) {
   else if (r.page === 'standard') v = viewStandard(k, r.id);
   else if (r.page === 'check') v = viewCheck(k);
   else if (r.page === 'method') v = viewMethod(k);
+  else if (r.page === 'about') v = viewAbout(k);
   else if (r.page === 'issues') v = viewIssues(k);
   else if (r.page === 'issue') v = viewIssue(k, r.n, r.place);
   else if (r.page === 'film') v = viewFilm(k);

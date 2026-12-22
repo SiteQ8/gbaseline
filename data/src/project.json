@@ -13,7 +13,15 @@
   },
   "author_url": "https://3li.info",
   "about": {
-    "en": "A weekly report on how well internet domains in the six Arabian Gulf states are protected, covering email, DNS and the web. The site publishes results anyone can quote with their open data, and a live check for any domain.",
-    "ar": "تقرير أسبوعي عن حماية نطاقات الإنترنت في دول الخليج العربي الست، يشمل البريد الإلكتروني ونظام أسماء النطاقات والمواقع. ينشر الموقع نتائج يمكن الاستشهاد بها مع بياناتها المفتوحة، ويتيح فحص أي نطاق مباشرة."
+    "en": "A weekly report on how well internet domains in the six Arabian Gulf states are protected, covering email, DNS and the web. The site publishes results anyone can quote with their data files, and a live check for any domain.",
+    "ar": "تقرير أسبوعي عن حماية نطاقات الإنترنت في دول الخليج العربي الست، يشمل البريد الإلكتروني ونظام أسماء النطاقات والمواقع. ينشر الموقع نتائج يمكن الاستشهاد بها مع ملفات بياناتها، ويتيح فحص أي نطاق مباشرة."
+  },
+  "book": {
+    "url": "https://gulfcyber.3li.info/",
+    "cover": "/assets/book.webp",
+    "name": {
+      "en": "The Comprehensive Gulf Reference in Cybersecurity",
+      "ar": "المرجع الخليجي الشامل في الأمن السيبراني"
+    }
   }
 }

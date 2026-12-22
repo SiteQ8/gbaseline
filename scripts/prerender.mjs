@@ -63,8 +63,8 @@ export function readinessDataset(B, D, lang, k) {
     creator: person,
     publisher: person,
     keywords: lang === 'ar'
-      ? ['الثغرات المستغلة', 'مؤشر الجاهزية', 'الخليج العربي', 'CISA KEV', 'انتهاء الدعم', 'بيانات مفتوحة']
-      : ['exploited vulnerabilities', 'readiness', 'Arabian Gulf', 'GCC', 'CISA KEV', 'end of life', 'open data'],
+      ? ['الثغرات المستغلة', 'مؤشر الجاهزية', 'الخليج العربي', 'CISA KEV', 'انتهاء الدعم', 'ملفات بيانات']
+      : ['exploited vulnerabilities', 'readiness', 'Arabian Gulf', 'GCC', 'CISA KEV', 'end of life', 'data files'],
     spatialCoverage: Object.values(B.scope.countries).map((c) => ({ '@type': 'Country', name: tr(c, lang) })),
     temporalCoverage: `${R.history.length ? R.history[0].date : R.date}/..`,
     dateModified: R.date,
@@ -96,8 +96,8 @@ export function dataset(B, D, lang) {
     creator: { '@type': 'Person', name: tr(B.project.author, lang), url: B.project.author_url },
     publisher: { '@type': 'Person', name: tr(B.project.author, lang), url: B.project.author_url },
     keywords: lang === 'ar'
-      ? ['الأمن السيبراني', 'الخليج العربي', 'DMARC', 'DNSSEC', 'HTTPS', 'TLS', 'التشفير المقاوم للحوسبة الكمية', 'بيانات مفتوحة']
-      : ['cybersecurity', 'Arabian Gulf', 'GCC', 'DMARC', 'DNSSEC', 'HTTPS', 'TLS', 'post quantum', 'open data'],
+      ? ['الأمن السيبراني', 'الخليج العربي', 'DMARC', 'DNSSEC', 'HTTPS', 'TLS', 'التشفير المقاوم للحوسبة الكمية', 'ملفات بيانات']
+      : ['cybersecurity', 'Arabian Gulf', 'GCC', 'DMARC', 'DNSSEC', 'HTTPS', 'TLS', 'post quantum', 'data files'],
     spatialCoverage: Object.values(B.scope.countries).map((c) => ({ '@type': 'Country', name: tr(c, lang) })),
     temporalCoverage: `${first}/..`,
     ...(s ? { dateModified: s.date, version: String(s.issue) } : {}),
@@ -134,7 +134,7 @@ export function structured(data, route, lang, v) {
   if (route.page === 'issue') { trail.push([k.t('issue', { n: route.n }), `issues/${route.n}/`]); if (route.place !== 'GCC') trail.push([k.place(route.place), route.rel]); }
   if (route.page === 'readiness') { trail.push([k.t('nav_readiness'), 'readiness/']); if (route.place !== 'GCC') trail.push([k.place(route.place), route.rel]); }
   if (route.page === 'kev') trail.push([k.t('nav_readiness'), 'readiness/'], [route.cve, route.rel]);
-  if (['check', 'method', 'film', 'cis'].includes(route.page)) trail.push([v.title, route.rel]);
+  if (['check', 'method', 'about', 'film', 'cis'].includes(route.page)) trail.push([v.title, route.rel]);
   if (trail.length > 1) out.push({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: trail.map(([label, rel], i) => ({ '@type': 'ListItem', position: i + 1, name: label, item: url(rel) })) });
   if (route.page === 'home') out.push(dataset(B, D, lang));
   if (route.page === 'readiness' && route.place === 'GCC' && D.readiness) out.push(readinessDataset(B, D, lang, k));
@@ -322,6 +322,7 @@ export function llms(data) {
     `- [CIS Controls](${site}/cis/): what can be seen from outside for CIS Controls v8.1 safeguards 9.5, 3.10, 16.2, 2.2, 7.4 and 7.7, for the Gulf and on each state's page; visible evidence, not an assessment`,
     `- [The thirteen standards](${site}/standards/): each with why it matters, how a domain passes and how to fix it`,
     `- [Method and data](${site}/method/)`,
+    `- [About](${site}/about/): the author, and what the figures add to his Arabic book ${tr(B.project.book.name, 'en')} (${B.project.book.url})`,
     `- [Check a domain](${site}/check/)`,
     `- [The launch film](${site}/film/)`,
     '',
@@ -341,7 +342,7 @@ export function llms(data) {
     '## بالعربية',
     `${tr(B.project.about, 'ar')} ${ka.t('foot_note')} ${ka.t('foot_weekly')}`,
     `${ka.t('readiness_intro')}`,
-    `الصفحات: الرئيسية ${site}/، وكل الأعداد ${site}/issues/، ومؤشر الجاهزية ${site}/readiness/، والدول الست ${site}/countries/، والمعايير ${site}/standards/، والمنهجية والبيانات ${site}/method/، وفحص نطاق ${site}/check/، وفيلم الإطلاق ${site}/film/.`,
+    `الصفحات: الرئيسية ${site}/، وكل الأعداد ${site}/issues/، ومؤشر الجاهزية ${site}/readiness/، والدول الست ${site}/countries/، والمعايير ${site}/standards/، والمنهجية والبيانات ${site}/method/، وعن الموقع ${site}/about/، وفحص نطاق ${site}/check/، وفيلم الإطلاق ${site}/film/.`,
     '',
   ].join('\n');
 }
@@ -431,7 +432,7 @@ export function renderSite(data) {
 }
 
 // The folders the printer owns, so pages of states, standards or issues that no longer exist are removed.
-const OWNED = ['en', 'countries', 'readiness', 'cis', 'standards', 'check', 'method', 'film', 'issues'];
+const OWNED = ['en', 'countries', 'readiness', 'cis', 'standards', 'check', 'method', 'about', 'film', 'issues'];
 
 function listOwned(dir) {
   const out = [];

@@ -1,6 +1,6 @@
 # Gulf Cybersecurity Baseline | خط الأساس الخليجي للأمن السيبراني
 
-> A weekly report on how well internet domains in the six Arabian Gulf states are protected, covering email, DNS and the web. The site publishes results anyone can quote with their open data, and a live check for any domain.
+> A weekly report on how well internet domains in the six Arabian Gulf states are protected, covering email, DNS and the web. The site publishes results anyone can quote with their data files, and a live check for any domain.
 
 An independent weekly report on how well internet domains in the six Arabian Gulf states (Kuwait, Saudi Arabia, UAE, Qatar, Bahrain and Oman) are protected in email, DNS and the web, measured under 36 domain suffixes in six sectors against 13 standards. Published every Sunday as totals by state, sector and standard, with open data. A research site by Ali AlEnezi (https://3li.info) that reads public settings only and does not publish domain names. Arabic first, English under /en/.
 Latest: issue 11, week of 2026-12-20, 14,759 live domains measured.
@@ -15,6 +15,7 @@ The readiness index: whenever CISA catalogues an exploited vulnerability in soft
 - [CIS Controls](https://gbaseline.3li.info/cis/): what can be seen from outside for CIS Controls v8.1 safeguards 9.5, 3.10, 16.2, 2.2, 7.4 and 7.7, for the Gulf and on each state's page; visible evidence, not an assessment
 - [The thirteen standards](https://gbaseline.3li.info/standards/): each with why it matters, how a domain passes and how to fix it
 - [Method and data](https://gbaseline.3li.info/method/)
+- [About](https://gbaseline.3li.info/about/): the author, and what the figures add to his Arabic book The Comprehensive Gulf Reference in Cybersecurity (https://gulfcyber.3li.info/)
 - [Check a domain](https://gbaseline.3li.info/check/)
 - [The launch film](https://gbaseline.3li.info/film/)
 
@@ -32,6 +33,6 @@ The readiness index: whenever CISA catalogues an exploited vulnerability in soft
 Every figure on the site has a citation in Arabic and in English with the issue number, the clause number and a link that opens the same figure. Cite the site as Ali AlEnezi (2026). Gulf Cybersecurity Baseline, issue N. https://gbaseline.3li.info/issues/N/
 
 ## بالعربية
-تقرير أسبوعي عن حماية نطاقات الإنترنت في دول الخليج العربي الست، يشمل البريد الإلكتروني ونظام أسماء النطاقات والمواقع. ينشر الموقع نتائج يمكن الاستشهاد بها مع بياناتها المفتوحة، ويتيح فحص أي نطاق مباشرة. هذا موقع بحثي خاص بعلي العنزي، يقرأ الإعدادات العامة للنطاقات دون أي ضرر على مواقعها، ولا يعلن أسماءها. يصدر عدد جديد صباح كل أحد.
+تقرير أسبوعي عن حماية نطاقات الإنترنت في دول الخليج العربي الست، يشمل البريد الإلكتروني ونظام أسماء النطاقات والمواقع. ينشر الموقع نتائج يمكن الاستشهاد بها مع ملفات بياناتها، ويتيح فحص أي نطاق مباشرة. هذا موقع بحثي خاص بعلي العنزي، يقرأ الإعدادات العامة للنطاقات دون أي ضرر على مواقعها، ولا يعلن أسماءها. يصدر عدد جديد صباح كل أحد.
 يبين المؤشر مدى تعرض مواقع الخليج العربي للثغرات التي يستغلها المهاجمون الآن. عندما تضيف وكالة الأمن السيبراني الأمريكية (CISA) ثغرة إلى قائمة الثغرات المستغلة، نقرأ خلال يوم الصفحة الرئيسية لكل نطاق نشط. نحسب بعدها نسبة المواقع التي يظهر فيها إصدار متأثر، ثم نعيد القياس مع كل عدد.
-الصفحات: الرئيسية https://gbaseline.3li.info/، وكل الأعداد https://gbaseline.3li.info/issues/، ومؤشر الجاهزية https://gbaseline.3li.info/readiness/، والدول الست https://gbaseline.3li.info/countries/، والمعايير https://gbaseline.3li.info/standards/، والمنهجية والبيانات https://gbaseline.3li.info/method/، وفحص نطاق https://gbaseline.3li.info/check/، وفيلم الإطلاق https://gbaseline.3li.info/film/.
+الصفحات: الرئيسية https://gbaseline.3li.info/، وكل الأعداد https://gbaseline.3li.info/issues/، ومؤشر الجاهزية https://gbaseline.3li.info/readiness/، والدول الست https://gbaseline.3li.info/countries/، والمعايير https://gbaseline.3li.info/standards/، والمنهجية والبيانات https://gbaseline.3li.info/method/، وعن الموقع https://gbaseline.3li.info/about/، وفحص نطاق https://gbaseline.3li.info/check/، وفيلم الإطلاق https://gbaseline.3li.info/film/.

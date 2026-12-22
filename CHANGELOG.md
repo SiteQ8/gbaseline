@@ -4,6 +4,7 @@ What changes in what is measured and how it is published, newest first. The figu
 
 ## Unreleased
 
+- An About page, linked from the header, with a short version of it on the home page: who runs the site, and what its figures add to the author's Arabic reference book on cybersecurity, chapter by chapter.
 - The Arabic was rewritten from beginning to end by reading it as Arabic. The site calls itself a weekly report on internet domains, a version appears on a site instead of the site announcing it, and the readiness index is مؤشر الجاهزية. Sentences breathe with commas, a figure and its date are no longer two bare numbers side by side, and the gap that showed between و and an English word is gone. The rules are in the tests.
 - The project has a logo: the coast of the six states with Bahrain beside Qatar, and lines at equal distances from it, since the coast is the baseline that distances at sea are measured from. It is in the header, the tab icon, the home screen icon and the share card, and its files are in `docs/brand/`.
 - A tidier site, dark from edge to edge. The pale tile among the photographs of the home page, which looked like a picture that had failed to load, and the pale band behind the live check are gone. Every section has the same parts in the same order, every figure has one link to its standard and one to its citation, and the rows of sector buttons are always full.
