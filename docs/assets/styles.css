@@ -115,6 +115,8 @@ p { text-wrap: pretty; }
 .cover.home h1 { font-size: clamp(2.5rem, 1.2rem + 2.6vw, 3.375rem); }
 .cover.home .line { white-space: nowrap; }
 .cover.home .standfirst { text-wrap: balance; }
+/* wide enough for the first half of the Arabic sentence, so it breaks before في and keeps نطاقات الإنترنت together */
+:lang(ar) .cover.home .standfirst { max-width: 19em; text-wrap: wrap; }
 .cover-photo img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
 .cover-photo figcaption { margin-top: var(--s-2); font-size: var(--small); line-height: 1.7; color: var(--soft); }
 .watermark { position: absolute; inset-inline-end: 0; top: 50%; width: 380px; height: 380px; transform: translateY(-50%); fill: var(--raised); }

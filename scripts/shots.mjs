@@ -41,7 +41,7 @@ const browser = await chromium.launch({
   proxy: proxy ? { server: proxy, bypass: '127.0.0.1,localhost' } : undefined,
 });
 
-// Fonts loaded and every part of the page risen into place: the reveals run even with motion reduced, only faster.
+// Fonts loaded and nothing left moving.
 async function settle(page) {
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(300);
@@ -64,10 +64,10 @@ async function checked(page) {
   await settle(page);
 }
 
-// The lowest line at or above a height that runs through no paragraph, heading or list item, so a shot never ends
+// The lowest line at or above a height that runs through no paragraph, heading, row or button, so a shot never ends
 // halfway through a sentence, or on a heading whose text is left out.
 function cleanCut(height) {
-  const blocks = [...document.querySelectorAll('main :is(p, h1, h2, h3, li, blockquote, table, figcaption, .btn)')]
+  const blocks = [...document.querySelectorAll('main :is(p, h1, h2, h3, li, blockquote, figcaption, button, img, .btn, .places a)')]
     .map((e) => ({ e, box: e.getBoundingClientRect() })).filter(({ box }) => box.height > 0)
     .map(({ e, box }) => ({ top: box.top + scrollY, bottom: box.bottom + scrollY, left: box.left, right: box.right, heading: /^H[23]$/.test(e.tagName) && box.height > 4 }));
   const ends = blocks.filter((x) => x.bottom <= height && !x.heading).map((x) => x.bottom).sort((p, q) => q - p);
@@ -76,7 +76,8 @@ function cleanCut(height) {
     if (blocks.some((x) => x.top < y && x.bottom > y + 1)) continue;
     // A heading in either column needs some of its own text in the shot too.
     if (blocks.some((h) => h.heading && h.bottom <= y && !below(h, y))) continue;
-    const next = Math.min(...blocks.map((x) => x.top).filter((top) => top > y), y + 48);
+    // Rows that touch leave no gap to end in, so the shot takes in only the edge of the next one.
+    const next = Math.min(...blocks.map((x) => x.top).filter((top) => top >= y - 1), y + 48);
     return Math.round(y + Math.max(8, next - y - 8));
   }
   return height;
@@ -122,7 +123,7 @@ try {
     ['readiness-en', local('/en/readiness/'), 960],
     ['check-en', live(`/en/check/?d=${SAMPLE}`), 1360],
   ];
-  // The window stays 900 high whatever the cut, because the masthead is sized by the height of the window.
+  // The window stays 900 high whatever the cut, as most readers have it.
   for (const [name, url, height] of desktop) {
     const { page, done } = await open(url);
     if (name.startsWith('check')) await checked(page);
@@ -133,7 +134,8 @@ try {
   {
     const { page, done } = await open(local('/en/'), { height: 1200 });
     const path = join(media, 'figures-en.jpg');
-    await page.locator('#figures').screenshot({ path, ...JPEG });
+    const box = await page.locator('#figures').boundingBox();
+    await page.screenshot({ path, ...JPEG, fullPage: true, clip: { x: 60, y: box.y, width: 1320, height: box.height } });
     console.log('shots: .github/media/figures-en.jpg');
     await done();
   }
