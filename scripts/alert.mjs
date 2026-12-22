@@ -51,7 +51,7 @@ export function alertText(R, e, project) {
     '',
     `Sources: https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=${e.cve} and https://nvd.nist.gov/vuln/detail/${e.cve}`,
     '',
-    'The figures count only what a site announces about itself, so they are a floor. No domain is named and the states are never ranked. لا يذكر اسم أي نطاق ولا ترتب الدول.',
+    'The figures count only what a site announces about itself, so they are a floor.',
   ].join('\n');
   return { title, body };
 }

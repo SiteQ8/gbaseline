@@ -4,6 +4,8 @@ What changes in what is measured and how it is published, newest first. The figu
 
 ## Unreleased
 
+- One disclaimer at the foot of every page says what the site is, with a link to 3li.info, in place of the same caution repeated from page to page.
+- The page of the six states shows all six on a computer and a tablet. Since 22 October its grid hung past the edge of the screen at those widths, so one column was cut off and half the page stayed empty. The header of the English pages also fits a 360 pixel phone. A browser check now goes over the pages at six widths and fails if anything is cut off by the edge.
 - The weekly issue comes out on Sunday, the first day of the week in Kuwait and the Gulf, instead of Monday. The schedule, the site and the feed all say Sunday.
 - The live check measures the website too: a check server (`src/live.mjs`, served on Vercel by `api/check.mjs`) opens the TLS handshakes a browser cannot, with the weekly scan's own probes and evaluator, so the check page shows HTTPS, the redirect, HSTS, the TLS versions, the post quantum key exchange and security.txt for any domain. Only the name reaches it, in the body of the request; it contacts public addresses only, keeps nothing and limits how often one client can ask. The page draws the email and DNS results first and the website a few seconds later, with one line that says why when the server cannot answer.
 - When the machine running the command line cannot offer ML-KEM (Node.js older than 22.20), the post quantum standard says so instead of a bare could not be measured.

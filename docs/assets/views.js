@@ -268,7 +268,9 @@ function footer(k) {
   return h('footer', { class: 'foot', id: 'foot' },
     h('div', { class: 'foot-top' },
       h('div', { class: 'notes' },
+        h('p', {}, h('b', {}, k.t('foot_note_h'))),
         h('p', {}, k.t('foot_note')),
+        h('p', {}, h('a', { href: k.B.project.author_url, rel: 'author' }, h('bdi', { dir: 'ltr' }, k.B.project.author_url.replace('https://', '')))),
         h('p', {}, k.t('foot_weekly')),
         s ? h('p', {}, h('a', { href: k.href(issueRel(s.issue, 'GCC')) }, k.t('hero_issue', { n: s.issue, date: k.date(s.date) }))) : null),
       h('ul', { class: 'links' },
@@ -331,7 +333,6 @@ function measureSection(k) {
       figRow('li', { 'data-rise': '' }, k.num(CHECKS.length), h('a', { href: k.href('standards/') }, k.t('measure_count')), groups),
       figRow('li', { 'data-rise': '' }, k.num(sfx.length), k.t('measure_suffixes', { states: listed(k, Object.keys(k.B.scope.countries).map((cc) => k.place(cc))), first: sfx[0].suffix, last: sfx[sfx.length - 1].suffix }))),
     h('p', { class: 'lead', 'data-rise': '' }, k.t('measure_outside')),
-    h('p', { class: 'lead', 'data-rise': '' }, k.t('measure_names')),
   ], { aside: h('figure', { class: 'aside-photo', 'data-rise': '' }, img(k, p, 'tile'), h('figcaption', {}, k.P(p.caption))), panel: false, cls: 'measure' });
 }
 

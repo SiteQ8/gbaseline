@@ -301,7 +301,7 @@ export function llms(data) {
     '',
     `> ${tr(B.project.about, 'en')}`,
     '',
-    `An open, independent, weekly measurement of how the public domains of the six Arabian Gulf states (${states}) protect email, DNS and the web, under ${B.scope.suffixes.length} domain suffixes in six sectors, against ${CHECKS.length} standards. Published every Sunday as totals by state, sector and standard. No domain is named next to a result and the states are never ranked. Arabic first, English under /en/.`,
+    `An open, independent, weekly measurement of how the public domains of the six Arabian Gulf states (${states}) protect email, DNS and the web, under ${B.scope.suffixes.length} domain suffixes in six sectors, against ${CHECKS.length} standards. Published every Sunday as totals by state, sector and standard. A research site by Ali AlEnezi (https://3li.info) that reads public settings only and does not publish domain names. Arabic first, English under /en/.`,
     s ? `Latest: issue ${s.issue}, week of ${s.date}, ${k.num(s.inventory.GCC.all.live)} live domains measured.` : '',
     '',
     `The readiness index: whenever CISA catalogues an exploited vulnerability in software a website announces from outside (PHP, Apache, nginx, IIS, WordPress and the like), the first page of every live domain is read within a day and the share announcing an affected version is published, for the Gulf and for each state, with the share of announced software past its support (endoflife.date). Repeated after every issue, so the series shows how fast patches arrive.${R ? ` Latest census: ${R.date}, ${k.num(R.places.GCC.sites)} first pages read, ${R.kev.length} exploited vulnerabilities followed.` : ''}`,

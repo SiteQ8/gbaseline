@@ -236,8 +236,8 @@
     "ar": "الدول الست"
   },
   "countries_intro": {
-    "en": "Each state has a page of its own figures, because this measurement neither ranks the states nor compares them.",
-    "ar": "لكل دولة صفحة تعرض أرقامها وحدها لأن هذا القياس لا يرتب الدول ولا يقارن بينها."
+    "en": "Choose a state to open its figures.",
+    "ar": "اختر الدولة لتفتح أرقامها."
   },
   "countries_note": {
     "en": "Each state's page shows the thirteen standards for its domains in this issue, with the DNSSEC status of each of its suffixes.",
@@ -443,8 +443,8 @@
   },
   "m_publish": [
     {
-      "en": "Each issue publishes totals by country, sector and check, the weekly series and the open data. No domain is named, and no list or ranking of organisations is published, while anyone can check a single domain live.",
-      "ar": "ينشر كل عدد المجاميع حسب الدولة والقطاع والمعيار والسلسلة الأسبوعية والبيانات المفتوحة دون ذكر اسم أي نطاق أو نشر أي قائمة أو ترتيب للجهات بينما يستطيع أي شخص أن يفحص نطاقا واحدا مباشرة."
+      "en": "Each issue publishes totals by country, sector and check, the weekly series and the open data. Anyone can check a single domain live.",
+      "ar": "ينشر كل عدد المجاميع حسب الدولة والقطاع والمعيار والسلسلة الأسبوعية والبيانات المفتوحة ويستطيع أي شخص أن يفحص نطاقا واحدا مباشرة."
     }
   ],
   "m_limits_h": {
@@ -551,9 +551,13 @@
       "ar": "الصور ست لقطات ليلية لمدن الخليج العربي التقطتها طواقم ناسا من محطة الفضاء الدولية لقطة لكل دولة وكلها في الملك العام بينما يرسم خط Alexandria الحروف العربية واللاتينية ويستخدم برخصة SIL للخطوط المفتوحة."
     }
   ],
+  "foot_note_h": {
+    "en": "Disclaimer",
+    "ar": "تنويه"
+  },
   "foot_note": {
-    "en": "An independent open project whose figures describe public configuration only and are not an audit of any organisation.",
-    "ar": "مشروع مستقل مفتوح المصدر تصف أرقامه الإعدادات العامة فقط ولا تعد تدقيقا لأي جهة."
+    "en": "A research site by Ali AlEnezi that reads the public settings of domains without any harm to their websites and does not publish their names.",
+    "ar": "هذا موقع بحثي خاص بعلي العنزي يقرأ الإعدادات العامة للنطاقات دون أي ضرر على مواقعها ولا يعلن أسماءها."
   },
   "foot_author": {
     "en": "Made by {author}",
@@ -747,10 +751,6 @@
     "en": "We read what any visitor sees from outside, touch no server and need no permission.",
     "ar": "نقرأ ما يراه أي زائر من الخارج فلا نلمس أي خادم ولا نحتاج إلى أي صلاحية."
   },
-  "measure_names": {
-    "en": "We name no organisation and rank no state.",
-    "ar": "لا نسمي أي جهة ولا نرتب الدول."
-  },
   "measure_suffixes": {
     "en": "domain suffixes across {states}, from {first} to {last}",
     "ar": "امتدادا للنطاقات في {states} من {first} إلى {last}"
@@ -784,8 +784,8 @@
     "ar": "وصباح كل أحد يصدر العدد."
   },
   "how_4_note": {
-    "en": "Totals only, with no organisation named, and the open data as CSV and JSON with an archive of every issue.",
-    "ar": "مجاميع فقط دون اسم أي جهة مع البيانات المفتوحة بصيغتي CSV وJSON وأرشيف لكل عدد."
+    "en": "Totals by state and sector, and the open data as CSV and JSON with an archive of every issue.",
+    "ar": "مجاميع لكل دولة وقطاع مع البيانات المفتوحة بصيغتي CSV وJSON وأرشيف لكل عدد."
   },
   "field_title": {
     "en": "Type your domain and see where it stands, in seconds.",
@@ -848,8 +848,8 @@
     "ar": "يجتازه {pct} من نطاقات الخليج العربي"
   },
   "method_intro": {
-    "en": "A measurement, not an audit: what is measured, where the names come from, what is published and what is not, and how to cite it.",
-    "ar": "قياس لا تدقيق وهنا ما يقاس ومن أين تأتي الأسماء وما ينشر وما لا ينشر وكيف تستشهد به."
+    "en": "What is measured, where the names come from, what is published and how to cite it.",
+    "ar": "ما يقاس ومن أين تأتي الأسماء وما ينشر وكيف تستشهد به."
   },
   "credit_source": {
     "en": "Source page",
@@ -1143,8 +1143,8 @@
       "en": "The vulnerabilities come from CISA's catalogue of exploited vulnerabilities, the affected version ranges from NVD and the support cycles from endoflife.date, and all three are refreshed with every measurement."
     },
     {
-      "ar": "يقاس بعد كل عدد أسبوعي وخلال يوم من إدراج ثغرة جديدة في برمجية مرئية ولا يذكر اسم أي نطاق ولا ترتب الدول.",
-      "en": "It is measured after every weekly issue and within a day of a new entry for visible software, no domain is named and the states are never ranked."
+      "ar": "يقاس بعد كل عدد أسبوعي وخلال يوم من إدراج ثغرة جديدة في برمجية مرئية.",
+      "en": "It is measured after every weekly issue and within a day of a new entry for visible software."
     },
     {
       "ar": "قد يعلن الموقع إصدارا أقدم من شيفرته حين تنقل توزيعة نظامه الترقيعات إلى الإصدار القديم كما تفعل Red Hat وتوزيعة Debian وقد لا يعلن إلا رقم الإصدار الرئيسي فلا يحسب حينها إلا إذا كانت كل إصداراته مصابة أو كلها سليمة لذلك تقيس النسبة ما يعلنه الموقع لا ما يعمل فيه بالضبط.",
@@ -1208,8 +1208,8 @@
     "en": "of the Arabian Gulf's sites announcing a full {product} version announce an affected one"
   },
   "kev_states_note": {
-    "ar": "ولكل دولة رقمها في صفحتها دون مقارنة بغيرها.",
-    "en": "Each state has its own figure on its own page, never set beside another."
+    "ar": "ولكل دولة رقمها في صفحتها.",
+    "en": "Each state has its own figure on its own page."
   },
   "kev_series_h": {
     "ar": "السلسلة",
@@ -1344,8 +1344,8 @@
     "en": "Method and limits"
   },
   "report_states": {
-    "ar": "لكل دولة أرقامها في صفحتها على الموقع دون مقارنة بغيرها ولا يذكر اسم أي نطاق.",
-    "en": "Each state has its own figures on its own page of the site, never set beside another, and no domain is named."
+    "ar": "لكل دولة أرقامها في صفحتها على الموقع.",
+    "en": "Each state has its own figures on its own page of the site."
   },
   "report_cite_h": {
     "ar": "الاستشهاد",

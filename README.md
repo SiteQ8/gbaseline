@@ -115,8 +115,8 @@
 ### ما ينشره المشروع وما لا ينشره
 
 - ينشر المشروع المجاميع لكل دولة وقطاع وفحص، مع البسط والمقام ومستويات النتائج والسلسلة الأسبوعية.
-- الصفحة الرئيسية تعرض الخليج العربي كله، ولكل دولة صفحة بأرقامها وحدها، فالمشروع لا يرتب الدول ولا يقارن بينها.
-- لا يذكر المشروع اسم أي نطاق ولا ينشر قوائم أو ترتيبا للجهات، ويستطيع أي شخص أن يفحص نطاقا واحدا بنفسه.
+- الصفحة الرئيسية تعرض الخليج العربي كله، ولكل دولة صفحة بأرقامها، ويستطيع أي شخص أن يفحص نطاقا واحدا بنفسه.
+- المشروع بحثي خاص بعلي العنزي، يقرأ الإعدادات العامة للنطاقات دون أي ضرر على مواقعها ولا يعلن أسماءها.
 
 ### الفحص المباشر
 
@@ -142,7 +142,7 @@ npx -y github:SiteQ8/gbaseline check example.com --lang ar
 
 يعيد المشروع القياس بعد كل عدد أسبوعي، فتظهر سرعة وصول التحديثات في سلسلة واحدة، ومعها نسبة البرمجيات التي انتهى دعم إصدارها حسب endoflife.date.
 
-لا يطلب المشروع من أي موقع إلا صفحته الأولى كما يطلبها أي متصفح، ولا يقرأ إلا ما يكتبه الموقع عن نفسه في ترويساته أو في وسم generator، لذلك فالأرقام حد أدنى، ولا يذكر اسم أي نطاق.
+لا يطلب المشروع من أي موقع إلا صفحته الأولى كما يطلبها أي متصفح، ولا يقرأ إلا ما يكتبه الموقع عن نفسه في ترويساته أو في وسم generator، لذلك فالأرقام حد أدنى.
 
 الصفحة على [gbaseline.3li.info/readiness](https://gbaseline.3li.info/readiness/)، ولكل ثغرة صفحة ثابتة فيها نسبة التعرض وسلسلة القياسات والإصدارات المصابة والحل وصيغة الاستشهاد بالعربية والإنجليزية. البيانات في [readiness.json](https://gbaseline.3li.info/data/readiness.json) وخلاصة Atom في `/readiness/feed.xml`، والمصادر كتالوج CISA وقاعدة NVD وموقع endoflife.date.
 
@@ -227,7 +227,7 @@ Whenever CISA adds to its [Known Exploited Vulnerabilities catalogue](https://ww
 
 Each site is asked for its first page once, as any browser would ask, and only what the site writes about itself is read: the `Server`, `X-Powered-By` and `X-AspNet-Version` headers and the `generator` tag in the first 64 kilobytes. The affected version ranges come from [NVD](https://nvd.nist.gov/) and the support cycles from endoflife.date, refreshed with every census; IIS is supported as long as the Windows Server it ships with, so its cycles are Microsoft's lifecycle dates, kept in the engine.
 
-The figures are a floor: a site that announces no version is never counted as affected, a site that announces only its major (Drupal 10, Apache/2.4) is counted only when every version under it is affected or none is, and a version can be older than the code behind it when a distribution backports the fixes. No domain is named and the states are never ranked.
+The figures are a floor: a site that announces no version is never counted as affected, a site that announces only its major (Drupal 10, Apache/2.4) is counted only when every version under it is affected or none is, and a version can be older than the code behind it when a distribution backports the fixes.
 
 - **Pages.** https://gbaseline.3li.info/readiness/, and a page that can be cited for every vulnerability the Gulf can be measured against, such as `/readiness/cve-2024-38475/`, with its exposure, its series census by census, the affected versions, the fix and a citation in Arabic and English.
 - **Report.** A readiness report on A4 sheets (the key figures, the exploited vulnerabilities, the software past its support and what sites announce, the CIS Controls, the method and the citation) is printed with every census at `/readiness/report/` and saved as PDF in both languages by `scripts/report-pdf.mjs`, ready to print or send. A long table carries on to the next sheet rather than being cut at the foot of the page.
@@ -278,7 +278,7 @@ Every weekly issue is also archived as a release named `issue-N`, with its CSV a
 | `gbaseline_methodology` | Method, limits, data quality and how to cite |
 | `gbaseline_check_domain` | A live full check of any domain from your machine |
 
-Every tool is read only, works offline from the published data except the live check, and answers in Arabic or English. No tool lists organisations, and no tool ranks or compares the states: each answer covers the Gulf as a whole or one state at a time, as the site does.
+Every tool is read only, works offline from the published data except the live check, and answers in Arabic or English. Each answer covers the Gulf as a whole or one state at a time, as the site does.
 
 ### Run it yourself
 
