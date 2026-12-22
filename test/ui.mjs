@@ -348,6 +348,26 @@ try {
     const cut = await phone.evaluate(() => [...document.querySelectorAll('table')].filter((t) => t.offsetParent).map((t) => t.getBoundingClientRect()).filter((r) => r.left < -1 || r.right > innerWidth + 1).length);
     assert.equal(cut, 0, `${path || 'home'}: every table fits the width of a phone`);
   }
+  // Nothing sits past the edge of the screen at any width, since the page clips it without a scrollbar to give it away.
+  const wide = await preparePage({ width: 1440, height: 900 });
+  for (const width of [360, 390, 820, 1100, 1440, 1920]) {
+    await wide.setViewportSize({ width, height: 900 });
+    for (const base of ['', 'en/']) for (const path of ['', 'countries/', 'countries/kw/', 'standards/', 'standards/dmarc/', 'method/', 'issues/', 'issues/2/', 'film/', 'readiness/', 'readiness/kw/', 'cis/', 'check/']) {
+      await go(wide, base + path);
+      const out = await wide.evaluate(() => {
+        const W = document.documentElement.clientWidth;
+        const held = (n) => { for (let e = n.parentElement; e && e !== document.body; e = e.parentElement) if (getComputedStyle(e).overflowX !== 'visible') return true; return false; };
+        return [...document.querySelectorAll('.site *:not(.skip)')].filter((n) => { const r = n.getBoundingClientRect(); return r.width && r.height && (r.left < -2 || r.right > W + 2) && !held(n); }).map((n) => `${n.tagName.toLowerCase()}.${n.getAttribute('class') || ''} ${Math.round(n.getBoundingClientRect().left)}-${Math.round(n.getBoundingClientRect().right)}`).slice(0, 4);
+      });
+      assert.deepEqual(out, [], `${base + path || 'home'} at ${width}px: nothing is cut off by the edge of the screen`);
+    }
+  }
+  // The six states share the width evenly and all of them are on the screen.
+  await wide.setViewportSize({ width: 1440, height: 900 });
+  await go(wide, 'countries/');
+  const cards = await wide.evaluate(() => [...document.querySelectorAll('.states > li')].map((n) => n.getBoundingClientRect()).map((r) => ({ l: r.left, r: r.right })));
+  assert.equal(cards.length, 6);
+  assert.ok(Math.max(...cards.map((c) => c.r)) - Math.min(...cards.map((c) => c.l)) > 1200, 'the states fill the page from margin to margin');
   // The whole answer on a phone, the website half included, fits the width.
   await go(phone, 'check/?d=example.com');
   await phone.waitForFunction((n) => document.querySelectorAll('.res li').length === n, CHECKS.length);

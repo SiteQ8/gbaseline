@@ -360,14 +360,14 @@ li.fail .dot { background: none; }
 
 /* the six states */
 .states { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 40px; }
-.states a { display: grid; text-decoration: none; background: var(--navy-2); height: 100%; transition: background-color .2s var(--ease); }
+.states a { display: grid; align-content: start; text-decoration: none; background: var(--navy-2); height: 100%; transition: background-color .2s var(--ease); }
 .states img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .states .who { padding: 14px 16px 2px; font-size: var(--step-lead); font-weight: 600; }
 .states .sfx { padding: 0 16px 16px; font-size: var(--step-small); color: var(--amber-soft); }
 @media (hover: hover) and (pointer: fine) {
   .states a:hover { background: var(--deep); }
 }
-.states-sec { margin-inline-start: calc(-1 * var(--head)); }
+.states-sec { grid-column: 1 / -1; min-width: 0; }
 .states-sec .lead { margin-inline-start: var(--head); max-width: 52ch; }
 .chain { display: grid; gap: 10px; }
 .chain li { display: grid; grid-template-columns: 7.5em 1fr; gap: 16px; align-items: baseline; }
@@ -525,6 +525,12 @@ main .places a[aria-current='page'] { background: var(--amber); color: var(--nav
   .meta .by { margin-top: var(--s-3); }
 }
 
+/* ---------- the narrowest phones: the header still ends inside the screen ---------- */
+@media (max-width: 380px) {
+  .top .mark { padding-inline: 10px; }
+  .top .ends .lang, .top .ends .act { padding-inline: 6px; }
+}
+
 /* ---------- phone: the two edges fold into the one margin ---------- */
 @media (max-width: 760px) {
   :root { --axis: 0px; --head: 0px; --section: 88px; }
@@ -573,7 +579,7 @@ main .places a[aria-current='page'] { background: var(--amber); color: var(--nav
   .side { position: static; padding: 0 0 40px; }
   .toc { grid-template-columns: 1fr; }
   .toc a { min-height: 36px; }
-  .states-sec, .states-sec .lead { margin-inline-start: 0; }
+  .states-sec .lead { margin-inline-start: 0; }
   .states { grid-template-columns: 1fr 1fr; }
   .group-sec .std-list { padding-inline-start: 0; }
   .std-table .bar-c { display: none; }
