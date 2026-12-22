@@ -117,16 +117,13 @@ try {
   // Desktop: the top of each page, cut below the last whole block that fits the height asked for.
   const desktop = [
     ['home-en', local('/en/'), 1000],
-    ['home-ar', local('/'), 1000],
     ['state-en', local('/en/countries/kw/'), 960],
     ['standard-en', local('/en/standards/pq-kex/'), 1180],
     ['readiness-en', local('/en/readiness/'), 960],
-    ['check-en', live(`/en/check/?d=${SAMPLE}`), 1360],
   ];
   // The window stays 900 high whatever the cut, as most readers have it.
   for (const [name, url, height] of desktop) {
     const { page, done } = await open(url);
-    if (name.startsWith('check')) await checked(page);
     const cut = await page.evaluate(cleanCut, height);
     await save(name, page, { fullPage: true, clip: { x: 0, y: 0, width: 1440, height: cut } });
     await done();

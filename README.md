@@ -1,79 +1,40 @@
-<p align="center">
-  <a href="https://gbaseline.3li.info/en/"><img src="docs/og.png" width="820" alt="The logo of the Gulf Cybersecurity Baseline and its title in Arabic, beside the six Arabian Gulf states at night, photographed by NASA from the International Space Station"></a>
-</p>
-
 <h1 align="center">Gulf Cybersecurity Baseline<br>خط الأساس الخليجي للأمن السيبراني</h1>
 
 <p align="center">
-  <b>A weekly report on how well internet domains in the six Arabian Gulf states are protected,</b><br>
-  covering email, DNS and the web, with results anyone can quote, open data, a live check for any domain and an MCP server for AI assistants.
-</p>
-
-<p align="center" dir="rtl">
-  <b>تقرير أسبوعي عن حماية نطاقات الإنترنت في دول الخليج العربي الست</b><br>
-  يشمل البريد الإلكتروني ونظام أسماء النطاقات والمواقع، مع ملفات بيانات للتحميل، وفحص مباشر لأي نطاق، وأدوات للباحثين والمطورين.
+  <a href="https://gbaseline.3li.info/en/check/"><img src="docs/media/flow-en.gif" width="860" alt="The live check in use: souq.example, an invented shop, is typed in, and the page lists what it meets and what it lacks out of thirteen standards, each beside the share of Gulf domains that meet it"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/SiteQ8/gbaseline/actions/workflows/weekly.yml"><img alt="Weekly issue" src="https://img.shields.io/github/actions/workflow/status/SiteQ8/gbaseline/weekly.yml?branch=main&label=weekly%20issue&style=flat-square&labelColor=0f1928"></a>
-  <a href="https://github.com/SiteQ8/gbaseline/actions/workflows/readiness.yml"><img alt="Readiness census" src="https://img.shields.io/github/actions/workflow/status/SiteQ8/gbaseline/readiness.yml?branch=main&label=readiness%20census&style=flat-square&labelColor=0f1928"></a>
-  <a href="https://github.com/SiteQ8/gbaseline/actions/workflows/test.yml"><img alt="Tests" src="https://img.shields.io/github/actions/workflow/status/SiteQ8/gbaseline/test.yml?branch=main&label=tests&style=flat-square&labelColor=0f1928"></a>
-  <a href="https://github.com/SiteQ8/gbaseline/releases"><img alt="Latest issue" src="https://img.shields.io/github/v/release/SiteQ8/gbaseline?sort=date&label=latest&style=flat-square&labelColor=0f1928&color=f3b562"></a>
-  <a href="docs/data/open"><img alt="Open data: CSV and JSON" src="https://img.shields.io/badge/open%20data-CSV%20%C2%B7%20JSON-f3b562?style=flat-square&labelColor=0f1928"></a>
-  <a href="#mcp-server"><img alt="MCP server: eight tools" src="https://img.shields.io/badge/MCP-8%20tools-f3b562?style=flat-square&labelColor=0f1928"></a>
-  <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/github/license/SiteQ8/gbaseline?style=flat-square&labelColor=0f1928&color=f3b562"></a>
+  Type a domain and see which of thirteen standards for email, DNS and websites it meets.<br>
+  Every Sunday the same thirteen are measured across the domains of the six Arabian Gulf states, and the figures come out with their data.
 </p>
 
 <p align="center">
-  <a href="https://gbaseline.3li.info/en/"><b>Site</b></a> ·
   <a href="https://gbaseline.3li.info/en/check/"><b>Check a domain</b></a> ·
-  <a href="https://gbaseline.3li.info/en/issues/"><b>Issues</b></a> ·
+  <a href="https://gbaseline.3li.info/en/"><b>This week's figures</b></a> ·
   <a href="https://gbaseline.3li.info/en/readiness/"><b>Readiness</b></a> ·
-  <a href="https://gbaseline.3li.info/readiness/report/gbaseline-readiness-en.pdf"><b>Report (PDF)</b></a>
+  <a href="https://gbaseline.3li.info/en/issues/"><b>All issues</b></a>
 </p>
 
 <p align="center" dir="rtl">
-  <a href="https://gbaseline.3li.info/"><b>الموقع</b></a> ·
-  <a href="https://gbaseline.3li.info/check/"><b>افحص نطاقك</b></a> ·
-  <a href="https://gbaseline.3li.info/issues/"><b>الأعداد</b></a> ·
-  <a href="https://gbaseline.3li.info/readiness/"><b>الجاهزية</b></a> ·
-  <a href="https://gbaseline.3li.info/readiness/report/gbaseline-readiness-ar.pdf"><b>تقرير الجاهزية (PDF)</b></a>
+  اكتب نطاقك لترى ما يجتازه من 13 معيارا للبريد ونظام أسماء النطاقات والموقع،<br>
+  والمعايير نفسها تقاس كل أحد على نطاقات دول الخليج العربي الست، وتصدر أرقامها مع بياناتها.
 </p>
 
-<table>
-  <tr>
-    <td width="50%" valign="top"><img src=".github/media/home-en.jpg" alt="The home page in English: the title Cybersecurity in the Arabian Gulf beside the six states at night, over the key figures of the issue"></td>
-    <td width="50%" valign="top"><img src=".github/media/home-ar.jpg" alt="الصفحة الرئيسية بالعربية: عنوان الأمن السيبراني في الخليج العربي، وصور الدول الست ليلا، وأبرز أرقام العدد"></td>
-  </tr>
-  <tr>
-    <td><sub><b>Every page in two languages</b>, English under <code>/en/</code> and Arabic at the root</sub></td>
-    <td dir="rtl"><sub><b>كل صفحة بلغتين</b>، العربية في العنوان الرئيسي والإنجليزية تحت <code>/en/</code></sub></td>
-  </tr>
-  <tr>
-    <td valign="top"><img src=".github/media/figures-en.jpg" alt="Six figures to quote for the Arabian Gulf, with sector tabs"></td>
-    <td valign="top"><img src=".github/media/check-en.jpg" alt="The live check page with the result for example.com"></td>
-  </tr>
-  <tr>
-    <td><sub><b>Six figures to quote</b>, each with its count and a citation in both languages</sub></td>
-    <td><sub><b>Check any domain</b>: email and DNS in the browser, the website from the check server</sub></td>
-  </tr>
-  <tr>
-    <td valign="top"><img src=".github/media/state-en.jpg" alt="The page of one state, Kuwait, under a NASA photograph of Kuwait City at night"></td>
-    <td valign="top"><img src=".github/media/standard-en.jpg" alt="The page of the post quantum standard with its share by sector"></td>
-  </tr>
-  <tr>
-    <td><sub><b>A page for each state</b>, its own figures only, never set beside another</sub></td>
-    <td><sub><b>A page for each standard</b>: why it matters, when a domain passes, how to fix it</sub></td>
-  </tr>
-</table>
-
-<p align="center"><img src=".github/media/phones-ar.jpg" width="100%" alt="ثلاث شاشات هاتف بالعربية: الصفحة الرئيسية، ونتيجة الفحص المباشر، وصفحة معيار مقاومة الحوسبة الكمية"></p>
+<p align="center" dir="rtl">
+  <a href="https://gbaseline.3li.info/check/"><b>افحص نطاقك</b></a> ·
+  <a href="https://gbaseline.3li.info/"><b>أرقام هذا الأسبوع</b></a> ·
+  <a href="https://gbaseline.3li.info/readiness/"><b>الجاهزية</b></a> ·
+  <a href="https://gbaseline.3li.info/issues/"><b>كل الأعداد</b></a>
+</p>
 
 ---
 
 <div dir="rtl">
 
 ## بالعربية
+
+<p align="center"><img src=".github/media/phones-ar.jpg" width="100%" alt="ثلاث شاشات هاتف بالعربية: الصفحة الرئيسية، ونتيجة الفحص المباشر، وصفحة معيار مقاومة الحوسبة الكمية"></p>
 
 ### لماذا هذا المشروع
 
@@ -172,6 +133,25 @@ npx -y github:SiteQ8/gbaseline check example.com --lang ar
 ---
 
 ## English
+
+<table>
+  <tr>
+    <td width="50%" valign="top"><img src=".github/media/home-en.jpg" alt="The home page in English: the title Cybersecurity in the Arabian Gulf beside the six states at night, over the key figures of the issue"></td>
+    <td width="50%" valign="top"><img src=".github/media/figures-en.jpg" alt="Six figures to quote for the Arabian Gulf, with sector tabs"></td>
+  </tr>
+  <tr>
+    <td><sub>The figures of the week for the whole Gulf</sub></td>
+    <td><sub>Six figures to quote, each with its count and a citation in both languages</sub></td>
+  </tr>
+  <tr>
+    <td valign="top"><img src=".github/media/state-en.jpg" alt="The page of one state, Kuwait, under a NASA photograph of Kuwait City at night"></td>
+    <td valign="top"><img src=".github/media/standard-en.jpg" alt="The page of the post quantum standard with its share by sector"></td>
+  </tr>
+  <tr>
+    <td><sub>A page for each state with its own figures</sub></td>
+    <td><sub>A page for each standard: why it matters, when a domain passes, how to fix it</sub></td>
+  </tr>
+</table>
 
 ### Why
 
@@ -302,6 +282,11 @@ node bin/cli.mjs watch              # whether the catalogue holds a new exploite
 The weekly workflow in `.github/workflows/weekly.yml` runs by itself every Sunday, the first day of the week in Kuwait and the Gulf, and again whenever the scope or the workflow changes on `main`: it refreshes the inventory, scans it across six runners at once (`scan --shard i/6`), publishes and tests the totals, commits them, archives the issue as a release named `issue-N` with its CSV and JSON attached, and asks Pages to publish it. No step is done by hand.
 
 ### Develop
+
+<a href="https://github.com/SiteQ8/gbaseline/actions/workflows/weekly.yml"><img alt="Weekly issue" src="https://img.shields.io/github/actions/workflow/status/SiteQ8/gbaseline/weekly.yml?branch=main&label=weekly%20issue&style=flat-square&labelColor=0f1928"></a>
+<a href="https://github.com/SiteQ8/gbaseline/actions/workflows/readiness.yml"><img alt="Readiness census" src="https://img.shields.io/github/actions/workflow/status/SiteQ8/gbaseline/readiness.yml?branch=main&label=readiness%20census&style=flat-square&labelColor=0f1928"></a>
+<a href="https://github.com/SiteQ8/gbaseline/actions/workflows/test.yml"><img alt="Tests" src="https://img.shields.io/github/actions/workflow/status/SiteQ8/gbaseline/test.yml?branch=main&label=tests&style=flat-square&labelColor=0f1928"></a>
+<a href="https://github.com/SiteQ8/gbaseline/releases"><img alt="Latest issue" src="https://img.shields.io/github/v/release/SiteQ8/gbaseline?sort=date&label=latest&style=flat-square&labelColor=0f1928&color=f3b562"></a>
 
 Node.js 22.20 or later, so the post quantum probe can offer ML-KEM. Nothing to install for the engine, the site or the tests; Playwright only for the browser checks and the screenshots.
 
