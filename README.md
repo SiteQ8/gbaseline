@@ -1,17 +1,17 @@
 <p align="center">
-  <a href="https://gbaseline.3li.info/en/"><img src="docs/og.png" width="820" alt="Gulf Cybersecurity Baseline: the six Arabian Gulf states at night, photographed by NASA from the International Space Station"></a>
+  <a href="https://gbaseline.3li.info/en/"><img src="docs/og.png" width="820" alt="The logo of the Gulf Cybersecurity Baseline and its title in Arabic, beside the six Arabian Gulf states at night, photographed by NASA from the International Space Station"></a>
 </p>
 
 <h1 align="center">Gulf Cybersecurity Baseline<br>خط الأساس الخليجي للأمن السيبراني</h1>
 
 <p align="center">
-  <b>An open weekly measurement of how well the public domains of the six Arabian Gulf states protect email, DNS and the web,</b><br>
-  published as totals anyone can quote, with a live check for any domain, open data and an MCP server for AI assistants.
+  <b>A weekly report on how well internet domains in the six Arabian Gulf states are protected,</b><br>
+  covering email, DNS and the web, with results anyone can quote, open data, a live check for any domain and an MCP server for AI assistants.
 </p>
 
 <p align="center" dir="rtl">
-  <b>قياس أسبوعي مفتوح لحماية البريد الإلكتروني ونظام أسماء النطاقات والمواقع في النطاقات العامة لدول الخليج العربي الست</b><br>
-  أرقام جاهزة للاستشهاد، وفحص مباشر لأي نطاق، وبيانات مفتوحة، وخادم MCP لمساعدي الذكاء الاصطناعي.
+  <b>تقرير أسبوعي عن حماية نطاقات الإنترنت في دول الخليج العربي الست</b><br>
+  يشمل البريد الإلكتروني ونظام أسماء النطاقات والمواقع، مع بيانات مفتوحة، وفحص مباشر لأي نطاق، وأدوات للباحثين والمطورين.
 </p>
 
 <p align="center">
@@ -29,27 +29,25 @@
   <a href="https://gbaseline.3li.info/en/check/"><b>Check a domain</b></a> ·
   <a href="https://gbaseline.3li.info/en/issues/"><b>Issues</b></a> ·
   <a href="https://gbaseline.3li.info/en/readiness/"><b>Readiness</b></a> ·
-  <a href="https://gbaseline.3li.info/readiness/report/gbaseline-readiness-en.pdf"><b>Report (PDF)</b></a> ·
-  <a href="https://gbaseline.3li.info/en/film/"><b>Launch film</b></a>
+  <a href="https://gbaseline.3li.info/readiness/report/gbaseline-readiness-en.pdf"><b>Report (PDF)</b></a>
 </p>
 
 <p align="center" dir="rtl">
   <a href="https://gbaseline.3li.info/"><b>الموقع</b></a> ·
   <a href="https://gbaseline.3li.info/check/"><b>افحص نطاقك</b></a> ·
   <a href="https://gbaseline.3li.info/issues/"><b>الأعداد</b></a> ·
-  <a href="https://gbaseline.3li.info/readiness/"><b>الاستعدادية</b></a> ·
-  <a href="https://gbaseline.3li.info/readiness/report/gbaseline-readiness-ar.pdf"><b>التقرير PDF</b></a> ·
-  <a href="https://gbaseline.3li.info/film/"><b>فيلم الإطلاق</b></a>
+  <a href="https://gbaseline.3li.info/readiness/"><b>الجاهزية</b></a> ·
+  <a href="https://gbaseline.3li.info/readiness/report/gbaseline-readiness-ar.pdf"><b>تقرير الجاهزية (PDF)</b></a>
 </p>
 
 <table>
   <tr>
-    <td width="50%" valign="top"><img src=".github/media/home-en.jpg" alt="The home page in English: a mosaic of the six states at night over the title Arabian Gulf, measured"></td>
-    <td width="50%" valign="top"><img src=".github/media/home-ar.jpg" alt="الصفحة الرئيسية بالعربية: الخليج العربي على خط الأساس"></td>
+    <td width="50%" valign="top"><img src=".github/media/home-en.jpg" alt="The home page in English: the title Cybersecurity in the Arabian Gulf beside the six states at night, over the key figures of the issue"></td>
+    <td width="50%" valign="top"><img src=".github/media/home-ar.jpg" alt="الصفحة الرئيسية بالعربية: عنوان الأمن السيبراني في الخليج العربي، وصور الدول الست ليلا، وأبرز أرقام العدد"></td>
   </tr>
   <tr>
     <td><sub><b>Every page in two languages</b>, English under <code>/en/</code> and Arabic at the root</sub></td>
-    <td dir="rtl"><sub><b>العربية أولا</b> والإنجليزية تحت <code>/en/</code></sub></td>
+    <td dir="rtl"><sub><b>كل صفحة بلغتين</b>، العربية في العنوان الرئيسي والإنجليزية تحت <code>/en/</code></sub></td>
   </tr>
   <tr>
     <td valign="top"><img src=".github/media/figures-en.jpg" alt="Six figures to quote for the Arabian Gulf, with sector tabs"></td>
@@ -69,7 +67,7 @@
   </tr>
 </table>
 
-<p align="center"><img src=".github/media/phones-ar.jpg" width="100%" alt="ثلاث شاشات هاتف بالعربية: الصفحة الرئيسية والفحص المباشر وصفحة معيار تبادل المفاتيح المقاوم للحوسبة الكمية"></p>
+<p align="center"><img src=".github/media/phones-ar.jpg" width="100%" alt="ثلاث شاشات هاتف بالعربية: الصفحة الرئيسية، ونتيجة الفحص المباشر، وصفحة معيار مقاومة الحوسبة الكمية"></p>
 
 ---
 
@@ -77,56 +75,54 @@
 
 ## بالعربية
 
-### لماذا
+### لماذا هذا المشروع
 
-أغلب الأرقام المتاحة عن الأمن السيبراني في الخليج العربي قديمة أو مغلقة أو تخص دولة واحدة ومعيارا واحدا، لذلك يقيس المشروع كل أسبوع كل نطاق مسجل تحت امتدادات الجهات الحكومية والتعليمية والصحية والشركات والمنظمات غير الربحية والشبكات في الكويت والسعودية والإمارات وقطر والبحرين وعمان.
+أغلب الأرقام المتاحة عن الأمن السيبراني في الخليج العربي قديمة أو غير منشورة، أو تخص دولة واحدة ومعيارا واحدا.
 
-تصدر النتائج في أعداد أسبوعية مرقمة ومؤرخة، فيمكن الاستشهاد بأي نسبة مع العدد الذي صدرت فيه وتاريخه.
+يقيس هذا المشروع كل أسبوع النطاقات المسجلة تحت امتدادات الجهات الحكومية والتعليمية والصحية والشركات والمنظمات غير الربحية والشبكات في دول الخليج العربي الست. تصدر النتائج في أعداد مرقمة ومؤرخة، فيمكن الاستشهاد بأي رقم مع عدده وتاريخه.
 
-### ماذا يقيس
+### المعايير الثلاثة عشر
 
-| المجموعة | الفحص | متى يجتاز |
+| المجموعة | المعيار | شرط الاجتياز |
 |---|---|---|
-| البريد الإلكتروني | الحماية من الانتحال (DMARC) | سياسة عزل أو رفض على كل الرسائل |
-| البريد الإلكتروني | المرسلون المعتمدون (SPF) | سجل واحد بقاعدة رفض صارمة أو مخففة في حدود 10 استعلامات |
-| البريد الإلكتروني | فرض تشفير البريد الوارد (MTA-STS) | سجل وملف سياسة بوضع الإلزام |
-| البريد الإلكتروني | تقارير تشفير البريد (TLS-RPT) | سجل صالح فيه عنوان لاستقبال التقارير |
-| نظام أسماء النطاقات | التوقيع الرقمي (DNSSEC) | تؤكد المحللات التي تتحقق من التوقيع صحة الإجابات |
-| نظام أسماء النطاقات | جهات إصدار الشهادات (CAA) | سجل CAA خاص بالنطاق أو موروث من النطاق الأعلى |
-| المواقع | HTTPS صالح | شهادة سارية من جهة موثوقة ومطابقة للاسم |
-| المواقع | التحويل إلى HTTPS | يحول HTTP إلى HTTPS أو لا يقدم HTTP أصلا |
-| المواقع | إلزام المتصفح (HSTS) | مدة سنة أو أكثر |
-| المواقع | TLS 1.3 | يدعمه الخادم |
-| المواقع | إيقاف TLS 1.0 و1.1 | يرفضهما الخادم |
-| المواقع | تبادل المفاتيح المقاوم للحوسبة الكمية | يقبل الخادم التبادل الهجين X25519MLKEM768 |
-| الإبلاغ عن الثغرات | ملف security.txt | فيه جهة تواصل وتاريخ انتهاء لم يحن بعد |
+| البريد الإلكتروني | سياسة DMARC ملزمة | سياسة العزل أو الرفض على 100% من الرسائل |
+| البريد الإلكتروني | سجل SPF صحيح | سجل واحد ينتهي بقاعدة رفض، ولا يحتاج إلى أكثر من 10 استعلامات |
+| البريد الإلكتروني | سياسة MTA-STS ملزمة | سجل وملف سياسة في وضع الإلزام |
+| البريد الإلكتروني | سجل TLS-RPT منشور | سجل صالح فيه عنوان لاستقبال التقارير |
+| نظام أسماء النطاقات | توقيع DNSSEC صحيح | تؤكد الخوادم التي تتحقق من التوقيع أن الإجابات أصلية |
+| نظام أسماء النطاقات | سجل CAA منشور | سجل خاص بالنطاق أو موروث من نطاق أعلى |
+| المواقع | اتصال HTTPS صالح | شهادة سارية تطابق اسم الموقع وصادرة عن جهة موثوقة |
+| المواقع | إعادة التوجيه إلى HTTPS | يعيد الموقع توجيه طلبات HTTP أو لا يستجيب لها أصلا |
+| المواقع | HSTS لمدة سنة أو أكثر | مدة لا تقل عن سنة |
+| المواقع | دعم TLS 1.3 | يقبل الخادم الاتصال عبره |
+| المواقع | إيقاف TLS 1.0 و1.1 | يرفض الخادم الإصدارين |
+| المواقع | مقاومة الحوسبة الكمية | يقبل الخادم المجموعة الهجينة X25519MLKEM768 |
+| الإبلاغ عن الثغرات | ملف security.txt منشور | فيه جهة التواصل وتاريخ انتهاء لم يحن بعد |
 
 ### الامتدادات المشمولة
 
 | القطاع | الكويت | السعودية | الإمارات | قطر | البحرين | عمان |
 |---|---|---|---|---|---|---|
-| الجهات الحكومية | gov.kw | gov.sa | gov.ae | gov.qa | gov.bh | gov.om |
-| الجامعات والمدارس | edu.kw | edu.sa · sch.sa | ac.ae · sch.ae | edu.qa · sch.qa | edu.bh | edu.om |
-| القطاع الصحي | | med.sa | | | | med.om |
+| الحكومة | gov.kw | gov.sa | gov.ae | gov.qa | gov.bh | gov.om |
+| التعليم | edu.kw | edu.sa · sch.sa | ac.ae · sch.ae | edu.qa · sch.qa | edu.bh | edu.om |
+| الصحة | | med.sa | | | | med.om |
 | الشركات | com.kw | com.sa | co.ae | com.qa | com.bh | com.om · co.om |
-| المنظمات غير الربحية | org.kw | org.sa | org.ae | org.qa | org.bh | org.om |
+| القطاع غير الربحي | org.kw | org.sa | org.ae | org.qa | org.bh | org.om |
 | الشبكات | net.kw | net.sa | net.ae | net.qa | net.bh | net.om |
 
-### ما ينشره المشروع وما لا ينشره
+### ما ننشره
 
-- ينشر المشروع المجاميع لكل دولة وقطاع وفحص، مع البسط والمقام ومستويات النتائج والسلسلة الأسبوعية.
-- الصفحة الرئيسية تعرض الخليج العربي كله، ولكل دولة صفحة بأرقامها، ويستطيع أي شخص أن يفحص نطاقا واحدا بنفسه.
-- المشروع بحثي خاص بعلي العنزي، يقرأ الإعدادات العامة للنطاقات دون أي ضرر على مواقعها ولا يعلن أسماءها.
+- نتائج كل دولة وكل قطاع وكل معيار، مع العدد الذي حسبت منه كل نسبة، ومع نتائج الأسابيع السابقة.
+- صفحة رئيسية للخليج العربي كله، وصفحة لكل دولة بأرقامها.
+- هذا مشروع بحثي خاص بعلي العنزي، يقرأ الإعدادات العامة للنطاقات دون أي ضرر على مواقعها، ولا يعلن أسماءها.
 
 ### الفحص المباشر
 
-يفحص متصفحك البريد ونظام أسماء النطاقات مباشرة عبر محللي Cloudflare وGoogle، ويفحص خادم الفحص في `api/check.mjs` الموقع نفسه بأدوات القياس الأسبوعي: HTTPS والتحويل وHSTS وإصدارات TLS والتبادل الهجين X25519MLKEM768 وملف security.txt.
+يقرأ متصفحك سجلات النطاق من خوادم DNS، ويتصل خادم الفحص بالموقع ليختبر HTTPS وإعادة التوجيه ومدة HSTS وإصدارات TLS وتبادل المفاتيح المقاوم للحوسبة الكمية وملف security.txt.
 
-لا يصل إلى الخادم إلا اسم النطاق داخل الطلب، ولا يتصل إلا بعناوين عامة، ولا يحتفظ بأي شيء، ويعمل على Vercel من هذا المستودع.
+لا يصل إلى خادم الفحص إلا اسم النطاق، ولا يتصل الخادم إلا بعناوين عامة، ولا يحتفظ بأي بيانات. يعمل الخادم على Vercel من هذا المستودع، ومصدره الملف `api/check.mjs`.
 
-مع كل نتيجة يرسل الخادم دليلها: إصدار TLS الذي استخدمه اتصال الموقع، ورد الموقع على مصافحة لا تعرض إلا التبادل الهجين.
-
-أداة سطر الأوامر تجري الفحص كاملا من جهازك:
+يمكنك أيضا إجراء الفحص كاملا من جهازك:
 
 <div dir="ltr">
 
@@ -136,29 +132,27 @@ npx -y github:SiteQ8/gbaseline check example.com --lang ar
 
 </div>
 
-### مؤشر الاستعدادية
+### مؤشر الجاهزية
 
-عندما تضيف CISA إلى كتالوج الثغرات المستغلة ثغرة في برمجية تظهر من خارج الموقع، مثل PHP وApache وnginx وIIS وWordPress، يقرأ المشروع الصفحة الأولى لكل نطاق حي خلال يوم، ثم ينشر نسبة المواقع التي تعلن إصدارا مصابا من بين المواقع التي تعلن إصدارها، للخليج العربي ولكل دولة.
+عندما تضيف وكالة الأمن السيبراني الأمريكية (CISA) ثغرة إلى قائمة الثغرات المستغلة، نقرأ خلال يوم الصفحة الرئيسية لكل نطاق نشط. نحسب بعدها نسبة المواقع التي يظهر فيها إصدار متأثر من بين المواقع التي يظهر إصدارها كاملا، للخليج العربي ولكل دولة. نعيد القياس مع كل عدد، فتظهر سرعة وصول التحديثات إلى المواقع.
 
-يعيد المشروع القياس بعد كل عدد أسبوعي، فتظهر سرعة وصول التحديثات في سلسلة واحدة، ومعها نسبة البرمجيات التي انتهى دعم إصدارها حسب endoflife.date.
+لا نطلب من أي موقع إلا صفحته الرئيسية كما يفعل أي متصفح، ولا نقرأ إلا ما يكتبه الموقع عن نفسه، لذلك تمثل الأرقام حدا أدنى.
 
-لا يطلب المشروع من أي موقع إلا صفحته الأولى كما يطلبها أي متصفح، ولا يقرأ إلا ما يكتبه الموقع عن نفسه في ترويساته أو في وسم generator، لذلك فالأرقام حد أدنى.
+نتائج المؤشر على [gbaseline.3li.info/readiness](https://gbaseline.3li.info/readiness/)، ولكل ثغرة صفحة فيها نسبة التعرض وتطورها والإصدارات المتأثرة والحل وصيغة الاقتباس. البيانات في الملف [readiness.json](https://gbaseline.3li.info/data/readiness.json)، ومصادرها قائمة CISA وقاعدة NVD وموقع endoflife.date.
 
-الصفحة على [gbaseline.3li.info/readiness](https://gbaseline.3li.info/readiness/)، ولكل ثغرة صفحة ثابتة فيها نسبة التعرض وسلسلة القياسات والإصدارات المصابة والحل وصيغة الاستشهاد بالعربية والإنجليزية. البيانات في [readiness.json](https://gbaseline.3li.info/data/readiness.json) وخلاصة Atom في `/readiness/feed.xml`، والمصادر كتالوج CISA وقاعدة NVD وموقع endoflife.date.
+يصدر مع كل قياس تقرير بصيغة PDF جاهز للطباعة والمشاركة، [بالعربية](https://gbaseline.3li.info/readiness/report/gbaseline-readiness-ar.pdf) أو [بالإنجليزية](https://gbaseline.3li.info/readiness/report/gbaseline-readiness-en.pdf).
 
-مع كل قياس يطبع المشروع تقرير الاستعدادية على ورق A4 بالعربية والإنجليزية، فيه الأرقام الرئيسية والثغرات المستغلة والبرمجيات التي انتهى دعمها وضوابط CIS والمنهجية وطريقة الاستشهاد، ويحفظه بصيغة PDF جاهزا للطباعة أو الإرسال.
-
-<p align="center"><img src=".github/media/report.jpg" width="100%" alt="تقرير الاستعدادية: الغلاف بالإنجليزية وورقة الثغرات المستغلة والغلاف بالعربية"></p>
+<p align="center"><img src=".github/media/report.jpg" width="100%" alt="تقرير الجاهزية: الغلاف بالإنجليزية، وصفحة الثغرات المستغلة، والغلاف بالعربية"></p>
 
 ### حدود القياس
 
-- يعمل الفحص الأسبوعي من خوادم GitHub خارج الخليج العربي، فالموقع الذي يحجب الزيارات من الخارج يظهر غير قابل للوصول، ولا يدخل في فحوص المواقع ولا يحسبه المشروع راسبا.
-- لا يقيس المشروع DKIM لأن محدداته لا يمكن حصرها من الخارج.
-- النطاقات المسجلة مباشرة تحت رمز الدولة أو تحت الامتدادات العالمية مثل .com غير مشمولة حتى الآن، أما امتدادات الجهات العسكرية والسفارات والأفراد فمستبعدة عن قصد.
+- يجري القياس من خارج الخليج العربي، لذلك يظهر الموقع الذي يحجب الزيارات الخارجية على أنه غير متاح. نستبعد هذا الموقع من معايير المواقع، ولا نحسبه راسبا.
+- لا نقيس DKIM، لأن محدداته لا يمكن معرفتها من الخارج.
+- لا يشمل القياس بعد النطاقات المسجلة مباشرة تحت رمز الدولة أو تحت الامتدادات العالمية، أما امتدادات الجهات العسكرية والسفارات والأفراد فمستبعدة عن قصد.
 
 ### الاستشهاد بالأرقام
 
-لكل عدد صفحة ثابتة لا تتغير بعد صدوره، وفيها صفحة لكل دولة، مثل [العدد الأول](https://gbaseline.3li.info/issues/1/). لكل رقم صيغة استشهاد بالعربية والإنجليزية ورابط يفتح الرقم كما صدر، وفي صفحة كل عدد مرجعه الكامل ومدخل BibTeX. للاستشهاد بالمشروع كله استخدم ملف CITATION.cff.
+لكل عدد صفحة ثابتة لا تتغير بعد صدوره، مثل [العدد الأول](https://gbaseline.3li.info/issues/1/)، وفيه صفحة لكل دولة. لكل رقم صيغة اقتباس بالعربية والإنجليزية يفتح رابطها الرقم كما صدر، وفي كل عدد مرجع BibTeX جاهز للنسخ. للاستشهاد بالمشروع كله استخدم الملف `CITATION.cff`.
 
 </div>
 
@@ -314,7 +308,7 @@ npm run shots       # the pictures in this README, from the printed site and the
 | `scripts/` | Build, printing the pages, the report PDFs, release notes, alerts, share card, screenshots and the preflight |
 | `bin/`, `mcp/` | The command line and the MCP server |
 | `data/src/` | The sources in both languages: words, checks, scope, CIS mapping, the project's name |
-| `docs/` | The printed site and the published data, served by GitHub Pages |
+| `docs/` | The printed site, the published data and the logo files, served by GitHub Pages |
 | `test/` | Tests, with local TLS servers for the probes and a browser run for the site |
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
@@ -327,11 +321,13 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
 
 ### The site
 
-Each issue is printed like an annual report. Across the top, a mosaic of the six states at night, one NASA photograph from the International Space Station for each; the title hangs on one axis at 42% of the page; the issue is written into a single sentence with its figures; six figures to quote follow, each with its citation in Arabic and English; then a mosaic of what is measured, how an issue is made in four lines that step across the page, and the live check in a field of LED white. One navy field and sodium-lamp amber, the colours of the photographs, and one typeface, Alexandria, for both scripts. The home page shows the Arabian Gulf as a whole; each state, each standard and each issue has a page of its own.
+The site is dark from edge to edge, with amber kept for the figures, the actions and the logo: the colours of the NASA photographs it opens with. The home page shows the Arabian Gulf as a whole: the title and the six states at night, the issue in one sentence, six figures to quote, the readiness index, the thirteen standards, how an issue is made and the live check. Every section has the same parts in the same order, and a figure reads the same way everywhere: the number, what it measures and the count behind it. Each state, each standard and each issue has a page of its own, and one typeface, Alexandria, sets both scripts.
 
-Every page is printed to HTML from the bundle and the published data when an issue comes out (`scripts/prerender.mjs`), in Arabic at the root and in English under `/en/`, with its canonical address, both languages linked and a sitemap of all of them, so every page can be read, linked, indexed and cited without script. The browser adds only the sector tabs, the copy buttons, the live check and the motion.
+The logo is the coast of the six states, with Bahrain as the island beside Qatar, and lines at equal distances from it: in the law of the sea the coast is the baseline that distances are measured from. Its files are in `docs/brand/`, as SVG with the words as outlines, in amber, navy and white.
 
-The launch film, about a minute long in Arabic and in English, is recorded from the site itself and has a page of its own on the site, with captions and the files to download ([العربية](https://gbaseline.3li.info/film/) · [English](https://gbaseline.3li.info/en/film/)). Its narration and its music are generated, and its closing card says so.
+Every page is printed to HTML from the bundle and the published data when an issue comes out (`scripts/prerender.mjs`), in Arabic at the root and in English under `/en/`, with its canonical address, both languages linked and a sitemap of all of them, so every page can be read, linked, indexed and cited without script. The browser adds only the sector tabs, the copy buttons, the live check, and the notice and the tour of a first visit.
+
+A launch film of about a minute, in Arabic and in English, shows the site as it was in its first week, in October 2026. It has a page of its own with captions and the files to download ([العربية](https://gbaseline.3li.info/film/) · [English](https://gbaseline.3li.info/en/film/)). Its narration and its music are generated, and its closing card says so.
 
 ### Citing
 

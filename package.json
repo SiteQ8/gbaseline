@@ -1,7 +1,7 @@
 {
   "name": "gbaseline",
   "version": "0.1.0",
-  "description": "An open weekly measurement of how well the public domains of the six Arabian Gulf states protect email, DNS and the web, with a live check for any domain, open data and an MCP server",
+  "description": "A weekly report on how well internet domains in the six Arabian Gulf states are protected, covering email, DNS and the web, with a live check for any domain, open data and an MCP server",
   "type": "module",
   "bin": {
     "gbaseline": "bin/cli.mjs"

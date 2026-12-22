@@ -56,7 +56,7 @@ function result(obj, markdown, args) {
   return { content: [{ type: 'text', text: args.response_format === 'json' ? JSON.stringify(obj, null, 2) : markdown }], structuredContent: obj };
 }
 function requireSummary(data, lang) {
-  if (!data.summary) throw new ToolError(tr({ en: 'No issue has been published yet: the first weekly scan is still running. check_info, methodology and check_domain work now.', ar: 'لم يصدر أي عدد بعد لأن الفحص الأسبوعي الأول ما زال جاريا بينما تعمل أدوات شرح المعايير والمنهجية وفحص النطاق الآن.' }, lang));
+  if (!data.summary) throw new ToolError(tr({ en: 'No issue has been published yet: the first weekly scan is still running. check_info, methodology and check_domain work now.', ar: 'لم يصدر أي عدد بعد، لأن القياس الأسبوعي الأول ما زال جاريا. الأدوات المتاحة الآن: check_info، methodology، check_domain.' }, lang));
   return data.summary;
 }
 function row(summary, id, place, sector, lang) {
@@ -64,11 +64,11 @@ function row(summary, id, place, sector, lang) {
   const s = share(cell);
   return { check: id, name: tr(bundle.checks[id].short, lang), group: CHECKS.find((c) => c.id === id).group, pass: cell.pass, fail: cell.fail, measured: cell.pass + cell.fail, not_applicable: cell.na, unknown: cell.unknown, share: s === null ? null : Math.round(s * 10) / 10, levels: Object.fromEntries(Object.entries(cell.levels).map(([k, n]) => [k, { count: n, label: levelText(id, k, lang) }])) };
 }
-const pctText = (v, lang) => (v === null ? ui(bundle, 'no_data', lang) : percent(v, lang));
-// Arabic answers never carry Latin commas or colons: parts are joined with a middle dot and counts read "x من y".
-const J = (lang, ...parts) => parts.filter(Boolean).join(lang === 'ar' ? ' · ' : ', ');
+const pctText = (v, lang) => (v === null ? ui(bundle, 'no_data', lang) : percent(v));
+// Parts are joined with the comma of the language, and a count reads "x of y" in its words.
+const J = (lang, ...parts) => parts.filter(Boolean).join(lang === 'ar' ? '، ' : ', ');
 const C = (lang, a, b) => (lang === 'ar' ? `(${a} من ${b})` : `(${a}/${b})`);
-const KV = (lang, k, v) => (lang === 'ar' ? `${k} · ${v}` : `${k}: ${v}`);
+const KV = (k, v) => `${k}: ${v}`;
 
 export function makeHandlers(data) {
   return {
@@ -81,7 +81,7 @@ export function makeHandlers(data) {
       }
       const s = data.summary;
       const g = s.inventory.GCC.all;
-      const vars = { place: ui(bundle, 'in_GCC', lang), sector: ui(bundle, 'of_all', lang) };
+      const vars = { place: ui(bundle, 'in_GCC', lang), sector: ui(bundle, 'of_all', lang), sites: ui(bundle, 'web_all', lang) };
       // The six clauses of the issue, with the sentences the site prints on its citation slips.
       const clauses = CLAUSES.map((cl) => {
         const f = clauseShare(s.checks[cl.id].GCC.all, cl.mode);
@@ -103,7 +103,7 @@ export function makeHandlers(data) {
       const sector = pick(args.sector, SECTORS, 'all');
       const rows = IDS.map((id) => row(s, id, place, sector, lang));
       const out = { issue: s.issue, date: s.date, place, sector, live_domains: s.inventory[place][sector].live, checks: rows };
-      const md = [`# ${J(lang, placeName(place, lang), sectorName(sector, lang), ui(bundle, 'issue', lang, { n: s.issue }))}`, '', ...GROUPS.flatMap((g) => [`## ${tr(bundle.groups[g], lang)}`, ...rows.filter((r) => r.group === g).map((r) => `- ${KV(lang, r.name, pctText(r.share, lang))} ${C(lang, r.pass, r.measured)}`), ''])].join('\n');
+      const md = [`# ${J(lang, placeName(place, lang), sectorName(sector, lang), ui(bundle, 'issue', lang, { n: s.issue }))}`, '', ...GROUPS.flatMap((g) => [`## ${tr(bundle.groups[g], lang)}`, ...rows.filter((r) => r.group === g).map((r) => `- ${KV(r.name, pctText(r.share, lang))} ${C(lang, r.pass, r.measured)}`), ''])].join('\n');
       return result(out, md, args);
     },
     [T('check_info')](args) {
@@ -112,7 +112,7 @@ export function makeHandlers(data) {
       const c = bundle.checks[id];
       const out = { check: id, group: CHECKS.find((x) => x.id === id).group, title: tr(c.title, lang), question: tr(c.question, lang), why: tr(c.why, lang), passes_when: tr(c.pass, lang), fix: c.fix.map((f) => tr(f, lang)), example: c.example || null, standards: c.refs };
       if (data.summary) { const cell = data.summary.checks[id].GCC.all; const v = share(cell); out.gulf = { issue: data.summary.issue, date: data.summary.date, share: v === null ? null : Math.round(v * 10) / 10, pass: cell.pass, measured: cell.pass + cell.fail }; }
-      const gulfLine = out.gulf && out.gulf.share !== null ? ['', `${ui(bundle, 'check_gulf', lang)} · ${pctText(out.gulf.share, lang)} ${C(lang, out.gulf.pass, out.gulf.measured)}`] : [];
+      const gulfLine = out.gulf && out.gulf.share !== null ? ['', `${KV(ui(bundle, 'check_gulf', lang), pctText(out.gulf.share, lang))} ${C(lang, out.gulf.pass, out.gulf.measured)}`] : [];
       const md = [`# ${out.title}`, '', `**${out.question}**`, ...gulfLine, '', out.why, '', `## ${ui(bundle, 'check_pass', lang)}`, out.passes_when, '', `## ${ui(bundle, 'check_fix', lang)}`, ...out.fix.map((f, i) => `${i + 1}. ${f}`), ...(out.example ? ['', '```', out.example, '```'] : []), '', ...c.refs.map((r) => `- [${r.label}](${r.url})`)].join('\n');
       return result(out, md, args);
     },
@@ -124,7 +124,7 @@ export function makeHandlers(data) {
       const sector = pick(args.sector, SECTORS, 'all');
       const series = data.history.map((h, i) => { const [pass, measured] = (((h.c || {})[id] || {})[place] || {})[sector] || [0, 0]; return { issue: i + 1, date: h.date, pass, measured, share: measured ? Math.round((pass / measured) * 1000) / 10 : null }; });
       const out = { check: id, place, sector, series };
-      const md = [`# ${J(lang, tr(bundle.checks[id].short, lang), placeName(place, lang), sectorName(sector, lang))}`, '', ...series.map((p) => `- ${KV(lang, J(lang, ui(bundle, 'issue', lang, { n: p.issue }), p.date), pctText(p.share, lang))} ${C(lang, p.pass, p.measured)}`)].join('\n');
+      const md = [`# ${J(lang, tr(bundle.checks[id].short, lang), placeName(place, lang), sectorName(sector, lang))}`, '', ...series.map((p) => `- ${KV(J(lang, ui(bundle, 'issue', lang, { n: p.issue }), p.date), pctText(p.share, lang))} ${C(lang, p.pass, p.measured)}`)].join('\n');
       return result(out, md, args);
     },
     [T('readiness')](args) {
@@ -146,11 +146,11 @@ export function makeHandlers(data) {
       const md = [
         `# ${J(lang, ui(bundle, 'readiness_title', lang), placeName(place, lang), dateLong(R.date, lang))}`, '', measured, '',
         `## ${ui(bundle, 'kev_h', lang)}`,
-        ...(kev.length ? kev.map((e) => `- ${KV(lang, `${e.product_name} ${e.cve}`, e.share === null ? ui(bundle, 'kev_none_announce', lang) : `${pctText(e.share, lang)} ${C(lang, e.exposed, e.announcing_version)}`)} · ${e.name}`) : [ui(bundle, 'kev_none', lang)]),
+        ...(kev.length ? kev.map((e) => `- ${KV(`${e.product_name} ${e.cve}`, e.share === null ? ui(bundle, 'kev_none_announce', lang) : `${pctText(e.share, lang)} ${C(lang, e.exposed, e.announcing_version)}`)} · ${e.name}`) : [ui(bundle, 'kev_none', lang)]),
         '', `## ${ui(bundle, 'eol_h', lang)}`,
-        ...products.filter((x) => x.share_past_support !== null).map((x) => `- ${KV(lang, x.name, pctText(x.share_past_support, lang))} ${C(lang, x.past_support, x.announcing_version)}`),
+        ...products.filter((x) => x.share_past_support !== null).map((x) => `- ${KV(x.name, pctText(x.share_past_support, lang))} ${C(lang, x.past_support, x.announcing_version)}`),
         '', `## ${ui(bundle, 'announce_h', lang)}`,
-        ...['server', 'version', 'cms', 'front'].map((key) => `- ${KV(lang, ui(bundle, `announce_${key}`, lang), pctText(round1(p.announce[key], p.sites), lang))} ${C(lang, p.announce[key], p.sites)}`),
+        ...['server', 'version', 'cms', 'front'].map((key) => `- ${KV(ui(bundle, `announce_${key}`, lang), pctText(round1(p.announce[key], p.sites), lang))} ${C(lang, p.announce[key], p.sites)}`),
       ].join('\n');
       return result(out, md, args);
     },
@@ -164,15 +164,23 @@ export function makeHandlers(data) {
       const out = { place, issue: s.issue, census: data.readiness ? data.readiness.date : null, note: ui(bundle, 'cis_note', lang), credit: ui(bundle, 'cis_credit', lang), licence: bundle.cis.licence, safeguards, page: site() ? `${site()}${lang === 'ar' ? '' : 'en/'}${place === 'GCC' ? 'cis/' : `countries/${place.toLowerCase()}/#cis`}` : null };
       const md = [
         `# ${J(lang, ui(bundle, 'cis_title', lang), placeName(place, lang))}`, '', out.note, '',
-        ...safeguards.flatMap((g) => [`## CIS ${g.safeguard} · ${g.title} (IG${g.implementation_group})`, ...g.evidence.map((x) => `- ${KV(lang, x.name, x.share === null ? ui(bundle, 'cis_pending', lang) : pctText(x.share, lang))}${x.share === null ? '' : ` ${C(lang, x.meeting, x.of)}`}`), '']),
+        ...safeguards.flatMap((g) => [`## CIS ${g.safeguard} · ${g.title} (IG${g.implementation_group})`, ...g.evidence.map((x) => `- ${KV(x.name, x.share === null ? ui(bundle, 'cis_pending', lang) : pctText(x.share, lang))}${x.share === null ? '' : ` ${C(lang, x.meeting, x.of)}`}`), '']),
         out.credit,
       ].join('\n');
       return result(out, md, args);
     },
     [T('methodology')](args) {
       const lang = pickLang(args);
-      const join = (k) => bundle.ui[k].map((p) => tr(p, lang)).join('\n\n');
-      const sections = ['m_scope', 'm_sources', 'm_how', 'm_publish', 'm_limits', 'm_cite'].map((k) => ({ heading: ui(bundle, `${k}_h`, lang), text: join(k) }));
+      const t = (k) => ui(bundle, k, lang);
+      const all = (k) => bundle.ui[k].map((p) => tr(p, lang));
+      const sections = [
+        ['m_scope_h', all('m_scope').join('\n\n')],
+        ['m_how_h', all('m_steps').map((x, i) => `${i + 1}. ${KV(all('m_steps_h')[i], x)}`).join('\n')],
+        ['m_live_h', t('m_live')],
+        ['m_share_h', `${t('m_share_is')} = ${t('m_share_top')} ÷ ${t('m_share_under')}`],
+        ['m_limits_h', all('m_limits').map((x) => `- ${x}`).join('\n')],
+        ['m_cite_h', all('m_cite').join('\n\n')],
+      ].map(([key, text]) => ({ heading: t(key), text }));
       const out = { sections, suffixes: scope.suffixes, quality: data.summary ? data.summary.quality : null, scanner: data.summary ? data.summary.scanner : null };
       const md = sections.map((s) => `## ${s.heading}\n${s.text}`).join('\n\n');
       return result(out, md, args);
@@ -190,7 +198,7 @@ export function makeHandlers(data) {
       const rows = CHECKS.map((c) => ({ check: c.id, name: tr(bundle.checks[c.id].short, lang), state: results[c.id].state, level: results[c.id].level, label: levelText(c.id, results[c.id].level, lang) }));
       const out = { domain, at: obs.at, dns: obs.dns.state, checks: rows };
       const st = { pass: ui(bundle, 'state_pass', lang), fail: ui(bundle, 'state_fail', lang), na: ui(bundle, 'state_na', lang), unknown: ui(bundle, 'state_unknown', lang) };
-      const md = [`# ${domain}`, '', ...rows.map((r) => `- ${KV(lang, r.name, st[r.state])} (${r.label})`)].join('\n');
+      const md = [`# ${domain}`, '', ...rows.map((r) => `- ${KV(r.name, st[r.state])} (${r.label})`)].join('\n');
       return result(out, md, args);
     },
   };
@@ -215,7 +223,7 @@ export function serve(handlers) {
           protocolVersion: SUPPORTED.includes(asked) ? asked : SUPPORTED[0],
           capabilities: { tools: { listChanged: false } },
           serverInfo: { name: pkg.name, title: `${project.name_en || 'Gulf Cybersecurity Baseline'} MCP server`, version: pkg.version },
-          instructions: 'Read-only tools over a weekly, passive measurement of every public domain under the government, education, health, business, non-profit and network suffixes of Kuwait, Saudi Arabia, the UAE, Qatar, Bahrain and Oman: email impersonation protection, DNSSEC, HTTPS and HSTS, TLS versions, post quantum key exchange and security.txt, plus the readiness index: what the sites announce about their software against the CISA KEV catalogue of exploited vulnerabilities and the support cycles on endoflife.date. Cite the issue number and date, or the census date, with any figure. The figures describe public configuration only and are not an audit of any organisation. No tool lists organisations, and no tool ranks or compares the states: ask for the Gulf as a whole or for one state at a time.',
+          instructions: 'Read-only tools over a weekly, passive measurement of every registrable domain under the government, education, health, business, non-profit and network suffixes of Kuwait, Saudi Arabia, the UAE, Qatar, Bahrain and Oman: email impersonation protection, DNSSEC, HTTPS and HSTS, TLS versions, post quantum key exchange and security.txt, plus the readiness index: what the sites announce about their software against the CISA KEV catalogue of exploited vulnerabilities and the support cycles on endoflife.date. Cite the issue number and date, or the census date, with any figure. The figures describe public configuration only and are not an audit of any organisation. No tool lists organisations, and no tool ranks or compares the states: ask for the Gulf as a whole or for one state at a time.',
         });
         return;
       }

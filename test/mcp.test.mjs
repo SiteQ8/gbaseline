@@ -37,7 +37,7 @@ test('mcp answers a JSON-RPC session over stdio', () => {
   for (const t of byId.get(2).result.tools) assert.equal(t.annotations.readOnlyHint, true, `${t.name} read-only`);
   const info = byId.get(3).result.structuredContent;
   assert.ok(/[\u0600-\u06FF]/.test(info.why) && info.passes_when.includes('X25519MLKEM768'));
-  assert.ok(!/[,;:]/.test(byId.get(3).result.content[0].text.split('```')[0].replace(/https?:\/\/\S+/g, '').replace(/\([^)]*\)/g, '')), 'the Arabic answer has no Latin commas, semicolons or colons');
+  assert.ok(!/[,;]/.test(byId.get(3).result.content[0].text.split('```')[0].replace(/https?:\/\/\S+/g, '').replace(/\([^)]*\)/g, '')), 'the Arabic answer has no Latin commas or semicolons');
   assert.equal(byId.get(4).result.isError, true);
   assert.ok(byId.get(5).result.structuredContent.about);
   assert.equal(byId.get(6).error.code, -32601);

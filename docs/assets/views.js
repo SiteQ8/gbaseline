@@ -1,8 +1,9 @@
 // Every page of the site as a tree (see vnode.js). scripts/prerender.mjs prints each one to HTML when an issue is
 // published, so every page can be read, linked and cited without script; the browser renders only the live check
-// again. The layout is a printed annual: a mosaic of the six states at night across the top, titles hung on one
-// axis, figures set inside sentences, and solid colour pages. No view sets the states side by side or ranks them.
+// again. Every page is built from the same parts: the header, a head with the title, sections with one heading each,
+// and the footer, all on one measure. No view sets the states side by side or ranks them.
 import { h, frag } from './vnode.js';
+import { MARK } from './mark.js';
 import { CHECKS, GROUPS, PASS_LEVELS, NA_LEVELS } from './engine/checks.js';
 import { CLAUSES, clauseShare } from './engine/clauses.js';
 import { PRODUCTS } from './engine/software.js';
@@ -47,7 +48,7 @@ export function kit(ctx) {
   const tl = (key, l, vars) => fill(tr(B.ui[key], l), vars);
   const P = (pair) => tr(pair, lang);
   const num = (n) => number(n, lang);
-  const pct = (v) => (v === null || v === undefined ? t('no_data') : percent(v, lang));
+  const pct = (v) => (v === null || v === undefined ? t('no_data') : percent(v));
   const words = (n, key) => counted(n, B.ui[key], lang);
   const href = (rel, l = lang) => pathOf(l, rel);
   const abs = (rel, l = lang) => `https://${B.project.domain}${pathOf(l, rel)}`;
@@ -69,6 +70,14 @@ function rich(k, key, vars, strong = Object.keys(vars)) {
 }
 
 const ltr = (text) => h('bdi', { dir: 'ltr' }, text);
+
+// A share standing on its own. In an Arabic sentence the percent sign falls to the left of its number, after it in
+// the direction of reading, so a figure outside a sentence is laid out the same way.
+const share = (k, v) => {
+  const text = k.pct(v);
+  if (!text.endsWith('%')) return h('span', {}, text);
+  return k.lang === 'ar' ? h('bdi', { dir: 'rtl' }, ltr(text.slice(0, -1)), '%') : ltr(text);
+};
 
 // One issue's figures, from the full summary when it is the latest and from the weekly series otherwise.
 export function issueOf(D, n) {
@@ -103,126 +112,112 @@ function img(k, p, size, attrs = {}) {
   return h('img', { src: `/img/${v.file}`, width: v.width, height: v.height, alt: attrs.alt ?? k.P(p.alt), loading: attrs.eager ? null : 'lazy', decoding: 'async', fetchpriority: attrs.eager ? 'high' : null, class: attrs.class || null });
 }
 
-/* ---------- the top of every page ---------- */
+/* ---------- the parts every page is built from ---------- */
 
+// The mark is drawn once, in the header, and used again by reference.
+const mark = (cls = 'logo', first = false) => h('svg', { class: cls, viewBox: '0 0 100 100', 'aria-hidden': 'true', focusable: 'false' }, first ? h('path', { id: 'mark', d: MARK }) : h('use', { href: '#mark' }));
+
+// The name in two lines: the last two words of the Arabic and the last word of the English stand under the rest.
 function nameLines(k, lang = k.lang) {
-  const name = lang === 'ar' ? k.B.project.name_ar : k.B.project.name_en;
-  const w = name.split(' ');
+  const w = (lang === 'ar' ? k.B.project.name_ar : k.B.project.name_en).split(' ');
   const cut = lang === 'ar' ? w.length - 2 : w.length - 1;
   return [w.slice(0, cut).join(' '), w.slice(cut).join(' ')];
 }
+const nameTag = (k) => { const [a, b] = nameLines(k); return h('span', { class: 'name' }, h('span', {}, a), ' ', h('span', {}, b)); };
 
 const NAV = [['standards', 'standards/', 'nav_standards'], ['countries', 'countries/', 'nav_countries'], ['readiness', 'readiness/', 'nav_readiness'], ['method', 'method/', 'nav_method']];
 
 function header(k, active) {
-  const [a, b] = nameLines(k);
   return h('header', { class: 'top' },
-    h('div', { class: 'run' },
-      h('a', { class: 'mark', href: k.href('') }, h('span', {}, a), h('span', {}, b)),
-      h('nav', { class: 'tab', 'aria-label': k.t('nav_label') }, h('ul', {}, NAV.map(([id, rel, key]) => h('li', {}, h('a', { href: k.href(rel), 'aria-current': id === active ? 'page' : null }, k.t(key))))))),
-    h('div', { class: 'ends' },
-      h('a', { class: 'lang', href: k.href(k.route.rel || '', k.other), hreflang: k.other, lang: k.other }, k.other === 'en' ? 'English' : 'العربية'),
-      h('a', { class: 'act', href: k.href('check/'), 'aria-current': active === 'check' ? 'page' : null }, k.t('nav_check'))));
+    h('div', { class: 'wrap bar-top' },
+      h('a', { class: 'mark', href: k.href('') }, mark('logo', true), nameTag(k)),
+      h('nav', { class: 'tab', 'aria-label': k.t('nav_label') }, h('ul', {}, NAV.map(([id, rel, key]) => h('li', {}, h('a', { href: k.href(rel), 'aria-current': id === active ? 'page' : null }, k.t(key)))))),
+      h('div', { class: 'ends' },
+        h('a', { class: 'lang', href: k.href(k.route.rel || '', k.other), hreflang: k.other, lang: k.other }, k.other === 'en' ? 'English' : 'العربية'),
+        // A narrow phone shows the one word of the button, and a screen reader hears the whole label on every width.
+        h('a', { class: 'act', href: k.href('check/'), 'aria-label': k.t('nav_check'), 'aria-current': active === 'check' ? 'page' : null }, h('span', { class: 'long' }, k.t('nav_check')), h('span', { class: 'short' }, k.t('domain_button'))))));
 }
 
-// The masthead mosaic: six photographs and four colour tiles butted together. The wide tile moves to the next
-// state with every issue, so no state leads the page every week.
-function mosaic(k, issueN, { linked = true } = {}) {
-  const states = Object.keys(k.B.scope.countries);
-  const start = ((issueN || 1) - 1) % states.length;
-  const order = states.slice(start).concat(states.slice(0, start));
-  const photo = (cc, cls, size) => {
-    const p = pictureOf(k, cc);
-    const pic = img(k, p, size, { eager: true, alt: k.P(p.alt) });
-    return h('div', { class: `cell ph ${cls}` }, linked ? h('a', { href: k.href(`countries/${cc.toLowerCase()}/`), 'aria-label': k.place(cc) }, pic) : pic);
-  };
-  return h('div', { class: 'mosaic' },
-    photo(order[0], 'm-a', 'wide'),
-    photo(order[1], 'm-b', 'tile'),
-    h('div', { class: 'cell tone amber m-t', 'aria-hidden': 'true' }),
-    h('div', { class: 'cell tone navy m-c', 'aria-hidden': 'true' }),
-    photo(order[2], 'm-d', 'tile'),
-    photo(order[3], 'm-e', 'tile'),
-    h('div', { class: 'cell tone led m-f', 'aria-hidden': 'true' }),
-    photo(order[4], 'm-g', 'tile'),
-    photo(order[5], 'm-h', 'tile'),
-    h('div', { class: 'cell tone deep m-i', 'aria-hidden': 'true' }));
+// The six states at night in one even grid, each photograph the way to its state.
+function six(k) {
+  return h('ul', { class: 'six' }, Object.keys(k.B.scope.countries).map((cc) => h('li', {}, h('a', { class: 'shot', href: k.href(`countries/${cc.toLowerCase()}/`) }, img(k, pictureOf(k, cc), 'thumb', { eager: true }), h('span', {}, k.place(cc))))));
 }
 
-// A single photograph across the top, for the page of one state.
-function band(k, cc) {
-  const p = pictureOf(k, cc);
-  return h('figure', { class: 'band' }, img(k, p, 'wide', { eager: true }), h('figcaption', {}, k.P(p.caption)));
+// The head of a page: its title, what it holds and its one action, with a picture beside them on the pages that have
+// one and the mark, tone on tone, on the pages that do not.
+function cover(k, { lines, standfirst = null, action = null, photo = null, side = null, kind = 'page' }) {
+  const p = photo ? pictureOf(k, photo) : null;
+  const beside = side || (p ? h('figure', { class: 'cover-photo' }, img(k, p, 'tile', { eager: true }), h('figcaption', {}, k.P(p.caption))) : null);
+  return h('div', { class: `cover ${kind}${beside ? ' split' : ''}` },
+    h('div', { class: 'wrap' },
+      h('div', { class: 'cover-text' },
+        h('h1', { class: 'title' }, lines.filter(Boolean).map((l, i) => [i ? ' ' : null, h('span', { class: 'line' }, l)])),
+        standfirst ? h('p', { class: 'standfirst' }, standfirst) : null,
+        action),
+      beside || mark('watermark')));
 }
 
-// A strip of the six photographs for the text pages: the same night, smaller.
-function strip(k) {
-  return h('div', { class: 'strip' }, Object.keys(k.B.scope.countries).map((cc) => h('a', { class: 'cell ph', href: k.href(`countries/${cc.toLowerCase()}/`), 'aria-label': k.place(cc) }, img(k, pictureOf(k, cc), 'tile', { eager: true }))));
-}
-
-// The title hung on the axis, in two lines the masthead reveals one after the other.
-function title(lines, cls = '') {
-  return h('h1', { class: `title ${cls}`.trim() }, lines.filter(Boolean).map((l, i) => [i ? ' ' : null, h('span', { class: 'line' }, h('span', {}, l))]));
-}
-
-function cover(k, { lines, standfirst, action, kind = 'home' }) {
-  return h('div', { class: `cover ${kind}` },
-    title(lines),
-    h('div', { class: 'stand' },
-      standfirst ? h('p', { class: 'standfirst' }, standfirst) : null,
-      action || null));
+// Every section has the same parts in the same order: its heading, a line about it, what leads it, the tabs that
+// change it and its body.
+function section(k, id, head, body, { note = null, lead = null, tabs = false, cls = '', tag = 'section', label = null } = {}) {
+  return h(tag, { class: `sec wrap ${cls}`.trim(), id, 'aria-labelledby': label ? null : `${id}-h`, 'aria-label': label },
+    h('div', { class: 'sec-head' },
+      h('h2', { id: `${id}-h` }, head),
+      note ? h('p', { class: 'sec-note' }, note) : null),
+    lead,
+    tabs ? h('div', { class: 'tab-slot', id: `${id}-tabs` }) : null,
+    h('div', { class: 'sec-body' }, body));
 }
 
 /* ---------- figures, citations and sectors ---------- */
 
+// The buttons that copy each quotation of a citation box, shown by site.js where a page can copy.
+function copies(k, langs, extra = null) {
+  return h('p', { class: 'copies' },
+    langs.map((lang) => h('button', { type: 'button', class: 'textbtn', 'data-copy': lang, hidden: true }, k.t(lang === 'ar' ? 'copy_ar' : 'copy_en'))),
+    extra,
+    h('span', { class: 'done', 'aria-live': 'polite', 'data-copied': k.t('copied') }));
+}
+const bothWays = (k) => (k.lang === 'ar' ? ['ar', 'en'] : ['en', 'ar']);
+const quoteBox = (lang, ...kids) => h('blockquote', { lang, dir: lang === 'ar' ? 'rtl' : 'ltr', 'data-quote': lang }, ...kids);
+
 function slip(k, cl, ref) {
   const quote = (lang) => {
-    const vars = { pct: percent(ref.v, lang), sector: k.tl(`of_${ref.sector}`, lang), place: k.tl(`in_${ref.place}`, lang) };
-    const sentence = k.tl(`cite_${cl.id}`, lang, vars);
+    const vars = { pct: percent(ref.v), sector: k.tl(`of_${ref.sector}`, lang), sites: k.tl(`web_${ref.sector}`, lang), place: k.tl(`in_${ref.place}`, lang) };
     const url = k.abs(issueRel(ref.issue, ref.place), lang) + (ref.sector === 'all' ? '' : `?s=${ref.sector}`) + `#${clauseId(cl.n, ref.sector)}`;
     const name = lang === 'ar' ? k.B.project.name_ar : k.B.project.name_en;
     const [before, after = ''] = tr(k.B.ui.cite_source, lang).split('{url}');
     const vars2 = { name, clause: cl.n, issue: ref.issue, date: dateLong(ref.date, lang) };
-    return h('blockquote', { lang, dir: lang === 'ar' ? 'rtl' : 'ltr', 'data-quote': lang },
-      h('p', { class: 'q' }, sentence),
-      h('p', { class: 'src' }, fill(before, vars2), ltr(url), fill(after, vars2)));
+    return quoteBox(lang, h('p', { class: 'q' }, k.tl(`cite_${cl.id}`, lang, vars)), h('p', { class: 'src' }, fill(before, vars2), ltr(url), fill(after, vars2)));
   };
-  const order = k.lang === 'ar' ? ['ar', 'en'] : ['en', 'ar'];
-  return h('div', { class: 'slip' },
-    order.map(quote),
-    h('p', { class: 'copies' },
-      h('button', { type: 'button', class: 'textbtn', 'data-copy': order[0], hidden: true }, k.t(order[0] === 'ar' ? 'copy_ar' : 'copy_en')),
-      h('button', { type: 'button', class: 'textbtn', 'data-copy': order[1], hidden: true }, k.t(order[1] === 'ar' ? 'copy_ar' : 'copy_en')),
-      h('span', { class: 'done', 'aria-live': 'polite', 'data-copied': k.t('copied') })));
+  return h('div', { class: 'slip' }, bothWays(k).map(quote), copies(k, bothWays(k)));
 }
 
 export const clauseId = (n, sector) => (sector === 'all' ? `c${n}` : `c${n}-${sector}`);
 export const issueRel = (n, place) => `issues/${n}/${place === 'GCC' ? '' : `${place.toLowerCase()}/`}`;
 
 // One row for every figure on the site: the figure first on the edge the page reads from, what it measures beside
-// it, and under that the line with its count or its links. The figure is isolated left to right inside a block that
-// keeps the direction of the page, so an Arabic figure stands on the same edge as its words.
+// it, and under that the line with its count or its links.
 function figRow(tag, props, fig, label, detail = null) {
   // The spaces between the parts are not drawn, but a screen reader or a copy reads them, so a count never runs into
   // the figure before it.
   const spaced = (parts) => [parts].flat().filter(Boolean).flatMap((x, i) => (i ? [' ', x] : [x]));
   return h(tag, { ...props, class: `fig-row ${props.class || ''}`.trim() },
-    h('span', { class: 'fig v' }, ltr(fig)), ' ',
+    h('span', { class: 'fig v' }, typeof fig === 'string' ? ltr(fig) : fig), ' ',
     h('span', { class: 'fig-label what' }, label),
     detail ? [' ', h('span', { class: 'fig-detail' }, spaced(detail))] : null);
 }
 
 function clauseList(k, issue, place, sector) {
-  return h('ol', { class: 'clauses' }, CLAUSES.map((cl) => {
+  return h('ol', { class: 'clauses pairs' }, CLAUSES.map((cl) => {
     const f = clauseShare(issue.cell(cl.id, place, sector), cl.mode);
     const id = clauseId(cl.n, sector);
-    if (!f.measured) return h('li', { id, class: 'none', 'data-rise': '' }, figRow('div', { class: 'row' }, k.t('no_data'), k.t(`row_${cl.id}`)));
-    return h('li', { id, 'data-rise': '' },
+    if (!f.measured) return h('li', { id, class: 'none' }, figRow('div', { class: 'row' }, k.t('no_data'), k.t(`row_${cl.id}`)));
+    return h('li', { id },
       h('details', { class: 'cite' },
-        figRow('summary', { class: 'row' }, k.pct(f.v), k.t(`row_${cl.id}`), [
+        figRow('summary', { class: 'row' }, share(k, f.v), h('a', { href: k.href(`standards/${SLUGS[cl.id]}/`) }, k.t(`row_${cl.id}`)), [
           h('span', { class: 'basis' }, k.t('of_count', { pass: k.num(f.count), measured: k.num(f.measured) })),
           h('span', { class: 'cite-w' }, k.t('cite')),
-          h('a', { class: 'std-w', href: k.href(`standards/${SLUGS[cl.id]}/`), title: k.P(k.B.checks[cl.id].short) }, k.t('clause_standard')),
         ]),
         slip(k, cl, { issue: issue.n, date: issue.date, place, sector, v: f.v })));
   }));
@@ -238,57 +233,46 @@ function sectorPanels(k, issue, place, body, slot = null) {
       body(s))));
 }
 
-// Every section of the site has the same two parts: its heading, with a note and the tabs that change it, held on
-// the edge the page reads from; and its body from the axis. A picture that belongs to the section stands under the
-// heading on a wide screen and after the body on a phone. On a phone everything hangs from the one margin.
-function ledger(k, id, head, body, { note = null, tabs = false, after = null, aside = null, panel = true, cls = '', tag = 'section', label = null } = {}) {
-  const classes = ['text-sec', 'ledger', cls, aside ? 'has-aside' : '', panel ? 'panelled' : ''].filter(Boolean).join(' ');
-  return h(tag, { class: classes, id, 'aria-labelledby': label ? null : `${id}-h`, 'aria-label': label },
-    h('div', { class: 'ledger-head' },
-      h('h2', { id: `${id}-h`, class: 'big-h', 'data-rise': '' }, head),
-      note ? h('p', { class: 'ledger-note', 'data-rise': '' }, note) : null,
-      tabs ? h('div', { class: 'tab-slot', id: `${id}-tabs` }) : null,
-      after ? h('p', { class: 'ledger-note', 'data-rise': '' }, after) : null),
-    h('div', { class: 'ledger-body' }, body),
-    aside ? h('div', { class: 'ledger-aside' }, aside) : null);
+const allTable = (k, issue, place) => section(k, 'all', place === 'GCC' ? k.t('all_table_GCC') : k.t('country_table', { place: k.t(`in_${place}`) }),
+  sectorPanels(k, issue, place, (sector) => standardsTable(k, issue, place, sector), 'all-tabs'), { tabs: true, note: k.t('table_how') });
+
+// The places a page can be read for: the Gulf and the six states, the one shown filled.
+function placesNav(k, places, href, current = null, label = k.t('issue_places')) {
+  return h('nav', { class: 'places', 'aria-label': label }, h('ul', {}, places.map((p) => h('li', {}, h('a', { href: href(p), 'aria-current': p === current ? 'page' : null }, k.place(p))))));
 }
 
-const allTable = (k, issue, place) => ledger(k, 'all', place === 'GCC' ? k.t('all_table_GCC') : k.t('country_table', { place: k.t(`in_${place}`) }),
-  sectorPanels(k, issue, place, (sector) => standardsTable(k, issue, place, sector), 'all-tabs'), { tabs: true, after: k.t('table_how') });
+/* ---------- the footer ---------- */
 
-/* ---------- the footer: the repository as the way to reach us ---------- */
-
+// Who runs the site, then the ways on in three short lists, then the licence.
 function footer(k) {
-  const repo = k.B.project.repo;
-  const repoText = repo.replace(/^https:\/\/(www\.)?/, '');
-  const [owner, name] = repoText.replace(/^github\.com\//, '').split('/');
-  const s = k.D.summary;
-  // The same two edges as the page: what the project is on the edge it reads from, where to go next from the axis,
-  // then the address to write to across both, then the imprint.
+  const { repo } = k.B.project;
+  const to = (href, text, attrs = {}) => h('li', {}, h('a', { href, ...attrs }, text));
+  const list = (head, items) => h('div', {}, h('h2', {}, k.t(head)), h('ul', {}, items));
   return h('footer', { class: 'foot', id: 'foot' },
-    h('div', { class: 'foot-top' },
-      h('div', { class: 'notes' },
-        h('p', {}, h('b', {}, k.t('foot_note_h'))),
-        h('p', {}, k.t('foot_note')),
-        h('p', {}, h('a', { href: k.B.project.author_url, rel: 'author' }, h('bdi', { dir: 'ltr' }, k.B.project.author_url.replace('https://', '')))),
-        h('p', {}, k.t('foot_weekly')),
-        s ? h('p', {}, h('a', { href: k.href(issueRel(s.issue, 'GCC')) }, k.t('hero_issue', { n: s.issue, date: k.date(s.date) }))) : null),
-      h('ul', { class: 'links' },
-        h('li', {}, h('a', { href: k.href('issues/') }, k.t('nav_issues'))),
-        h('li', {}, h('a', { href: k.href('readiness/') }, k.t('nav_readiness'))),
-        h('li', {}, h('a', { href: k.href('cis/') }, k.t('cis_title'))),
-        h('li', {}, h('a', { href: k.href('film/') }, k.t('film_title'))),
-        h('li', {}, h('a', { href: `${k.href('method/')}#data` }, k.t('foot_data'))),
-        h('li', {}, h('a', { href: `${k.href('method/')}#cli` }, k.t('foot_tools'))),
-        h('li', {}, h('a', { href: repo }, k.t('foot_code'))),
-        h('li', {}, h('a', { href: `${k.href('')}#tour` }, k.t('tour_name'))),
-        h('li', {}, h('a', { class: 'up', href: '#top' }, k.t('foot_top'))))),
-    h('div', { class: 'reach' },
-      h('p', { class: 'reach-note' }, k.t('foot_contact_note')),
-      h('a', { class: 'reach-line', href: `${repo}/issues`, dir: 'ltr' }, h('span', {}, `github.com/${owner}/`), h('span', {}, name))),
-    h('div', { class: 'meta' },
-      h('p', { class: 'credits' }, k.t('foot_imprint')),
-      h('p', { class: 'by' }, k.t('foot_author', { author: k.P(k.B.project.author) }))));
+    h('div', { class: 'wrap' },
+      h('div', { class: 'foot-top' },
+        h('div', { class: 'notes' },
+          h('a', { class: 'mark', href: k.href('') }, mark(), nameTag(k)),
+          h('p', {}, k.t('foot_note')),
+          h('p', {}, h('a', { href: k.B.project.author_url, rel: 'author' }, ltr(k.B.project.author_url.replace('https://', ''))))),
+        h('div', { class: 'links' },
+          list('foot_site_h', [
+            to(k.href('standards/'), k.t('nav_standards')),
+            to(k.href('countries/'), k.t('nav_countries')),
+            to(k.href('readiness/'), k.t('readiness_title')),
+            to(k.href('cis/'), k.t('cis_title')),
+            to(k.href('issues/'), k.t('nav_issues'))]),
+          list('foot_data_h', [
+            to(k.href('method/'), k.t('method_title')),
+            to(`${k.href('method/')}#data`, k.t('foot_data')),
+            to(`${k.href('method/')}#cli`, k.t('foot_tools')),
+            to(repo, k.t('foot_code'))]),
+          list('foot_more_h', [
+            to(`${k.href('')}#tour`, k.t('tour_name')),
+            to(`${repo}/issues`, k.t('foot_report')),
+            to(k.href('feed.xml'), k.t('foot_feed')),
+            to('#top', k.t('foot_top'), { class: 'up' })]))),
+      h('div', { class: 'meta' }, h('p', {}, k.t('foot_imprint')), h('p', {}, k.t('foot_weekly')))));
 }
 
 /* ---------- the notice of a first visit, and the tour of the home page ---------- */
@@ -297,9 +281,10 @@ function noticeBox(k) {
   const site = k.B.project.author_url;
   return h('dialog', { id: 'notice', class: 'notice', 'aria-labelledby': 'notice-h', 'aria-describedby': 'notice-p' },
     h('div', { class: 'notice-in' },
+      mark(),
       h('h2', { id: 'notice-h' }, k.t('foot_note_h')),
       h('p', { id: 'notice-p' }, k.t('foot_note')),
-      h('p', {}, h('a', { href: site, rel: 'author' }, h('bdi', { dir: 'ltr' }, site.replace('https://', '')))),
+      h('p', {}, h('a', { href: site, rel: 'author' }, ltr(site.replace('https://', '')))),
       h('div', { class: 'notice-go' },
         h('button', { type: 'button', class: 'btn', 'data-enter': '', autofocus: true }, k.t('notice_enter')),
         h('a', { class: 'textbtn', href: `${k.href('')}#tour`, 'data-tour': '' }, k.t('notice_tour')))));
@@ -329,68 +314,58 @@ function tourBox(k) {
 
 /* ---------- home ---------- */
 
+// The issue in one sentence, over the figures it sums up.
 function lede(k, issue, place) {
   const g = (id) => clauseShare(issue.cell(id, place, 'all'), CLAUSES.find((c) => c.id === id).mode);
-  const live = issue.live(place, 'all');
   const vars = {
-    live: k.words(live ?? 0, 'w_live_domain'),
+    live: k.words(issue.live(place, 'all') ?? 0, 'w_live_domain'),
     where: place === 'GCC' ? k.t('where_GCC') : k.t('where_state', { place: k.t(`in_${place}`) }),
     dmarc: k.pct(g('dmarc').v),
     dnssec: k.pct(g('dnssec').v),
   };
-  return h('section', { class: 'lede', 'aria-labelledby': 'lede-h' },
-    h('h2', { id: 'lede-h', class: 'sr' }, k.t('lede_h')),
-    h('p', { class: 'statement', 'data-rise': '' }, rich(k, 'lede', vars, ['live', 'dmarc', 'dnssec'])));
+  return h('div', { class: 'lede' }, h('p', { class: 'statement' }, rich(k, 'lede', vars, ['live', 'dmarc', 'dnssec'])));
 }
 
-// The six figures: the heading, the issue and the sector tabs on the edge the page reads from, the rows from the
-// axis, and the photograph under the heading.
-function clausesSection(k, issue, place, { photo, detail = false } = {}) {
+// The six figures of a place: the issue they belong to, unless the head of the page has named it, the issue in one
+// sentence on the latest pages, the sector tabs, then two columns of rows.
+function clausesSection(k, issue, place, { sentence = false, named = false } = {}) {
   const head = place === 'GCC' ? k.t('clauses_h') : k.t('clauses_state_h', { place: k.t(`in_${place}`) });
-  const aside = photo ? h('figure', { class: 'aside-photo', 'data-rise': '' }, img(k, photo, 'portrait'), h('figcaption', {}, detail ? k.t('photo_detail') : k.P(photo.caption))) : null;
   // Each sector closes with its own count of domains, so the line under the rows always matches them.
   const source = (s) => {
     const live = issue.live(place, s);
-    return live !== null ? h('p', { class: 'source after' }, k.t('source_line', { date: k.date(issue.date), domains: k.words(live, 'w_live_domain') })) : null;
+    return live !== null ? h('p', { class: 'source' }, k.t('source_line', { date: k.date(issue.date), domains: k.words(live, 'w_live_domain') })) : null;
   };
-  return ledger(k, 'figures', head,
+  return section(k, 'figures', head,
     sectorPanels(k, issue, place, (s) => [clauseList(k, issue, place, s), source(s)], 'figures-tabs'),
-    { note: k.t('issue_full', { n: issue.n, date: k.date(issue.date) }), tabs: true, aside, cls: 'figures' });
+    { note: named ? null : k.t('issue_full', { n: issue.n, date: k.date(issue.date) }), lead: sentence ? lede(k, issue, place) : null, tabs: true, cls: 'figures' });
 }
 
-// What we measure, in the same rows as the figures: the thirteen standards with their four groups under them, the
-// suffixes, then the two things the measure never does.
-function measureSection(k) {
-  const s = k.D.summary;
-  const groups = GROUPS.map((g) => h('a', { href: `${k.href('standards/')}#${g}` }, k.P(k.B.groups[g])));
-  const p = pictureOf(k, Object.keys(k.B.scope.countries)[((s ? s.issue : 1) + 2) % 6]);
-  const sfx = k.B.scope.suffixes;
-  return ledger(k, 'measure', k.t('measure_h'), [
-    h('ul', { class: 'facts' },
-      figRow('li', { 'data-rise': '' }, k.num(CHECKS.length), h('a', { href: k.href('standards/') }, k.t('measure_count')), groups),
-      figRow('li', { 'data-rise': '' }, k.num(sfx.length), k.t('measure_suffixes', { states: listed(k, Object.keys(k.B.scope.countries).map((cc) => k.place(cc))), first: sfx[0].suffix, last: sfx[sfx.length - 1].suffix }))),
-    h('p', { class: 'lead', 'data-rise': '' }, k.t('measure_outside')),
-  ], { aside: h('figure', { class: 'aside-photo', 'data-rise': '' }, img(k, p, 'tile'), h('figcaption', {}, k.P(p.caption))), panel: false, cls: 'measure' });
+// The thirteen standards by name, under the four groups they belong to, each name the way to its page.
+function standardsSection(k) {
+  return section(k, 'measure', k.t('standards_title'),
+    h('div', { class: 'groups' }, GROUPS.map((g) => h('div', { class: `group g-${g}` },
+      h('h3', {}, h('a', { href: `${k.href('standards/')}#${g}` }, k.P(k.B.groups[g]))),
+      h('ul', {}, CHECKS.filter((c) => c.group === g).map((c) => h('li', {}, h('a', { href: k.href(`standards/${SLUGS[c.id]}/`) }, k.P(k.B.checks[c.id].short)))))))),
+    { note: k.t('measure_outside') });
 }
 
 // Agreement is shown rounded down, so 99.95 reads as 99.9 and never as a perfect 100.0.
 const agreeShown = (v) => (v === null ? null : Math.floor(v * 10) / 10);
+const agreement = (q) => (q && q.agreement && (q.agreement.same + q.agreement.differ) ? (q.agreement.same / (q.agreement.same + q.agreement.differ)) * 100 : null);
 
-function stairs(k) {
+// A numbered list of steps, each with its name and what happens in it.
+const stepList = (steps) => h('ol', { class: 'stages' }, steps.map(([head, body, id]) => h('li', { id: id || null }, h('h3', {}, head), h('p', {}, body))));
+
+function howWeMeasure(k) {
   const s = k.D.summary;
   const g = s.inventory.GCC.all;
   const q = s.quality || {};
-  const agree = q.agreement && (q.agreement.same + q.agreement.differ) ? (q.agreement.same / (q.agreement.same + q.agreement.differ)) * 100 : null;
-  const steps = [
-    ['how_1', 'how_1_note', { names: k.words(g.discovered, 'w_name') }],
-    ['how_2', 'how_2_note', { queries: k.words(q.queries || 0, 'w_query'), sites: k.words((q.web || {}).measured || 0, 'w_site') }],
-    ['how_3', 'how_3_note', { agree: k.pct(agreeShown(agree)) }],
-    ['how_4', 'how_4_note', {}],
-  ];
-  return h('section', { class: 'stairs', 'aria-labelledby': 'how-1' },
-    h('ol', {}, steps.map(([line, note, vars], i) => h('li', { class: `step s${i + 1}`, 'data-rise': '' },
-      i === 0 ? h('h2', { id: 'how-1', class: 'step-line' }, k.t(line)) : h('p', { class: 'step-line' }, k.t(line)),
-      h('p', { class: 'step-note' }, rich(k, note, vars))))));
+  return section(k, 'how', k.t('how_h'), stepList([
+    [k.t('how_1'), rich(k, 'how_1_note', { names: k.words(g.discovered, 'w_name') })],
+    [k.t('how_2'), rich(k, 'how_2_note', { queries: k.words(q.queries || 0, 'w_query'), sites: k.words((q.web || {}).measured || 0, 'w_site') })],
+    [k.t('how_3'), rich(k, 'how_3_note', { agree: k.pct(agreeShown(agreement(q))) })],
+    [k.t('how_4'), k.t('how_4_note')],
+  ]), { cls: 'across' });
 }
 
 function checkForm(k, { id = 'd', value = '' } = {}) {
@@ -401,96 +376,64 @@ function checkForm(k, { id = 'd', value = '' } = {}) {
 }
 
 function fieldSection(k) {
-  const states = Object.keys(k.B.scope.countries);
-  const n = k.D.summary ? k.D.summary.issue : 1;
-  const three = [3, 4, 5].map((i) => states[(n - 1 + i) % states.length]);
   return h('section', { class: 'field-sec', 'aria-labelledby': 'field-h' },
-    h('div', { class: 'three' }, three.map((cc) => img(k, pictureOf(k, cc), 'tile'))),
-    h('div', { class: 'field-band' },
-      h('h2', { id: 'field-h', class: 'field-say', 'data-rise': '' }, k.t('field_title')),
-      h('div', { class: 'field-form', 'data-rise': '' }, checkForm(k, { id: 'home' }), h('p', { class: 'small' }, k.t('domain_privacy')))));
+    h('div', { class: 'wrap' },
+      h('div', { class: 'field-say' }, h('h2', { id: 'field-h' }, k.t('domain_title')), h('p', {}, k.t('field_title'))),
+      h('div', { class: 'field-form' }, checkForm(k, { id: 'home' }), h('p', { class: 'small soft' }, k.t('domain_privacy')))));
 }
 
 function viewHome(k) {
   const s = k.D.summary;
   const issue = s ? issueOf(k.D, s.issue) : null;
-  const action = h('a', { class: 'btn', href: k.href('check/') }, k.t('hero_action'));
-  const standfirst = s ? k.t('standfirst', { n: s.issue, date: k.date(s.date) }) : k.t('pending_body');
+  const action = h('p', { class: 'actions' },
+    h('a', { class: 'btn', href: k.href('check/') }, k.t('hero_action')),
+    s ? h('a', { class: 'textbtn', href: k.href(issueRel(s.issue, 'GCC')) }, k.t('hero_issue', { n: s.issue, date: k.date(s.date) })) : null);
   const main = [
-    h('div', { class: 'masthead' }, header(k, 'home'), mosaic(k, s ? s.issue : null)),
-    cover(k, { lines: [k.t('title_1'), k.t('title_2')], standfirst, action }),
-    issue ? lede(k, issue, 'GCC') : h('section', { class: 'lede' }, h('h2', {}, k.t('pending_title'))),
-    issue ? clausesSection(k, issue, 'GCC', { photo: pictureOf(k, Object.keys(k.B.scope.countries)[(s.issue + 1) % 6]) }) : null,
+    cover(k, { lines: [k.t('title_1'), k.t('title_2')], standfirst: k.t(s ? 'standfirst' : 'pending_body'), action, side: six(k), kind: 'home' }),
+    issue ? clausesSection(k, issue, 'GCC', { sentence: true, named: true }) : h('section', { class: 'sec wrap' }, h('div', { class: 'sec-head' }, h('h2', {}, k.t('pending_title')))),
     readinessSection(k),
-    measureSection(k),
-    s ? stairs(k) : null,
-    ledger(k, 'watch', k.t('film_title'), [
-      h('div', { class: 'film-box' }, filmVideo(k, k.lang)),
-      h('p', { class: 'after', 'data-rise': '' }, h('a', { href: k.href('film/') }, k.t('film_more'))),
-    ], { note: k.t('film_note'), panel: false, cls: 'watch' }),
+    standardsSection(k),
+    s ? howWeMeasure(k) : null,
     fieldSection(k),
   ];
-  return { title: k.t('title_full'), description: k.P(k.B.project.about), main };
+  return { active: 'home', title: k.t('title_full'), description: k.P(k.B.project.about), main };
 }
 
 /* ---------- the six states ---------- */
 
-function textPage(k, active, { lines, standfirst, action, top, side, span = false, numbers = false }, body) {
-  // The parts of a section rise one after another: its heading, then its text, then what it holds. A part whose own
-  // children already rise one by one is left to them.
-  const rises = (n) => Boolean(n && n.kids && n.kids.some((c) => c && c.props && ('data-rise' in c.props || rises(c))));
-  const mark = (n) => (n && typeof n === 'object' && n.tag && !rises(n) && !('data-still' in n.props) ? { ...n, props: { ...n.props, 'data-rise': '' } } : n);
-  const rise = (n) => (n && n.tag === 'section' ? { ...n, kids: n.kids.map(mark) } : mark(n));
-  return [
-    h('div', { class: 'masthead slim' }, header(k, active), top || strip(k)),
-    cover(k, { lines, standfirst, action, kind: 'page' }),
-    h('div', { class: 'text' }, side ? h('aside', { class: numbers ? 'side numbers' : 'side', 'aria-label': side.label }, side.body) : null, h('div', { class: span ? 'body span' : 'body' }, [body].flat().map(rise))),
-  ];
-}
-
-// The side of a text page: links to the sections of a long page.
-function contents(k, items) {
-  return { label: k.t('contents_label'), body: h('ol', { class: 'toc' }, items.map(([id, label]) => h('li', {}, h('a', { href: `#${id}` }, label)))) };
-}
-
-// Arabic joins with و, and a hair space after it before a Latin word keeps it from reading as a Latin g.
-const AND = ' و';
-
-// A list of things in prose, joined the way the language joins them.
-export function listed(k, parts) {
-  if (k.lang === 'ar') return parts.map((p, i) => (i ? `${AND}${/^[A-Za-z0-9]/.test(p) ? '\u2009' : ''}${p}` : p)).join('');
+// A list of things in prose, joined the way the language joins them. Parts of several words take a comma in Arabic.
+export function listed(k, parts, { commas = false } = {}) {
+  if (k.lang === 'ar') return parts.join(commas ? '، و' : ' و');
   return parts.length > 1 ? `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}` : parts.join('');
 }
 
 function sectorParts(k, inv) {
-  return listed(k, Object.keys(k.B.scope.sectors).filter((s) => inv[s] && inv[s].live).map((s) => k.t(`part_${s}`, { n: k.num(inv[s].live) })));
+  return listed(k, Object.keys(k.B.scope.sectors).filter((s) => inv[s] && inv[s].live).map((s) => k.t(`part_${s}`, { n: k.num(inv[s].live) })), { commas: true });
 }
 
 function viewCountries(k) {
-  const states = Object.keys(k.B.scope.countries);
-  const list = h('ul', { class: 'states' }, states.map((cc) => {
-    const p = pictureOf(k, cc);
-    return h('li', { 'data-rise': '' }, h('a', { href: k.href(`countries/${cc.toLowerCase()}/`) },
-      img(k, p, 'tile'),
-      h('span', { class: 'who' }, k.place(cc)),
-      h('span', { class: 'sfx' }, ltr(k.B.scope.suffixes.filter((x) => x.country === cc).map((x) => x.suffix).join(' · ')))));
-  }));
+  const list = h('ul', { class: 'states' }, Object.keys(k.B.scope.countries).map((cc) => h('li', {}, h('a', { href: k.href(`countries/${cc.toLowerCase()}/`) },
+    img(k, pictureOf(k, cc), 'tile'),
+    h('h2', { class: 'who' }, k.place(cc)),
+    h('ul', { class: 'sfx' }, k.B.scope.suffixes.filter((x) => x.country === cc).map((x) => h('li', {}, ltr(x.suffix))))))));
   const main = [
-    h('div', { class: 'masthead' }, header(k, 'countries'), mosaic(k, k.D.summary ? k.D.summary.issue : null, { linked: true })),
-    cover(k, { lines: [k.t('countries_title')], standfirst: k.t('countries_intro'), kind: 'page' }),
-    h('div', { class: 'text' }, h('section', { class: 'states-sec', 'aria-label': k.t('countries_title') }, h('p', { class: 'lead' }, k.t('countries_note')), list)),
+    cover(k, { lines: [k.t('countries_title')], standfirst: `${k.t('countries_intro')} ${k.t('countries_note')}` }),
+    h('section', { class: 'wrap states-sec', 'aria-label': k.t('countries_title') }, list),
   ];
-  return { title: k.t('countries_title'), description: k.t('countries_intro'), main };
+  return { active: 'countries', title: k.t('countries_title'), description: k.t('countries_note'), main };
 }
 
-function chainList(k, cc) {
-  const s = k.D.summary;
-  return h('ul', { class: 'chain' }, k.B.scope.suffixes.filter((x) => x.country === cc).map((x) => {
-    const on = s ? s.chain[x.suffix] : undefined;
-    return h('li', { class: on === true ? 'on' : on === false ? 'off' : 'unknown' },
-      h('span', { class: 'sfx' }, ltr(x.suffix)),
-      h('span', {}, on === undefined ? k.t('chain_unknown') : k.t(on ? 'chain_on' : 'chain_off', { suffix: x.suffix })));
-  }));
+// The suffixes of one state: the sector each belongs to and whether DNSSEC can reach the domains under it.
+const chainOf = (k, suffix) => { const on = k.D.summary ? k.D.summary.chain[suffix] : undefined; return on === true ? 'pass' : on === false ? 'fail' : 'unknown'; };
+const CHAIN = { pass: 'chain_yes', fail: 'chain_no', unknown: 'chain_unknown' };
+
+function chainTable(k, cc) {
+  return h('table', { class: 'plain chain' },
+    h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, k.t('table_suffix')), h('th', { scope: 'col' }, k.t('sector_label')), h('th', { scope: 'col' }, k.t('table_dnssec')))),
+    h('tbody', {}, k.B.scope.suffixes.filter((x) => x.country === cc).map((x) => {
+      const state = chainOf(k, x.suffix);
+      return h('tr', { class: state }, h('th', { scope: 'row' }, ltr(x.suffix)), h('td', {}, k.P(k.B.scope.sectors[x.sector])), h('td', {}, h('span', { class: 'lv' }, h('span', { class: 'dot', 'aria-hidden': 'true' }), k.t(CHAIN[state]))));
+    })));
 }
 
 // A share drawn as a bar, for the eye only: the figure beside it is what is read and cited.
@@ -504,14 +447,14 @@ function bar(v) {
 // Every standard for one place and sector, in the row of the figures: the share first, the standard beside it with
 // how many passed of how many were measured under its name, and the share drawn as a bar where there is room.
 function standardsTable(k, issue, place, sector) {
-  return h('table', { class: 'std-table', 'data-rise': '' },
+  return h('table', { class: 'std-table' },
     h('thead', {}, h('tr', {}, h('th', { scope: 'col', class: 'n' }, k.t('table_share')), h('th', { scope: 'col' }, k.t('table_check')), h('td', { class: 'bar-c', 'aria-hidden': 'true' }))),
     GROUPS.map((g) => h('tbody', {},
       h('tr', { class: 'group' }, h('th', { colspan: 3, scope: 'colgroup' }, k.P(k.B.groups[g]))),
       CHECKS.filter((c) => c.group === g).map((c) => {
         const [pass, measured] = issue.cell(c.id, place, sector);
         return h('tr', {},
-          h('td', { class: 'n share' }, ltr(measured ? k.pct((pass / measured) * 100) : k.t('no_data'))),
+          h('td', { class: 'n share' }, measured ? share(k, (pass / measured) * 100) : k.t('no_data')),
           h('th', { scope: 'row' }, h('a', { href: k.href(`standards/${SLUGS[c.id]}/`) }, k.P(k.B.checks[c.id].short)),
             measured ? h('span', { class: 'basis' }, k.t('of_count', { pass: k.num(pass), measured: k.num(measured) })) : null),
           h('td', { class: 'bar-c' }, measured ? bar((pass / measured) * 100) : null));
@@ -519,9 +462,9 @@ function standardsTable(k, issue, place, sector) {
 }
 
 function others(k, cc, rel) {
-  return ledger(k, 'others', k.t('others_label'),
-    h('ul', { class: 'others-list' }, Object.keys(k.B.scope.countries).filter((x) => x !== cc).map((x) => h('li', { 'data-rise': '' }, h('a', { class: 'cell', href: k.href(rel(x)) }, img(k, pictureOf(k, x), 'tile'), h('span', {}, k.place(x)))))),
-    { panel: false, cls: 'others', tag: 'nav', label: k.t('others_label') });
+  return section(k, 'others', k.t('others_label'),
+    h('ul', { class: 'six five' }, Object.keys(k.B.scope.countries).filter((x) => x !== cc).map((x) => h('li', {}, h('a', { class: 'shot', href: k.href(rel(x)) }, img(k, pictureOf(k, x), 'thumb'), h('span', {}, k.place(x)))))),
+    { cls: 'others', tag: 'nav', label: k.t('others_label') });
 }
 
 function viewCountry(k, cc) {
@@ -530,37 +473,30 @@ function viewCountry(k, cc) {
   const inv = s ? s.inventory[cc] : null;
   const standfirst = inv ? k.t('country_lede', { domains: k.words(inv.all.live, 'w_live_domain'), parts: sectorParts(k, inv) }) : k.t('pending_body');
   const main = [
-    h('div', { class: 'masthead slim' }, header(k, 'countries'), band(k, cc)),
-    cover(k, { lines: [k.place(cc)], standfirst, kind: 'page' }),
-    issue ? lede(k, issue, cc) : null,
-    issue ? clausesSection(k, issue, cc, { photo: pictureOf(k, cc), detail: true }) : null,
+    cover(k, { lines: [k.place(cc)], standfirst, photo: cc }),
+    issue ? clausesSection(k, issue, cc, { sentence: true }) : null,
     issue ? allTable(k, issue, cc) : null,
-    ledger(k, 'chain', k.t('chain_h'), [
-      h('div', { 'data-rise': '' }, chainList(k, cc)),
-      inv && inv.all.retired ? h('p', { class: 'after', 'data-rise': '' }, k.t('country_retired', { n: k.num(inv.all.retired) })) : null,
-      h('p', { class: 'small soft after', 'data-rise': '' }, k.t('countries_intro')),
+    section(k, 'chain', k.t('chain_h'), [
+      chainTable(k, cc),
+      inv && inv.all.retired ? h('p', { class: 'source' }, k.t('country_retired', { n: k.num(inv.all.retired) })) : null,
     ], { note: k.t('chain_note') }),
     issue ? cisSection(k, cc) : null,
     others(k, cc, (x) => `countries/${x.toLowerCase()}/`),
   ];
-  return { title: k.place(cc), description: standfirst, main };
+  return { active: 'countries', title: k.place(cc), description: standfirst, main };
 }
 
 /* ---------- the thirteen standards ---------- */
 
 function viewStandards(k) {
   const s = k.D.summary;
-  const body = GROUPS.map((g) => h('section', { class: 'group-sec', id: g, 'aria-labelledby': `g-${g}` },
-    h('h2', { id: `g-${g}`, class: 'group-h', 'data-rise': '' }, k.P(k.B.groups[g])),
-    h('ul', { class: 'std-list' }, CHECKS.filter((c) => c.group === g).map((c) => {
+  const groups = GROUPS.map((g) => section(k, g, k.P(k.B.groups[g]),
+    h('ul', { class: 'std-list pairs' }, CHECKS.filter((c) => c.group === g).map((c) => {
       const cell = s ? s.checks[c.id].GCC.all : null;
       const m = cell ? cell.pass + cell.fail : 0;
-      return h('li', { 'data-rise': '' }, figRow('a', { href: k.href(`standards/${SLUGS[c.id]}/`) },
-        s ? (m ? k.pct((cell.pass / m) * 100) : k.t('no_data')) : '',
-        k.P(k.B.checks[c.id].title),
-        k.P(k.B.checks[c.id].question)));
+      return h('li', {}, figRow('a', { href: k.href(`standards/${SLUGS[c.id]}/`) }, s ? (m ? share(k, (cell.pass / m) * 100) : k.t('no_data')) : '', k.P(k.B.checks[c.id].title), k.P(k.B.checks[c.id].question)));
     }))));
-  return { title: k.t('standards_title'), description: k.t('standards_intro'), main: textPage(k, 'standards', { lines: [k.t('standards_title')], standfirst: k.t('standards_intro'), span: true }, body) };
+  return { active: 'standards', title: k.t('standards_title'), description: k.t('standards_intro'), main: [cover(k, { lines: [k.t('standards_title')], standfirst: k.t('standards_intro') }), groups] };
 }
 
 function markOf(id, level, B) {
@@ -568,6 +504,8 @@ function markOf(id, level, B) {
 }
 const levelText = (k, id, level) => k.P((k.B.checks[id].levels || {})[level] || k.B.common_levels[level] || { en: level, ar: level });
 
+// One standard: what it is and how to apply it, with the Gulf's result beside it, the whole first, then by sector and
+// by what was found.
 function viewStandard(k, id) {
   const c = k.B.checks[id];
   const s = k.D.summary;
@@ -576,36 +514,30 @@ function viewStandard(k, id) {
   const v = m ? (cell.pass / m) * 100 : null;
   const levels = cell ? Object.entries(cell.levels || {}).sort((a, b) => b[1] - a[1]) : [];
   const found = levels.reduce((a, [, n]) => a + n, 0);
-  const sectors = s ? ['all', ...Object.keys(k.B.scope.sectors).filter((x) => s.checks[id].GCC[x] && (s.checks[id].GCC[x].pass + s.checks[id].GCC[x].fail))] : [];
-  const side = s ? {
-    label: k.t('check_gulf'),
-    body: [
-      h('p', { class: 'side-n' }, v === null ? '' : ltr((Math.round(v * 10) / 10).toFixed(1))),
-      h('p', { class: 'side-cap' }, v === null ? k.t('no_data_sentence') : k.t('check_gulf_line')),
-      v === null ? null : h('p', { class: 'small soft' }, k.t('basis', { count: k.num(cell.pass), domains: k.words(m, 'w_domain') })),
-      sectors.length > 1 ? h('ul', { class: 'side-sectors' }, sectors.filter((x) => x !== 'all').map((x) => {
-        const cx = s.checks[id].GCC[x];
-        return figRow('li', {}, k.pct((cx.pass / (cx.pass + cx.fail)) * 100), k.sectorName(x));
-      })) : null,
-      levels.length ? h('section', { class: 'found-sec', 'aria-labelledby': 'found-h' }, h('h2', { id: 'found-h' }, k.t('check_found')),
-        h('table', { class: 'found', 'data-rise': '' }, h('tbody', {}, levels.map(([lvl, n]) => h('tr', { class: markOf(id, lvl, k.B) },
-          h('td', { class: 'n' }, ltr(k.num(n))),
-          h('th', { scope: 'row' }, h('span', { class: 'lv' }, h('span', { class: 'dot', 'aria-hidden': 'true' }), levelText(k, id, lvl))),
-          h('td', { class: 'bar-c' }, bar((n / found) * 100))))))) : null,
-      h('p', { class: 'small soft source' }, h('a', { href: k.href(issueRel(s.issue, 'GCC')) }, k.t('issue_full', { n: s.issue, date: k.date(s.date) }))),
-    ],
-  } : null;
-  const body = [
-    h('p', { class: 'lead question' }, k.P(c.question)),
-    h('section', { 'aria-labelledby': 'why-h' }, h('h2', { id: 'why-h' }, k.t('check_why')), h('p', {}, k.P(c.why))),
-    h('section', { 'aria-labelledby': 'pass-h' }, h('h2', { id: 'pass-h' }, k.t('check_pass')), h('p', {}, k.P(c.pass))),
-    h('section', { 'aria-labelledby': 'fix-h' }, h('h2', { id: 'fix-h' }, k.t('check_fix')), h('ol', { class: 'steps' }, c.fix.map((f) => h('li', {}, k.P(f))))),
-    c.example ? h('section', { 'aria-labelledby': 'ex-h' }, h('h2', { id: 'ex-h' }, k.t('check_example')), h('pre', { dir: 'ltr' }, h('code', {}, c.example))) : null,
-    h('section', { 'aria-labelledby': 'refs-h' }, h('h2', { id: 'refs-h' }, k.t('check_refs')), h('ul', { class: 'refs' }, c.refs.map((r) => h('li', {}, h('a', { href: r.url, rel: 'noopener' }, r.label))))),
-    h('p', { class: 'back' }, h('a', { href: k.href('standards/') }, k.t('standards_back'))),
-  ];
+  const sectors = s ? Object.keys(k.B.scope.sectors).filter((x) => s.checks[id].GCC[x] && (s.checks[id].GCC[x].pass + s.checks[id].GCC[x].fail)) : [];
+  const side = s ? h('aside', { class: 'side', 'aria-labelledby': 'gulf-h' },
+    h('h2', { id: 'gulf-h' }, k.t('check_gulf')),
+    h('p', { class: 'side-n' }, v === null ? k.t('no_data') : share(k, v)),
+    h('p', { class: 'side-cap' }, v === null ? k.t('no_data_sentence') : k.t('check_gulf_line')),
+    v === null ? null : h('p', { class: 'small soft' }, k.t('basis', { count: k.num(cell.pass), domains: k.words(m, 'w_domain') })),
+    sectors.length ? h('ul', { class: 'side-sectors' }, sectors.map((x) => { const cx = s.checks[id].GCC[x]; return figRow('li', {}, share(k, (cx.pass / (cx.pass + cx.fail)) * 100), k.sectorName(x)); })) : null,
+    levels.length ? [
+      h('h3', {}, k.t('check_found')),
+      h('table', { class: 'found' }, h('tbody', {}, levels.map(([lvl, n]) => h('tr', { class: markOf(id, lvl, k.B) },
+        h('th', { scope: 'row' }, h('span', { class: 'lv' }, h('span', { class: 'dot', 'aria-hidden': 'true' }), levelText(k, id, lvl)), bar((n / found) * 100)),
+        h('td', { class: 'n' }, ltr(k.num(n)))))))] : null,
+    h('p', { class: 'small soft' }, h('a', { href: k.href(issueRel(s.issue, 'GCC')) }, k.t('issue_full', { n: s.issue, date: k.date(s.date) })))) : null;
+  const part = (key, name, ...kids) => h('section', { 'aria-labelledby': `${name}-h` }, h('h2', { id: `${name}-h` }, k.t(key)), ...kids);
+  const body = h('div', { class: 'body' },
+    h('p', { class: 'question' }, k.P(c.question)),
+    part('check_why', 'why', h('p', {}, k.P(c.why))),
+    part('check_pass', 'pass', h('p', {}, k.P(c.pass))),
+    part('check_fix', 'fix', h('ol', { class: 'steps' }, c.fix.map((f) => h('li', {}, k.P(f))))),
+    c.example ? part('check_example', 'ex', h('pre', { dir: 'ltr' }, h('code', {}, c.example))) : null,
+    part('check_refs', 'refs', h('ul', { class: 'refs' }, c.refs.map((r) => h('li', {}, h('a', { href: r.url, rel: 'noopener' }, ltr(r.label)))))));
+  const back = h('p', { class: 'back' }, h('a', { href: k.href('standards/') }, k.t('standards_back')));
   const t = k.P(c.title);
-  return { title: t, description: k.P(c.question), main: textPage(k, 'standards', { lines: [k.P(c.short)], standfirst: t, side, numbers: true }, body) };
+  return { active: 'standards', title: t, description: k.P(c.question), main: [cover(k, { lines: [k.P(c.short)], standfirst: t === k.P(c.short) ? null : t }), h('div', { class: 'text wrap beside' }, body, side, back)] };
 }
 
 /* ---------- the live check ---------- */
@@ -613,15 +545,16 @@ function viewStandard(k, id) {
 // The check page: the form, a status line and an empty result that site.js fills in. The command line and the MCP
 // server are documented on the method page.
 function viewCheck(k) {
-  const body = [
-    h('section', { class: 'live', 'aria-labelledby': 'live-h' },
+  const main = [
+    cover(k, { lines: [k.t('domain_title')], standfirst: k.t('domain_intro') }),
+    h('section', { class: 'live wrap', 'aria-labelledby': 'live-h' },
       h('h2', { id: 'live-h', class: 'sr' }, k.t('domain_title')),
       checkForm(k, { id: 'check' }),
+      h('p', { class: 'small soft' }, k.t('domain_privacy')),
       h('p', { class: 'status', role: 'status', 'aria-live': 'polite', id: 'status' }),
-      h('p', { class: 'small' }, k.t('domain_privacy')),
       h('div', { class: 'result', id: 'result' })),
   ];
-  return { title: k.t('domain_title'), description: k.t('domain_intro'), main: textPage(k, 'check', { lines: [k.t('domain_title')], standfirst: k.t('domain_intro') }, body) };
+  return { active: 'check', title: k.t('domain_title'), description: k.t('domain_intro'), main };
 }
 
 // The answer for one domain, rendered in the browser: each standard, what was found, and the Gulf beside it. Email and
@@ -635,61 +568,86 @@ export function checkResult(k, domain, results, web = { state: 'done' }) {
   const shown = (c) => results[c.id].level !== 'not-measured';
   const waiting = CHECKS.some((c) => !shown(c));
   return frag(
-    h('h2', { class: 'res-h' }, ltr(domain)),
-    h('p', { class: 'lead' }, k.t('domain_summary', { pass: k.num(passed), checks: k.words(measured.length, 'w_check') })),
-    web.state === 'done' && web.site ? h('p', { class: 'small soft' }, rich(k, 'domain_web_site', { site: ltr(web.site) }, [])) : null,
-    GROUPS.filter((g) => CHECKS.some((c) => c.group === g && shown(c))).map((g) => h('section', { class: 'res-group' },
-      h('h3', {}, k.P(k.B.groups[g])),
-      h('ul', { class: 'res' }, CHECKS.filter((c) => c.group === g && shown(c)).map((c) => {
-        const r = results[c.id];
-        return h('li', { class: r.state },
-          h('span', { class: 'dot', 'aria-hidden': 'true' }),
-          h('a', { class: 'what', href: k.href(`standards/${SLUGS[c.id]}/`) }, k.P(k.B.checks[c.id].short)),
-          h('span', { class: 'lvl' }, `${k.t(`state_${r.state}`)} · ${levelText(k, c.id, r.level)}`),
-          r.state === 'pass' || r.state === 'fail' ? h('span', { class: 'gulf' }, gulf(c.id)) : null);
-      })))),
-    waiting ? h('section', { class: 'res-group', 'aria-labelledby': 'res-web-h' },
-      h('h3', { id: 'res-web-h' }, k.t('domain_web_h')),
-      h('p', { class: web.state === 'running' ? 'soft' : null }, k.t(`domain_web_${web.state === 'done' ? 'error' : web.state}`))) : null);
+    h('div', { class: 'res-head' },
+      h('h2', { class: 'res-h' }, ltr(domain)),
+      h('p', { class: 'lead' }, k.t('domain_summary', { pass: k.num(passed), checks: k.words(measured.length, 'w_check') })),
+      web.state === 'done' && web.site ? h('p', { class: 'small soft' }, rich(k, 'domain_web_site', { site: ltr(web.site) }, [])) : null),
+    h('div', { class: 'res-groups' },
+      GROUPS.filter((g) => CHECKS.some((c) => c.group === g && shown(c))).map((g) => h('section', { class: 'res-group' },
+        h('h3', {}, k.P(k.B.groups[g])),
+        h('ul', { class: 'res' }, CHECKS.filter((c) => c.group === g && shown(c)).map((c) => {
+          const r = results[c.id];
+          return h('li', { class: r.state },
+            h('span', { class: 'dot', 'aria-hidden': 'true' }),
+            h('a', { class: 'what', href: k.href(`standards/${SLUGS[c.id]}/`) }, k.P(k.B.checks[c.id].short)),
+            h('span', { class: 'lvl' }, h('b', {}, k.t(`state_${r.state}`)), ' ', levelText(k, c.id, r.level)),
+            r.state === 'pass' || r.state === 'fail' ? h('span', { class: 'gulf' }, gulf(c.id)) : null);
+        })))),
+      waiting ? h('section', { class: 'res-group', 'aria-labelledby': 'res-web-h' },
+        h('h3', { id: 'res-web-h' }, k.t('domain_web_h')),
+        h('p', { class: web.state === 'running' ? 'soft' : null }, k.t(`domain_web_${web.state === 'done' ? 'error' : web.state}`))) : null));
 }
 
 /* ---------- method and data ---------- */
 
+// The suffixes measured: a state to a row and a sector to a column, each suffix marked by whether DNSSEC can reach the
+// domains under it.
+function suffixTable(k) {
+  const sectors = Object.keys(k.B.scope.sectors);
+  const cell = (cc, sector) => k.B.scope.suffixes.filter((x) => x.country === cc && x.sector === sector).map((x) => {
+    const state = chainOf(k, x.suffix);
+    return h('span', { class: `sfx ${state}` }, h('span', { class: 'dot', 'aria-hidden': 'true' }), ltr(x.suffix), h('span', { class: 'sr' }, ` ${k.t(CHAIN[state])}`));
+  });
+  return [
+    h('table', { class: 'plain sfx-table' },
+      h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, k.t('country_label')), sectors.map((s) => h('th', { scope: 'col' }, k.P(k.B.scope.sectors[s]))))),
+      h('tbody', {}, Object.keys(k.B.scope.countries).map((cc) => h('tr', {}, h('th', { scope: 'row' }, k.place(cc)), sectors.map((s) => { const x = cell(cc, s); return h('td', { class: x.length ? null : 'empty', 'data-label': k.P(k.B.scope.sectors[s]) }, x); }))))),
+    k.D.summary ? h('p', { class: 'legend small soft' }, ['pass', 'fail'].map((state) => h('span', { class: state }, h('span', { class: 'dot', 'aria-hidden': 'true' }), ' ', k.t(CHAIN[state])))) : null,
+  ];
+}
+
 function viewMethod(k) {
   const s = k.D.summary;
-  const paras = (key) => k.B.ui[key].map((x) => h('p', {}, tr(x, k.lang)));
+  const all = (key) => k.B.ui[key].map(k.P);
+  const paras = (key) => all(key).map((x) => h('p', {}, x));
   const sec = (id, key, ...kids) => h('section', { id, 'aria-labelledby': `${id}-h` }, h('h2', { id: `${id}-h` }, k.t(key)), ...kids);
   const repo = (k.B.project.repo.match(/github\.com\/([^/]+\/[^/#?]+)/) || [])[1];
-  // The suffixes of each state on one line, each marked by whether DNSSEC can reach the domains under it.
-  const legend = s ? h('p', { class: 'small soft legend' }, h('span', { class: 'pass' }, h('span', { class: 'dot', 'aria-hidden': 'true' }), ' ', k.t('chain_yes')), h('span', { class: 'fail' }, h('span', { class: 'dot', 'aria-hidden': 'true' }), ' ', k.t('chain_no'))) : null;
-  const suffixes = h('ul', { class: 'sfx-groups' }, Object.keys(k.B.scope.countries).map((cc) => h('li', {},
-    h('span', { class: 'who' }, k.place(cc)),
-    h('ul', { class: 'sfx' }, k.B.scope.suffixes.filter((x) => x.country === cc).map((x) => {
-      const on = s ? s.chain[x.suffix] : undefined;
-      return h('li', { class: on === true ? 'pass' : on === false ? 'fail' : 'unknown' }, h('span', { class: 'dot', 'aria-hidden': 'true' }), h('bdi', {}, x.suffix), h('span', { class: 'soft' }, k.P(k.B.scope.sectors[x.sector])), h('span', { class: 'sr' }, on === undefined ? '' : k.t(on ? 'chain_yes' : 'chain_no')));
-    })))));
+  const code = (text) => h('pre', { dir: 'ltr' }, h('code', {}, text));
   const q = s ? s.quality : null;
-  const agree = q && (q.agreement.same + q.agreement.differ) ? (q.agreement.same / (q.agreement.same + q.agreement.differ)) * 100 : null;
-  const dl = [['dl_latest_csv', '/data/open/latest.csv'], ['dl_history_csv', '/data/open/history.csv'], ['dl_summary_json', '/data/summary.json'], ['dl_history_json', '/data/history.json'], ['dl_cis_csv', '/data/open/cis.csv'], ...(k.D.readiness ? [['dl_readiness_csv', '/data/open/readiness.csv'], ['dl_readiness_json', '/data/readiness.json']] : [])];
-  const mcp = JSON.stringify({ mcpServers: { [k.B.project.slug]: { command: 'npx', args: ['-y', `github:${repo}`, 'mcp'] } } }, null, 2);
+  const steps = all('m_steps_h').map((head, i) => [head, all('m_steps')[i], i === 0 ? 'sources' : null]);
+  const file = (url) => h('td', {}, url ? h('a', { href: url, download: '' }, ltr(url.endsWith('.csv') ? 'CSV' : 'JSON')) : '');
+  const sets = [['d_issue', '/data/open/latest.csv', '/data/summary.json'], ['d_series', '/data/open/history.csv', '/data/history.json'], k.D.readiness ? ['d_ready', '/data/open/readiness.csv', '/data/readiness.json'] : null, ['d_cis', '/data/open/cis.csv', null]].filter(Boolean);
+  const mcp = `{\n  "mcpServers": {\n    "${k.B.project.slug}": { "command": "npx", "args": ["-y", "github:${repo}", "mcp"] }\n  }\n}`;
   const body = [
-    sec('scope', 'm_scope_h', paras('m_scope'), h('h3', {}, k.t('m_suffixes')), legend, suffixes),
-    sec('sources', 'm_sources_h', paras('m_sources')),
-    sec('how', 'm_how_h', paras('m_how')),
-    sec('publish', 'm_publish_h', paras('m_publish')),
-    sec('limits', 'm_limits_h', paras('m_limits')),
-    q ? sec('quality', 'm_quality_h',
-      h('p', {}, k.t('q_agree', { pct: k.pct(agreeShown(agree)) })),
-      h('p', {}, k.t('q_unreachable', { n: k.num(q.web.unreachable) })),
-      q.seconds ? h('p', {}, k.t('q_runtime', { minutes: k.words(Math.max(1, Math.round(q.seconds / 60)), 'w_minute'), queries: k.words(q.queries || 0, 'w_query') })) : null) : null,
-    sec('data', 'm_data_h', paras('m_data'), s ? h('ul', { class: 'downloads' }, dl.map(([key, url]) => h('li', {}, h('a', { href: url, download: '' }, k.t(key))))) : null),
+    sec('scope', 'm_scope_h', paras('m_scope'), h('h3', {}, k.t('m_suffixes')), suffixTable(k)),
+    sec('how', 'm_how_h', stepList(steps), h('h3', { id: 'live-check' }, k.t('m_live_h')), h('p', {}, k.t('m_live'))),
+    sec('share', 'm_share_h', h('div', { class: 'formula', role: 'math', 'aria-label': `${k.t('m_share_is')} = ${k.t('m_share_top')} ÷ ${k.t('m_share_under')}` },
+      h('span', {}, k.t('m_share_is')), h('span', {}, '='), h('span', { class: 'frac' }, h('span', {}, k.t('m_share_top')), h('span', {}, k.t('m_share_under'))))),
+    sec('limits', 'm_limits_h', h('ul', { class: 'bullets' }, all('m_limits').map((x) => h('li', {}, x)))),
+    q ? sec('quality', 'm_quality_h', h('ul', { class: 'pairs numbers' },
+      figRow('li', {}, share(k, agreeShown(agreement(q))), k.t('q_agree')),
+      figRow('li', {}, k.num(q.web.unreachable), k.t('q_unreachable')),
+      q.queries ? figRow('li', {}, k.num(q.queries), k.t('q_queries')) : null,
+      q.seconds ? figRow('li', {}, h('span', {}, k.words(Math.max(1, Math.round(q.seconds / 60)), 'w_minute')), k.t('q_time')) : null)) : null,
+    sec('data', 'm_data_h', h('div', { id: 'publish' }, paras('m_data')), s ? h('table', { class: 'plain files' },
+      h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, k.t('d_set')), h('th', { scope: 'col', colspan: 2 }, k.t('d_files')))),
+      h('tbody', {}, sets.map(([key, csv, json]) => h('tr', {}, h('th', { scope: 'row' }, k.t(key)), file(csv), file(json))))) : null),
     sec('cite', 'm_cite_h', paras('m_cite'), s ? citeBlock(k, issueOf(k.D, s.issue)) : null),
-    sec('cli', 'm_cli_h', paras('m_cli'), h('pre', { dir: 'ltr' }, h('code', {}, `npx -y github:${repo} check example.com\nnpx -y github:${repo} check example.com --lang ar --json`)), h('pre', { dir: 'ltr' }, h('code', {}, mcp))),
+    sec('cli', 'm_cli_h', paras('m_cli'), h('h3', {}, k.t('m_cli_line')), code(`npx -y github:${repo} check example.com --lang ${k.lang}`), h('h3', {}, k.t('m_cli_mcp')), code(mcp)),
     sec('code', 'm_code_h', paras('m_code'), h('p', {}, h('a', { href: k.B.project.repo }, ltr(k.B.project.repo.replace(/^https:\/\//, ''))))),
-    sec('credits', 'm_credits_h', paras('m_credits'), h('ul', { class: 'credits-list' }, k.pictures.map((p) => h('li', {}, k.P(p.credit), ' ', h('a', { href: `https://commons.wikimedia.org/w/index.php?curid=${p.commons}` }, k.t('credit_source')))))),
+    sec('credits', 'm_credits_h', paras('m_credits'),
+      h('table', { class: 'plain photos' },
+        h('thead', {}, h('tr', {}, ['ph_place', 'ph_mission', 'ph_date', 'credit_source'].map((key) => h('th', { scope: 'col' }, k.t(key))))),
+        h('tbody', {}, k.pictures.map((p) => h('tr', {}, h('th', { scope: 'row' }, k.P(p.place)), h('td', {}, ltr(String(p.expedition))), h('td', {}, k.date(p.date)), h('td', {}, h('a', { href: `https://commons.wikimedia.org/w/index.php?curid=${p.commons}` }, h('bdi', { dir: 'ltr' }, h('span', { class: 'long' }, 'Wikimedia '), 'Commons'))))))),
+      h('p', {}, k.t('m_type'))),
   ];
-  const toc = [['scope', 'm_scope_h'], ['sources', 'm_sources_h'], ['how', 'm_how_h'], ['publish', 'm_publish_h'], ['limits', 'm_limits_h'], q ? ['quality', 'm_quality_h'] : null, ['data', 'm_data_h'], ['cite', 'm_cite_h'], ['cli', 'm_cli_h'], ['code', 'm_code_h'], ['credits', 'm_credits_h']].filter(Boolean).map(([id, key]) => [id, k.t(key)]);
-  return { title: k.t('method_title'), description: tr(k.B.ui.m_scope[0], k.lang), main: textPage(k, 'method', { lines: [k.t('method_title')], standfirst: k.t('method_intro'), side: contents(k, toc) }, body) };
+  const groups = [
+    ['toc_measure', [['scope', 'm_scope_h'], ['how', 'm_how_h'], ['share', 'm_share_h'], ['limits', 'm_limits_h']]],
+    ['toc_data', [q ? ['quality', 'm_quality_h'] : null, ['data', 'm_data_h'], ['cite', 'm_cite_h']]],
+    ['toc_tools', [['cli', 'm_cli_h'], ['code', 'm_code_h'], ['credits', 'm_credits_h']]],
+  ];
+  const toc = h('nav', { class: 'toc', 'aria-label': k.t('contents_label') }, groups.map(([head, items]) => h('div', {}, h('p', {}, k.t(head)), h('ul', {}, items.filter(Boolean).map(([id, key]) => h('li', {}, h('a', { href: `#${id}` }, k.t(key))))))));
+  return { active: 'method', title: k.t('method_title'), description: k.t('method_intro'), main: [cover(k, { lines: [k.t('method_title')], standfirst: k.t('method_intro') }), h('div', { class: 'text wrap indexed' }, toc, h('div', { class: 'body' }, body))] };
 }
 
 /* ---------- issues ---------- */
@@ -711,25 +669,20 @@ export function bibtex(k, issue) {
     `  year = {${issue.date.slice(0, 4)}},`,
     `  date = {${issue.date}},`,
     `  url = {${k.abs(issueRel(issue.n, 'GCC'), 'en')}},`,
-    `  note = {${tr(k.B.project.about, 'en').replace(/\.$/, '')}}`,
+    `  note = {${tr(k.B.ui.standfirst, 'en').replace(/\.$/, '')}}`,
     '}',
   ].join('\n');
 }
 
 function citeBlock(k, issue) {
-  const order = k.lang === 'ar' ? ['ar', 'en'] : ['en', 'ar'];
   const quote = (lang) => {
     const url = k.abs(issueRel(issue.n, 'GCC'), lang);
     const [before, after = ''] = citation(k, issue, lang).split(url);
-    return h('blockquote', { lang, dir: lang === 'ar' ? 'rtl' : 'ltr', 'data-quote': lang }, h('p', {}, before, ltr(url), after));
+    return quoteBox(lang, h('p', {}, before, ltr(url), after));
   };
-  return h('div', { class: 'cite-issue' },
-    order.map(quote),
+  return h('div', { class: 'cite-issue' }, bothWays(k).map(quote),
     h('pre', { dir: 'ltr', 'data-quote': 'bib' }, h('code', {}, bibtex(k, issue))),
-    h('p', { class: 'copies' },
-      order.map((lang) => h('button', { type: 'button', class: 'textbtn', 'data-copy': lang, hidden: true }, k.t(lang === 'ar' ? 'copy_ar' : 'copy_en'))),
-      h('button', { type: 'button', class: 'textbtn', 'data-copy': 'bib', hidden: true }, k.t('copy_bib')),
-      h('span', { class: 'done', 'aria-live': 'polite', 'data-copied': k.t('copied') })));
+    copies(k, bothWays(k), h('button', { type: 'button', class: 'textbtn', 'data-copy': 'bib', hidden: true }, k.t('copy_bib'))));
 }
 
 function viewIssues(k) {
@@ -738,44 +691,43 @@ function viewIssues(k) {
   for (let i = n; i >= 1; i -= 1) {
     const is = issueOf(k.D, i);
     const live = is.live('GCC', 'all');
-    rows.push(h('li', { 'data-rise': '' }, h('a', { href: k.href(issueRel(i, 'GCC')) },
-      h('span', { class: 'n' }, k.t('issue', { n: i })),
-      i === n ? h('span', { class: 'latest' }, k.t('latest_word')) : null,
-      h('span', { class: 'd' }, k.date(is.date), live !== null ? [' · ', h('span', { class: 'l' }, k.words(live, 'w_live_domain'))] : null))));
+    rows.push(h('li', {}, h('a', { href: k.href(issueRel(i, 'GCC')) },
+      h('span', { class: 'n' }, k.t('issue', { n: i })), ' ',
+      h('span', { class: 'd' }, k.date(is.date)), ' ',
+      h('span', { class: 'l' }, live !== null ? k.words(live, 'w_live_domain') : ''),
+      i === n ? [' ', h('span', { class: 'latest' }, k.t('latest_word'))] : null)));
   }
-  const body = [h('ol', { class: 'issues' }, rows), h('p', {}, h('a', { href: `${k.B.project.repo}/releases` }, k.t('issues_releases')))];
-  return { title: k.t('issues_title'), description: k.t('issues_intro'), main: textPage(k, 'issues', { lines: [k.t('issues_title')], standfirst: k.t('issues_intro') }, body) };
+  const main = [
+    cover(k, { lines: [k.t('issues_title')], standfirst: k.t('issues_intro') }),
+    h('section', { class: 'wrap issues-sec', 'aria-label': k.t('issues_title') }, h('ol', { class: 'issues' }, rows), h('p', {}, h('a', { href: `${k.B.project.repo}/releases` }, k.t('issues_releases')))),
+  ];
+  return { active: 'issues', title: k.t('issues_title'), description: k.t('issues_intro'), main };
 }
 
 function viewIssue(k, n, place) {
   const issue = issueOf(k.D, n);
   const latest = issueCount(k.D);
   const states = Object.keys(k.B.scope.countries);
-  const places = h('nav', { class: 'places', 'aria-label': k.t('issue_places') }, h('ul', {}, ['GCC', ...states].map((p) => h('li', {}, h('a', { href: k.href(issueRel(n, p)), 'aria-current': p === place ? 'page' : null }, k.place(p))))));
   const live = issue.live(place, 'all');
   const standfirst = place === 'GCC' && live !== null ? k.t('issue_standfirst', { date: k.date(issue.date), live: k.words(live, 'w_live_domain') }) : k.t('issue_standfirst_state', { date: k.date(issue.date), place: k.t(`in_${place}`) });
-  const body = [
-    n < latest ? h('p', { class: 'past', role: 'note', 'data-rise': '' }, k.t('stats_past', { n, date: k.date(issue.date), latest }), ' ', h('a', { href: k.href(issueRel(latest, place)) }, k.t('stats_latest'))) : null,
-    { ...places, props: { ...places.props, 'data-rise': '' } },
-  ];
-  const lines = [k.t('issue', { n }), place === 'GCC' ? null : k.place(place)];
   const main = [
-    h('div', { class: 'masthead slim' }, header(k, 'issues'), place === 'GCC' ? strip(k) : band(k, place)),
-    cover(k, { lines, standfirst, kind: 'page' }),
-    h('div', { class: 'text' }, body),
-    clausesSection(k, issue, place, { photo: pictureOf(k, place === 'GCC' ? states[(n + 1) % states.length] : place), detail: place !== 'GCC' }),
+    cover(k, { lines: [k.t('issue', { n }), place === 'GCC' ? null : k.place(place)], standfirst, photo: place === 'GCC' ? null : place }),
+    h('div', { class: 'wrap ways' },
+      n < latest ? h('p', { class: 'past', role: 'note' }, k.t('stats_past', { n, date: k.date(issue.date), latest }), ' ', h('a', { href: k.href(issueRel(latest, place)) }, k.t('stats_latest'))) : null,
+      placesNav(k, ['GCC', ...states], (p) => k.href(issueRel(n, p)), place)),
+    clausesSection(k, issue, place),
     allTable(k, issue, place),
-    ledger(k, 'cite', k.t('cite_issue_h'), [
-      h('div', { 'data-rise': '' }, citeBlock(k, issue)),
-      h('ul', { class: 'downloads after', 'data-rise': '' },
+    section(k, 'cite', k.t('cite_issue_h'), [
+      citeBlock(k, issue),
+      h('ul', { class: 'downloads' },
         h('li', {}, h('a', { href: `${k.B.project.repo}/releases/tag/issue-${n}` }, k.t('issue_release', { n }))),
         issue.latest ? h('li', {}, h('a', { href: '/data/open/latest.csv', download: '' }, k.t('dl_latest_csv'))) : null,
         h('li', {}, h('a', { href: '/data/open/history.csv', download: '' }, k.t('dl_history_csv')))),
-    ], { panel: false, cls: 'cite-sec' }),
+    ], { cls: 'cite-sec' }),
     place === 'GCC' ? null : others(k, place, (x) => issueRel(n, x)),
   ];
   const title = place === 'GCC' ? k.t('issue_full', { n, date: k.date(issue.date) }) : `${k.t('issue', { n })} · ${k.place(place)}`;
-  return { title, description: standfirst, main };
+  return { active: 'issues', title, description: standfirst, main };
 }
 
 /* ---------- readiness: what the sites announce, held against the exploited vulnerabilities and the support cycles ---------- */
@@ -813,37 +765,39 @@ function firstExposure(R, cve) {
 // The link to the maker's own advisory among the catalogue's notes, when it gives one.
 const vendorNote = (e) => (e.notes || []).find((u) => !/nvd\.nist\.gov|cisa\.gov/.test(u)) || null;
 
-const productName = (k, id) => ltr(k.P(PRODUCTS[id] || { en: id, ar: id }));
+// A product name reads in its own direction: خادم Apache from the right, PHP from the left.
+const nameNode = (name) => h('bdi', { dir: /[\u0600-\u06FF]/.test(name) ? 'rtl' : 'ltr' }, name);
+const productName = (k, id) => nameNode(k.P(PRODUCTS[id] || { en: id, ar: id }));
 const cveId = (cve) => h('bdi', { class: 'cve', dir: 'ltr' }, cve);
 const basis = (text) => h('span', { class: 'basis' }, text);
 
-// Parts listed in prose, as vnodes: the way the language joins them, with each part kept whole.
+// Product names and version numbers listed after a colon, as vnodes. They are Latin or digits, and an Arabic و leaning
+// on one of them is hard to read, so the Arabic list is parted by commas.
 function listedNodes(k, parts) {
-  if (k.lang === 'ar') return parts.flatMap((p, i) => (i ? [`${AND}\u2009`, p] : [p]));
+  if (k.lang === 'ar') return parts.flatMap((p, i) => (i ? ['، ', p] : [p]));
   return parts.flatMap((p, i) => (i === 0 ? [p] : i === parts.length - 1 ? [' and ', p] : [', ', p]));
 }
 
 // Every exploited vulnerability followed, newest first: the exposure of the place to it, the product and the entry,
-// then its count, when it was catalogued, where it moved from and the three places to read more.
+// then its count, where it moved from and when it was catalogued. The sources are on the page of each one.
 function kevList(k, R, place) {
   const p = R.places[place];
-  if (!R.kev.length) return h('p', { class: 'lead', 'data-rise': '' }, k.t('kev_none'));
+  if (!R.kev.length) return h('p', { class: 'lead' }, k.t('kev_none'));
   // The entries no site can be held against (no site announces a full version of their software) are named in
   // one line after the rows, so the list holds only what was measured.
   const measured = R.kev.filter((e) => { const x = exposureOf(p, e.cve); return x && x.exposed; });
   const clear = R.kev.filter((e) => { const x = exposureOf(p, e.cve); return x && !x.exposed; });
   const silent = R.kev.filter((e) => !exposureOf(p, e.cve));
-  const silentLine = silent.length ? h('p', { class: 'after small soft', 'data-rise': '' }, rich(k, 'kev_silent', { n: k.num(silent.length), products: listedNodes(k, [...new Set(silent.map((e) => e.product))].map((id) => productName(k, id))) }, [])) : null;
+  const silentLine = silent.length ? h('p', { class: 'source' }, silentText(k, silent)) : null;
   // Measured, and no site announcing an affected version: named in one compact list, each leading to its page.
-  const clearList = clear.length ? h('div', { class: 'kev-clear', 'data-rise': '' },
+  const clearList = clear.length ? h('div', { class: 'kev-clear' },
     h('h3', { class: 'sub-h' }, k.t('kev_clear_h', { n: k.num(clear.length) })),
     h('ul', {}, clear.map((e) => { const x = exposureOf(p, e.cve); return h('li', {}, h('a', { href: k.href(kevRel(e.cve)) }, productName(k, e.product), ' ', cveId(e.cve)), ' ', h('span', { class: 'soft' }, k.t('kev_clear_of', { announced: k.num(x.announced) }))); }))) : null;
-  if (!measured.length) return [clearList || h('p', { class: 'lead', 'data-rise': '' }, k.t('kev_none_announce')), silentLine];
+  if (!measured.length) return [clearList || h('p', { class: 'lead' }, k.t('kev_none_announce')), silentLine];
   return [h('ol', { class: 'rows kev-list' }, measured.map((e) => {
     const x = exposureOf(p, e.cve);
     const was = place === 'GCC' ? firstExposure(R, e.cve) : null;
-    const vendor = vendorNote(e);
-    return figRow('li', { id: e.cve.toLowerCase(), 'data-rise': '' }, k.pct(x.share),
+    return figRow('li', { id: e.cve.toLowerCase() }, share(k, x.share),
       h('a', { href: k.href(kevRel(e.cve)) }, productName(k, e.product), ' ', cveId(e.cve)),
       [
         h('span', { class: 'kev-name', dir: 'ltr', lang: 'en' }, e.name),
@@ -851,12 +805,12 @@ function kevList(k, R, place) {
         was ? h('span', {}, k.t('kev_was', { pct: k.pct(was.share), date: k.date(was.date) })) : null,
         h('span', {}, k.t('kev_added', { date: k.date(e.added) })),
         e.ransomware === 'Known' ? h('span', { class: 'flag' }, k.t('kev_ransomware')) : null,
-        h('a', { href: `https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=${encodeURIComponent(e.cve)}`, rel: 'noopener' }, k.t('kev_src_cisa')),
-        h('a', { href: `https://nvd.nist.gov/vuln/detail/${encodeURIComponent(e.cve)}`, rel: 'noopener' }, k.t('kev_src_nvd')),
-        vendor ? h('a', { href: vendor, rel: 'noopener' }, k.t('kev_src_vendor')) : null,
       ]);
   })), clearList, silentLine];
 }
+
+// The entries no site can be held against, in one sentence with the software they concern.
+const silentText = (k, silent) => rich(k, 'kev_silent', { n: k.words(silent.length, 'w_vuln'), products: listedNodes(k, [...new Set(silent.map((e) => e.product))].map((id) => productName(k, id))) }, []);
 
 // The products whose makers publish support cycles, most announced first: the share of their announcing sites on a
 // version past its support, the count under it and the cycles seen most.
@@ -866,10 +820,10 @@ function eolItems(p) {
 
 function eolList(k, p) {
   const items = eolItems(p);
-  if (!items.length) return h('p', { class: 'lead', 'data-rise': '' }, k.t('eol_none'));
-  return h('ul', { class: 'rows eol-list' }, items.map(([id, x]) => {
+  if (!items.length) return h('p', { class: 'lead' }, k.t('eol_none'));
+  return h('ul', { class: 'pairs eol-list' }, items.map(([id, x]) => {
     const cycles = Object.entries(x.cycles || {}).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? 1 : -1)).slice(0, 3).map(([c]) => ltr(c));
-    return figRow('li', { 'data-rise': '' }, k.pct((x.eol / x.versioned) * 100), productName(k, id), [
+    return figRow('li', {}, share(k, (x.eol / x.versioned) * 100), productName(k, id), [
       basis(k.t('eol_row_basis', { eol: k.num(x.eol), versioned: k.num(x.versioned) })),
       cycles.length ? h('span', {}, rich(k, 'eol_cycles', { cycles: listedNodes(k, cycles) }, [])) : null,
     ]);
@@ -879,14 +833,14 @@ function eolList(k, p) {
 // What the first pages announce: four shares of the sites read, then the products announced most.
 function announceList(k, p) {
   const a = p.announce;
-  const row = (key, n) => figRow('li', { 'data-rise': '' }, k.pct(p.sites ? (n / p.sites) * 100 : null), k.t(key), [basis(k.t('announce_of', { n: k.num(n), sites: k.num(p.sites) }))]);
-  return h('ul', { class: 'rows announce-list' }, row('announce_server', a.server), row('announce_version', a.version), row('announce_cms', a.cms), row('announce_front', a.front));
+  const row = (key, n) => figRow('li', {}, p.sites ? share(k, (n / p.sites) * 100) : k.t('no_data'), k.t(key), [basis(k.t('announce_of', { n: k.num(n), sites: k.num(p.sites) }))]);
+  return h('ul', { class: 'pairs announce-list' }, row('announce_server', a.server), row('announce_version', a.version), row('announce_cms', a.cms), row('announce_front', a.front));
 }
 
 function productList(k, p) {
   const items = Object.entries(p.products).sort((a, b) => b[1].sites - a[1].sites || b[1].versioned - a[1].versioned).slice(0, 8);
-  if (!items.length) return h('p', { class: 'lead', 'data-rise': '' }, k.t('eol_none'));
-  return h('ul', { class: 'rows product-list' }, items.map(([id, x]) => figRow('li', { 'data-rise': '' }, k.pct(p.sites ? (x.sites / p.sites) * 100 : null), productName(k, id), [basis(k.t('products_row', { sites: k.words(x.sites, 'w_site'), versioned: k.num(x.versioned) }))])));
+  if (!items.length) return h('p', { class: 'lead' }, k.t('eol_none'));
+  return h('ul', { class: 'pairs product-list' }, items.map(([id, x]) => figRow('li', {}, p.sites ? share(k, (x.sites / p.sites) * 100) : k.t('no_data'), productName(k, id), [basis(k.t(`products_row${x.versioned === 0 ? '_none' : x.versioned === x.sites ? '_all' : ''}`, { sites: k.words(x.sites, 'w_site'), versioned: k.num(x.versioned) }))])));
 }
 
 // The three publishers the index measures against, each with the day it was last read.
@@ -898,20 +852,20 @@ function sourcesList(k, R) {
     ['src_nvd', 'https://nvd.nist.gov/vuln', src.nvd],
     ['src_eol', 'https://endoflife.date/', src.eol],
   ];
-  return h('ul', { class: 'refs sources' }, items.map(([key, url, s]) => h('li', { 'data-rise': '' }, h('a', { href: url, rel: 'noopener' }, k.t(key)), read(s) ? [' ', h('span', { class: 'small soft' }, read(s))] : null)));
+  return h('ul', { class: 'refs sources' }, items.map(([key, url, s]) => h('li', {}, h('a', { href: url, rel: 'noopener' }, k.t(key)), read(s) ? [' ', h('span', { class: 'small soft' }, read(s))] : null)));
 }
 
 function howSection(k, R) {
-  return ledger(k, 'how', k.t('readiness_how_h'), [
-    k.B.ui.readiness_how.map((x) => h('p', { class: 'how-p', 'data-rise': '' }, tr(x, k.lang))),
-    h('h3', { class: 'sub-h', 'data-rise': '' }, k.t('readiness_sources_h')),
-    sourcesList(k, R),
-    h('h3', { class: 'sub-h', 'data-rise': '' }, k.t('readiness_follow_h')),
-    h('p', { class: 'how-p', 'data-rise': '' }, k.t('readiness_follow')),
-    h('ul', { class: 'refs', 'data-rise': '' },
-      h('li', {}, h('a', { href: `${k.B.project.repo}/issues?q=label%3Areadiness-alert`, rel: 'noopener' }, k.t('readiness_follow_issues'))),
-      h('li', {}, h('a', { href: k.href('readiness/feed.xml') }, k.t('readiness_feed_note')))),
-  ], { panel: false, cls: 'how' });
+  return section(k, 'how', k.t('readiness_how_h'), h('div', { class: 'columns' },
+    h('ul', { class: 'bullets' }, k.B.ui.readiness_how.map((x) => h('li', {}, k.P(x)))),
+    h('div', {},
+      h('h3', { class: 'sub-h' }, k.t('readiness_sources_h')),
+      sourcesList(k, R),
+      h('h3', { class: 'sub-h' }, k.t('readiness_follow_h')),
+      h('p', {}, k.t('readiness_follow')),
+      h('ul', { class: 'refs' },
+        h('li', {}, h('a', { href: `${k.B.project.repo}/issues?q=label%3Areadiness-alert`, rel: 'noopener' }, k.t('readiness_follow_issues'))),
+        h('li', {}, h('a', { href: k.href('readiness/feed.xml') }, k.t('readiness_feed_note')))))));
 }
 
 const measuredLine = (k, R, place) => k.t('readiness_measured', { date: k.date(R.date), place: k.t(`in_${place}`), sites: k.words(R.places[place].sites, 'w_site') });
@@ -923,33 +877,25 @@ function viewReadiness(k, place) {
   const R = k.D.readiness;
   const states = Object.keys(k.B.scope.countries);
   const p = R ? R.places[place] : null;
-  const places = h('nav', { class: 'places', 'aria-label': k.t('issue_places'), 'data-rise': '' }, h('ul', {}, ['GCC', ...states].map((x) => h('li', {}, h('a', { href: k.href(readinessRel(x)), 'aria-current': x === place ? 'page' : null }, k.place(x))))));
   const measured = p ? measuredLine(k, R, place) : null;
-  const standfirst = k.t('readiness_intro');
-  const lines = place === 'GCC' ? [k.t('readiness_title')] : [k.t('readiness_title'), k.place(place)];
-  const photo = pictureOf(k, place === 'GCC' ? states[(R ? R.history.length : 0) % states.length] : place);
+  const intro = k.t('readiness_intro');
   const main = [
-    h('div', { class: 'masthead slim' }, header(k, 'readiness'), place === 'GCC' ? strip(k) : band(k, place)),
-    cover(k, { lines, standfirst, kind: 'page' }),
-    h('div', { class: 'text places-only' }, h('div', { class: 'body span' }, places)),
-    h('section', { class: 'lede', 'aria-labelledby': 'census-h' },
-      h('h2', { id: 'census-h', class: 'sr' }, k.t('readiness_title')),
-      h('p', { class: 'statement', 'data-rise': '' }, p ? rich(k, 'readiness_measured', { date: k.date(R.date), place: k.t(`in_${place}`), sites: k.words(p.sites, 'w_site') }, ['sites']) : k.t('readiness_pending'))),
-    R ? ledger(k, 'kev', k.t('kev_h'), [
+    cover(k, { lines: place === 'GCC' ? [k.t('readiness_title')] : [k.t('readiness_title'), k.place(place)], standfirst: intro, photo: place === 'GCC' ? null : place }),
+    h('div', { class: 'wrap ways' },
+      placesNav(k, ['GCC', ...states], (x) => k.href(readinessRel(x)), place),
+      h('p', { class: 'lead census' }, p ? rich(k, 'readiness_measured', { date: k.date(R.date), place: k.t(`in_${place}`), sites: k.words(p.sites, 'w_site') }, ['sites']) : k.t('readiness_pending'))),
+    R ? section(k, 'kev', k.t('kev_h'), [
       kevList(k, R, place),
-      R.unmatched && R.unmatched.length ? h('p', { class: 'after small soft', 'data-rise': '' }, k.t('kev_unmatched', { n: k.num(R.unmatched.length) })) : null,
-    ], { note: k.t('kev_note'), cls: 'kev' }) : null,
-    R ? ledger(k, 'eol', k.t('eol_h'), eolList(k, p), { note: k.t('eol_note'), cls: 'eol' }) : null,
-    R ? ledger(k, 'announce', k.t('announce_h'), announceList(k, p), {
-      note: k.t('announce_note'), cls: 'announce',
-      aside: h('figure', { class: 'aside-photo', 'data-rise': '' }, img(k, photo, 'portrait'), h('figcaption', {}, place === 'GCC' ? k.P(photo.caption) : k.t('photo_detail'))),
-    }) : null,
-    R ? ledger(k, 'products', k.t('products_h'), productList(k, p), { cls: 'products' }) : null,
+      R.unmatched && R.unmatched.length ? h('p', { class: 'source' }, k.t('kev_unmatched', { n: k.num(R.unmatched.length) })) : null,
+    ], { note: k.t('kev_note') }) : null,
+    R ? section(k, 'eol', k.t('eol_h'), eolList(k, p), { note: k.t('eol_note') }) : null,
+    R ? section(k, 'announce', k.t('announce_h'), announceList(k, p), { note: k.t('announce_note') }) : null,
+    R ? section(k, 'products', k.t('products_h'), productList(k, p)) : null,
     howSection(k, R),
     place === 'GCC' ? null : others(k, place, (x) => readinessRel(x)),
   ];
   const title = place === 'GCC' ? k.t('readiness_title') : k.t('readiness_state_title', { place: k.t(`in_${place}`) });
-  return { title, description: place === 'GCC' ? standfirst : `${standfirst} ${measured || k.t('readiness_pending')}`, main };
+  return { active: 'readiness', title, description: place === 'GCC' ? intro : `${intro} ${measured || k.t('readiness_pending')}`, main };
 }
 
 // A range NVD gives, written the way it is read: 2.4.0 ≤ v < 2.4.60, or = 6.0 for one version.
@@ -962,22 +908,18 @@ export function rangeText(r) {
 
 // The citation of one vulnerability's exposure in both languages, the page's language first.
 function kevCite(k, R, e, x) {
-  const order = k.lang === 'ar' ? ['ar', 'en'] : ['en', 'ar'];
   const quote = (lang) => {
     const product = tr(PRODUCTS[e.product] || { en: e.product, ar: e.product }, lang);
     const url = k.abs(kevRel(e.cve), lang);
     const name = lang === 'ar' ? k.B.project.name_ar : k.B.project.name_en;
     const [before, after = ''] = tr(k.B.ui.kev_cite_src, lang).split('{url}');
     const vars = { name, date: dateLong(R.date, lang) };
-    return h('blockquote', { lang, dir: lang === 'ar' ? 'rtl' : 'ltr', 'data-quote': lang },
-      h('p', {}, k.tl('kev_cite', lang, { pct: percent(x.share, lang), place: k.tl('in_GCC', lang), product, cve: e.cve })),
-      h('p', {}, fill(before, vars), ltr(url), fill(after, vars)));
+    const sentence = k.tl('kev_cite', lang, { pct: percent(x.share), place: k.tl('in_GCC', lang), product, cve: e.cve }).split(e.cve);
+    return quoteBox(lang,
+      h('p', { class: 'q' }, sentence[0], cveId(e.cve), sentence[1]),
+      h('p', { class: 'src' }, fill(before, vars), ltr(url), fill(after, vars)));
   };
-  return h('div', { class: 'cite-issue' },
-    order.map(quote),
-    h('p', { class: 'copies' },
-      order.map((lang) => h('button', { type: 'button', class: 'textbtn', 'data-copy': lang, hidden: true }, k.t(lang === 'ar' ? 'copy_ar' : 'copy_en'))),
-      h('span', { class: 'done', 'aria-live': 'polite', 'data-copied': k.t('copied') })));
+  return h('div', { class: 'cite-issue' }, bothWays(k).map(quote), copies(k, bothWays(k)));
 }
 
 // The page of one exploited vulnerability: the Gulf's exposure, the way to each state, the series, the affected
@@ -992,37 +934,37 @@ function viewKev(k, cve) {
   const series = (R.history || []).filter((h0) => h0.kev && h0.kev[cve] && h0.kev[cve][1]).slice().reverse();
   const vendor = vendorNote(e);
   const main = [
-    h('div', { class: 'masthead slim' }, header(k, 'readiness'), strip(k)),
-    cover(k, { lines: [e.cve, product], standfirst, kind: 'page kev-cover' }),
-    ledger(k, 'exposure', k.t('kev_exposure_h'), [
-      h('ul', { class: 'facts' }, figRow('li', { 'data-rise': '' }, k.pct(x.share), k.t('kev_exposure_label', { product }), [
+    cover(k, { lines: [ltr(e.cve), nameNode(product)], standfirst }),
+    section(k, 'exposure', k.t('kev_exposure_h'), [
+      h('ul', { class: 'facts' }, figRow('li', {}, share(k, x.share), rich(k, 'kev_exposure_label', { product: nameNode(product) }, []), [
         basis(k.t('kev_row_basis', { exposed: k.num(x.exposed), announced: k.num(x.announced) })),
         h('span', {}, measuredLine(k, R, 'GCC')),
       ])),
-      h('p', { class: 'kev-name big', dir: 'ltr', lang: 'en', 'data-rise': '' }, e.name),
-      e.description ? h('p', { class: 'small soft', dir: 'ltr', lang: 'en', 'data-rise': '' }, e.description) : null,
-      e.ransomware === 'Known' ? h('p', { 'data-rise': '' }, h('span', { class: 'flag' }, k.t('kev_ransomware'))) : null,
-      h('nav', { class: 'places after', 'aria-label': k.t('readiness_places'), 'data-rise': '' }, h('ul', {}, states.map((c) => h('li', {}, h('a', { href: `${k.href(readinessRel(c))}#${cve.toLowerCase()}` }, k.place(c)))))),
-      h('p', { class: 'after small soft', 'data-rise': '' }, k.t('kev_states_note')),
-    ], { note: k.t('kev_added', { date: k.date(e.added) }), panel: false, cls: 'kev-exposure' }),
-    ledger(k, 'series', k.t('kev_series_h'), h('ol', { class: 'rows series-list' }, series.map((s0) => {
+      h('div', { class: 'original', dir: 'ltr', lang: 'en' },
+        h('p', { class: 'kev-name' }, e.name),
+        e.description ? h('p', { class: 'small soft' }, e.description) : null),
+      e.ransomware === 'Known' ? h('p', {}, h('span', { class: 'flag' }, k.t('kev_ransomware'))) : null,
+      placesNav(k, states, (c) => `${k.href(readinessRel(c))}#${cve.toLowerCase()}`, null, k.t('readiness_places')),
+      h('p', { class: 'source' }, k.t('kev_states_note')),
+    ], { note: k.t('kev_added', { date: k.date(e.added) }), cls: 'kev-exposure' }),
+    section(k, 'series', k.t('kev_series_h'), h('ol', { class: 'pairs series-list' }, series.map((s0) => {
       const [ex, an] = s0.kev[cve];
-      return figRow('li', { 'data-rise': '' }, k.pct((ex / an) * 100), k.date(s0.date), [basis(k.t('kev_row_basis', { exposed: k.num(ex), announced: k.num(an) }))]);
-    })), { note: k.t('kev_series_note'), cls: 'series' }),
-    ledger(k, 'versions', k.t('kev_versions_h'), [
-      h('ul', { class: 'ranges', 'data-rise': '' }, e.ranges.map((r) => h('li', {}, h('span', { class: 'r-product' }, productName(k, r.product)), ' ', h('bdi', { dir: 'ltr', class: 'r-range' }, rangeText(r))))),
-      h('p', { class: 'after', 'data-rise': '' }, k.t('kev_fix', { product })),
-      e.due ? h('p', { class: 'after small soft', 'data-rise': '' }, k.t('kev_due', { date: k.date(e.due) })) : null,
-    ], { note: k.t('kev_versions_note'), panel: false, cls: 'versions' }),
-    ledger(k, 'cite', k.t('kev_cite_h'), h('div', { 'data-rise': '' }, kevCite(k, R, e, x)), { panel: false, cls: 'cite-sec' }),
-    ledger(k, 'read', k.t('kev_sources_h'), h('ul', { class: 'refs' },
+      return figRow('li', {}, share(k, (ex / an) * 100), k.date(s0.date), [basis(k.t('kev_row_basis', { exposed: k.num(ex), announced: k.num(an) }))]);
+    })), { note: k.t('kev_series_note') }),
+    section(k, 'versions', k.t('kev_versions_h'), [
+      h('ul', { class: 'ranges' }, e.ranges.map((r) => h('li', {}, h('span', { class: 'r-product' }, productName(k, r.product)), ' ', h('bdi', { dir: 'ltr', class: 'r-range' }, rangeText(r))))),
+      h('p', { class: 'fix' }, k.t('kev_fix', { product })),
+      e.due ? h('p', { class: 'source' }, k.t('kev_due', { date: k.date(e.due) })) : null,
+    ], { note: k.t('kev_versions_note') }),
+    section(k, 'cite', k.t('kev_cite_h'), kevCite(k, R, e, x), { cls: 'cite-sec' }),
+    section(k, 'read', k.t('kev_sources_h'), h('ul', { class: 'refs' },
       h('li', {}, h('a', { href: `https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=${encodeURIComponent(cve)}`, rel: 'noopener' }, k.t('src_kev'))),
       h('li', {}, h('a', { href: `https://nvd.nist.gov/vuln/detail/${encodeURIComponent(cve)}`, rel: 'noopener' }, k.t('src_nvd'))),
       vendor ? h('li', {}, h('a', { href: vendor, rel: 'noopener' }, k.t('kev_src_vendor'))) : null,
       h('li', {}, h('a', { href: k.href('readiness/') }, k.t('readiness_back'))),
-      h('li', {}, h('a', { href: k.href('readiness/feed.xml') }, k.t('readiness_feed_note')))), { panel: false, cls: 'read' }),
+      h('li', {}, h('a', { href: k.href('readiness/feed.xml') }, k.t('readiness_feed_note'))))),
   ];
-  return { title: `${e.cve} · ${product}`, description: `${standfirst} ${k.t('kev_cite', { pct: k.pct(x.share), place: k.t('in_GCC'), product, cve })}.`, main };
+  return { active: 'readiness', title: `${e.cve} · ${product}`, description: `${standfirst} ${k.t('kev_cite', { pct: k.pct(x.share), place: k.t('in_GCC'), product, cve })}.`, main };
 }
 
 /* ---------- the CIS Controls: what can be seen from outside for each safeguard ---------- */
@@ -1030,37 +972,32 @@ function viewKev(k, cve) {
 // The evidence for one safeguard in one place: each check it rests on with its share of domains passing, and each
 // figure of the readiness index with its share of sites meeting it. Every share reads the same way: what meets it.
 function cisEvidenceRow(k, place, x) {
-  if (x.kind === 'check') {
-    return figRow('li', { 'data-rise': '' }, x.of ? k.pct(x.share) : k.t('no_data'),
-      h('a', { href: k.href(`standards/${SLUGS[x.id]}/`) }, k.P(k.B.checks[x.id].short)),
-      x.of ? [basis(k.t('of_count', { pass: k.num(x.pass), measured: k.num(x.of) }))] : null);
-  }
-  const label = h('a', { href: k.href(readinessRel(place)) }, k.t(`cis_ev_${x.id}`));
-  if (x.pending) return figRow('li', { 'data-rise': '' }, k.t('no_data'), label, [basis(k.t('cis_pending'))]);
-  return figRow('li', { 'data-rise': '' }, x.of ? k.pct(x.share) : k.t('no_data'), label,
-    x.of ? [basis(k.t('cis_ev_sites', { pass: k.num(x.pass), sites: k.words(x.of, 'w_site') }))] : null);
+  const label = x.kind === 'check'
+    ? h('a', { href: k.href(`standards/${SLUGS[x.id]}/`) }, k.P(k.B.checks[x.id].short))
+    : h('a', { href: k.href(readinessRel(place)) }, k.t(`cis_ev_${x.id}`));
+  if (x.pending) return figRow('li', {}, k.t('no_data'), label, [basis(k.t('cis_pending'))]);
+  const counts = x.kind === 'check' ? k.t('of_count', { pass: k.num(x.pass), measured: k.num(x.of) }) : k.t('cis_ev_sites', { pass: k.num(x.pass), sites: k.words(x.of, 'w_site') });
+  return figRow('li', {}, x.of ? share(k, x.share) : k.t('no_data'), label, x.of ? [basis(counts)] : null);
 }
 
 function cisList(k, place) {
   const C = k.B.cis;
   return h('ol', { class: 'cis-list' }, cisFigures(C, k.D.summary, k.D.readiness, place).map((g) => h('li', { class: 'cis-sg', id: `cis-${g.id.replace('.', '-')}` },
-    h('h3', { class: 'cis-h', 'data-rise': '' },
-      h('span', { class: 'cis-n' }, ltr(g.id)), ' ',
-      h('span', { class: 'cis-t' }, k.P(g.title))),
-    h('p', { class: 'cis-c small soft', 'data-rise': '' }, h('span', { class: 'cis-ig' }, k.t('cis_ig', { n: Math.min(...g.ig) })), ' ', ltr(`CIS ${g.control}`), ' ', k.P(C.controls[g.control])),
-    h('ul', { class: 'rows cis-ev' }, g.evidence.map((x) => cisEvidenceRow(k, place, x))))));
+    h('div', { class: 'cis-head' },
+      h('h3', { class: 'cis-h' }, h('span', { class: 'cis-n' }, ltr(g.id)), ' ', h('span', { class: 'cis-t' }, k.P(g.title))),
+      h('p', { class: 'cis-c small soft' }, ltr(`CIS ${g.control}`), ' ', k.P(C.controls[g.control]), ' ', h('span', { class: 'cis-ig' }, k.t('cis_ig', { n: Math.min(...g.ig) })))),
+    h('ul', { class: 'cis-ev' }, g.evidence.map((x) => cisEvidenceRow(k, place, x))))));
 }
 
 function cisCredit(k) {
-  return h('p', { class: 'after small soft', 'data-rise': '' }, k.t('cis_credit'), ' ',
+  return h('p', { class: 'source' }, k.t('cis_credit'), ' ',
     h('a', { href: k.B.cis.source, rel: 'noopener' }, k.t('cis_more')), ' ',
     h('a', { href: k.B.cis.licence, rel: 'license noopener' }, k.t('cis_licence')));
 }
 
 // The section on the page of a state: its own figures against each safeguard, never another state's.
 function cisSection(k, cc) {
-  return ledger(k, 'cis', k.t('cis_h_state', { place: k.t(`in_${cc}`) }), [cisList(k, cc), h('p', { class: 'after', 'data-rise': '' }, h('a', { href: k.href('cis/') }, k.t('cis_page_more'))), cisCredit(k)],
-    { note: k.t('cis_note'), cls: 'cis' });
+  return section(k, 'cis', k.t('cis_h_state', { place: k.t(`in_${cc}`) }), [cisList(k, cc), h('p', {}, h('a', { href: k.href('cis/') }, k.t('cis_page_more'))), cisCredit(k)], { note: k.t('cis_note') });
 }
 
 function viewCis(k) {
@@ -1068,13 +1005,11 @@ function viewCis(k) {
   const states = Object.keys(k.B.scope.countries);
   const standfirst = k.t('cis_intro', { place: k.t('in_GCC') });
   const main = [
-    h('div', { class: 'masthead slim' }, header(k, 'standards'), strip(k)),
-    cover(k, { lines: [k.t('cis_title')], standfirst, kind: 'page' }),
-    h('section', { class: 'lede', 'aria-labelledby': 'cis-why-h' }, h('h2', { id: 'cis-why-h', class: 'sr' }, k.t('cis_title')), h('p', { class: 'statement', 'data-rise': '' }, k.t('cis_why'))),
-    s ? ledger(k, 'cis', k.t('cis_h_state', { place: k.t('in_GCC') }), [cisList(k, 'GCC'), cisCredit(k)], { note: k.t('cis_note'), cls: 'cis' }) : null,
-    ledger(k, 'cis-states', k.t('cis_states'), h('nav', { class: 'places', 'aria-label': k.t('cis_states'), 'data-rise': '' }, h('ul', {}, states.map((c) => h('li', {}, h('a', { href: `${k.href(`countries/${c.toLowerCase()}/`)}#cis` }, k.place(c)))))), { panel: false, cls: 'cis-states' }),
+    cover(k, { lines: [k.t('cis_title')], standfirst }),
+    s ? section(k, 'cis', k.t('cis_h_state', { place: k.t('in_GCC') }), [cisList(k, 'GCC'), cisCredit(k)], { note: k.t('cis_note') }) : null,
+    section(k, 'cis-states', k.t('cis_states'), placesNav(k, states, (c) => `${k.href(`countries/${c.toLowerCase()}/`)}#cis`, null, k.t('cis_states'))),
   ];
-  return { title: k.t('cis_title'), description: standfirst, main };
+  return { active: 'standards', title: k.t('cis_title'), description: standfirst, main };
 }
 
 /* ---------- the readiness report: the same figures as sheets of A4, to print, to send and to keep as PDF ---------- */
@@ -1128,19 +1063,19 @@ function viewReport(k) {
   const photo = pictureOf(k, states[(R.history.length + 2) % states.length]);
   const measured = R.kev.filter((e) => exposureOf(g, e.cve));
   const silent = R.kev.filter((e) => !exposureOf(g, e.cve));
-  const key = (fig, label, detail) => figRow('li', {}, fig, label, detail ? [basis(detail)] : null);
-  const cover = sheet('cover-sheet',
-    h('p', { class: 'r-name' }, name),
+  const key = (v, label, detail) => figRow('li', {}, share(k, v), label, detail ? [basis(detail)] : null);
+  const front = sheet('cover-sheet',
+    h('p', { class: 'r-name' }, mark(), name),
     h('h1', { class: 'r-title' }, k.t('report_title')),
     h('p', { class: 'r-kicker' }, k.t('report_kicker')),
     h('p', { class: 'r-date' }, k.t('report_census', { date: k.date(R.date) })),
     h('p', { class: 'r-intro' }, k.t('report_intro')),
     h('h2', { class: 'r-h' }, k.t('report_key_h')),
     h('ul', { class: 'r-keys' },
-      key(k.pct((g.sites / g.live) * 100), k.t('report_key_sites'), [ltr(`${k.num(g.sites)} / ${k.num(g.live)}`), ' · ', k.t('report_census', { date: k.date(R.date) })]),
-      kev ? key(k.pct(kev.x.share), rich(k, 'report_key_kev', { product: productName(k, kev.e.product), cve: cveId(kev.e.cve) }, []), k.t('kev_row_basis', { exposed: k.num(kev.x.exposed), announced: k.num(kev.x.announced) })) : null,
-      eol ? key(k.pct((eol[1].eol / eol[1].versioned) * 100), rich(k, 'report_key_eol', { product: productName(k, eol[0]) }, []), k.t('eol_row_basis', { eol: k.num(eol[1].eol), versioned: k.num(eol[1].versioned) })) : null,
-      key(k.pct((g.announce.version / g.sites) * 100), k.t('report_key_version'), k.t('announce_of', { n: k.num(g.announce.version), sites: k.num(g.sites) }))),
+      key((g.sites / g.live) * 100, k.t('report_key_sites'), [ltr(`${k.num(g.sites)} / ${k.num(g.live)}`), ' · ', k.t('report_census', { date: k.date(R.date) })]),
+      kev ? key(kev.x.share, rich(k, 'report_key_kev', { product: productName(k, kev.e.product), cve: cveId(kev.e.cve) }, []), k.t('kev_row_basis', { exposed: k.num(kev.x.exposed), announced: k.num(kev.x.announced) })) : null,
+      eol ? key((eol[1].eol / eol[1].versioned) * 100, rich(k, 'report_key_eol', { product: productName(k, eol[0]) }, []), k.t('eol_row_basis', { eol: k.num(eol[1].eol), versioned: k.num(eol[1].versioned) })) : null,
+      key((g.announce.version / g.sites) * 100, k.t('report_key_version'), k.t('announce_of', { n: k.num(g.announce.version), sites: k.num(g.sites) }))),
     h('figure', { class: 'r-photo' }, img(k, photo, 'wide', { eager: true }), h('figcaption', {}, k.P(photo.caption))));
   // Sheets are numbered as they come; the cover counts as the first and carries no number.
   let n = 1;
@@ -1154,12 +1089,12 @@ function viewReport(k) {
       h('tbody', {}, rows.map((e) => {
         const x = exposureOf(g, e.cve);
         return h('tr', {},
-          h('td', { class: 'n share' }, ltr(k.pct(x.share)), bar(x.share)),
+          h('td', { class: 'n share' }, share(k, x.share), bar(x.share)),
           h('th', { scope: 'row' }, h('span', { class: 'r-cve' }, productName(k, e.product), ' ', cveId(e.cve)), h('span', { class: 'r-sub', dir: 'ltr', lang: 'en' }, e.name), e.ransomware === 'Known' ? h('span', { class: 'flag' }, k.t('kev_ransomware')) : null),
           h('td', { class: 'n' }, ltr(`${k.num(x.exposed)} / ${k.num(x.announced)}`)),
           h('td', { class: 'n' }, k.date(e.added)));
       }))),
-    silent.length && i === chunks.length - 1 ? h('p', { class: 'r-note' }, rich(k, 'kev_silent', { n: k.num(silent.length), products: listedNodes(k, [...new Set(silent.map((e) => e.product))].map((id) => productName(k, id))) }, [])) : null));
+    silent.length && i === chunks.length - 1 ? h('p', { class: 'r-note' }, silentText(k, silent)) : null));
   const eolRows = eolItems(g);
   const a = g.announce;
   const softSheet = sheet('',
@@ -1169,7 +1104,7 @@ function viewReport(k) {
     h('table', { class: 'r-table' },
       h('thead', {}, h('tr', {}, h('th', { scope: 'col', class: 'n' }, k.t('report_col_share')), h('th', { scope: 'col' }, k.t('report_col_product')), h('th', { scope: 'col', class: 'n' }, k.t('report_col_eol')), h('th', { scope: 'col' }, k.t('report_col_cycles')))),
       h('tbody', {}, eolRows.map(([id, x]) => h('tr', {},
-        h('td', { class: 'n share' }, ltr(k.pct((x.eol / x.versioned) * 100)), bar((x.eol / x.versioned) * 100)),
+        h('td', { class: 'n share' }, share(k, (x.eol / x.versioned) * 100), bar((x.eol / x.versioned) * 100)),
         h('th', { scope: 'row' }, productName(k, id)),
         h('td', { class: 'n' }, ltr(`${k.num(x.eol)} / ${k.num(x.versioned)}`)),
         h('td', {}, ltr(Object.entries(x.cycles || {}).sort((p0, p1) => p1[1] - p0[1]).slice(0, 3).map(([c]) => c).join('  ·  '))))))),
@@ -1177,7 +1112,7 @@ function viewReport(k) {
     h('p', { class: 'r-note' }, k.t('announce_note')),
     h('table', { class: 'r-table' },
       h('tbody', {}, [['announce_server', a.server], ['announce_version', a.version], ['announce_cms', a.cms], ['announce_front', a.front]].map(([key0, n]) => h('tr', {},
-        h('td', { class: 'n share' }, ltr(k.pct((n / g.sites) * 100)), bar((n / g.sites) * 100)),
+        h('td', { class: 'n share' }, share(k, (n / g.sites) * 100), bar((n / g.sites) * 100)),
         h('th', { scope: 'row' }, k.t(key0)),
         h('td', { class: 'n' }, ltr(`${k.num(n)} / ${k.num(g.sites)}`)))))));
   const cisSheet = k.D.summary ? sheet('',
@@ -1189,7 +1124,7 @@ function viewReport(k) {
       cisFigures(k.B.cis, k.D.summary, R, 'GCC').map((g) => h('tbody', {},
         h('tr', { class: 'group' }, h('th', { colspan: 3, scope: 'colgroup' }, h('span', { class: 'r-sg' }, ltr(g.id), ' ', k.P(g.title)), ' ', h('span', { class: 'r-ig' }, k.t('cis_ig', { n: Math.min(...g.ig) })))),
         g.evidence.map((x) => h('tr', {},
-          h('td', { class: 'n share' }, x.of ? [ltr(k.pct(x.share)), bar(x.share)] : k.t('no_data')),
+          h('td', { class: 'n share' }, x.of ? [share(k, x.share), bar(x.share)] : k.t('no_data')),
           h('th', { scope: 'row' }, x.kind === 'check' ? k.P(k.B.checks[x.id].short) : k.t(`cis_ev_${x.id}`)),
           h('td', { class: 'n' }, x.of ? ltr(`${k.num(x.pass)} / ${k.num(x.of)}`) : '')))))),
     h('p', { class: 'r-note' }, k.t('cis_credit'))) : null;
@@ -1200,7 +1135,7 @@ function viewReport(k) {
   const methodSheet = sheet('',
     sheetHead(k, R, ++n),
     h('h2', { class: 'r-h2' }, k.t('report_method_h')),
-    k.B.ui.readiness_how.map((x) => h('p', { class: 'r-p' }, tr(x, k.lang))),
+    k.B.ui.readiness_how.map((x) => h('p', { class: 'r-p' }, k.P(x))),
     h('p', { class: 'r-p' }, k.t('report_states')),
     h('h2', { class: 'r-h2' }, k.t('readiness_sources_h')),
     h('ul', { class: 'r-sources' },
@@ -1208,12 +1143,8 @@ function viewReport(k) {
       h('li', {}, k.t('src_nvd'), read(src.nvd), ' ', ltr('nvd.nist.gov')),
       h('li', {}, k.t('src_eol'), read(src.eol), ' ', ltr('endoflife.date'))),
     h('h2', { class: 'r-h2' }, k.t('report_cite_h')),
-    h('div', { class: 'cite-issue' },
-      (k.lang === 'ar' ? ['ar', 'en'] : ['en', 'ar']).map((lang) => h('blockquote', { lang, dir: lang === 'ar' ? 'rtl' : 'ltr', 'data-quote': lang }, h('p', {}, cite(lang)))),
-      h('p', { class: 'copies' },
-        (k.lang === 'ar' ? ['ar', 'en'] : ['en', 'ar']).map((lang) => h('button', { type: 'button', class: 'textbtn', 'data-copy': lang, hidden: true }, k.t(lang === 'ar' ? 'copy_ar' : 'copy_en'))),
-        h('span', { class: 'done', 'aria-live': 'polite', 'data-copied': k.t('copied') }))),
-    h('p', { class: 'r-imprint' }, k.t('foot_imprint'), ' ', k.t('foot_author', { author: k.P(k.B.project.author) })));
+    h('div', { class: 'cite-issue' }, bothWays(k).map((lang) => { const [before, after = ''] = cite(lang).split(k.abs(REPORT_REL, lang)); return quoteBox(lang, h('p', {}, before, ltr(k.abs(REPORT_REL, lang)), after)); }), copies(k, bothWays(k))),
+    h('p', { class: 'r-imprint' }, k.t('foot_note'), ' ', k.t('foot_imprint')));
   const bar0 = h('div', { class: 'report-bar' },
     h('p', {}, k.t('report_page_note')),
     h('ul', {},
@@ -1221,11 +1152,10 @@ function viewReport(k) {
       h('li', {}, h('a', { href: reportPdf(k.other), download: '', hreflang: k.other }, k.t('report_pdf_other'))),
       h('li', {}, h('button', { type: 'button', class: 'textbtn', 'data-print': '', hidden: true }, k.t('report_print')))));
   const main = [
-    h('div', { class: 'masthead report-top' }, header(k, 'readiness')),
     bar0,
-    h('div', { class: 'sheets' }, cover, kevSheets, softSheet, cisSheet, methodSheet),
+    h('div', { class: 'sheets' }, front, kevSheets, softSheet, cisSheet, methodSheet),
   ];
-  return { title: `${k.t('report_title')} · ${k.date(R.date)}`, description: k.t('report_intro'), main };
+  return { active: 'readiness', title: `${k.t('report_title')} · ${k.date(R.date)}`, description: k.t('report_intro'), main };
 }
 
 // The readiness on the home page: the newest exploited vulnerability the Gulf's sites announce a version for and
@@ -1235,23 +1165,24 @@ function readinessSection(k) {
   const p = R ? R.places.GCC : null;
   const top = R ? R.kev.map((e) => ({ e, x: exposureOf(p, e.cve) })).find((r) => r.x) : null;
   const eol = p ? eolItems(p).sort((a, b) => b[1].eol - a[1].eol || b[1].versioned - a[1].versioned)[0] : null;
-  const more = h('p', { class: 'after', 'data-rise': '' }, h('a', { href: k.href('readiness/') }, k.t('readiness_more')));
-  const body = R ? [
-    top || eol ? h('ul', { class: 'facts ready' },
-      top ? figRow('li', { 'data-rise': '' }, k.pct(top.x.share), h('a', { href: `${k.href('readiness/')}#${top.e.cve.toLowerCase()}` }, productName(k, top.e.product), ' ', cveId(top.e.cve)), [
-        h('span', { class: 'kev-name', dir: 'ltr', lang: 'en' }, top.e.name),
+  const body = [
+    top || eol ? h('ul', { class: 'facts pairs' },
+      top ? figRow('li', {}, share(k, top.x.share), h('a', { href: `${k.href('readiness/')}#${top.e.cve.toLowerCase()}` }, productName(k, top.e.product), ' ', cveId(top.e.cve)), [
+        // CISA names a vulnerability in English only, so the Arabic home page leaves the name to the readiness page.
+        k.lang === 'en' ? h('span', { class: 'kev-name' }, top.e.name) : null,
         basis(k.t('kev_row_basis', { exposed: k.num(top.x.exposed), announced: k.num(top.x.announced) })),
         h('span', {}, k.t('kev_added', { date: k.date(top.e.added) })),
       ]) : null,
-      eol ? figRow('li', { 'data-rise': '' }, k.pct((eol[1].eol / eol[1].versioned) * 100), h('a', { href: `${k.href('readiness/')}#eol` }, rich(k, 'eol_home_label', { product: productName(k, eol[0]) }, [])), [
+      eol ? figRow('li', {}, share(k, (eol[1].eol / eol[1].versioned) * 100), h('a', { href: `${k.href('readiness/')}#eol` }, rich(k, 'eol_home_label', { product: productName(k, eol[0]) }, [])), [
         basis(k.t('eol_row_basis', { eol: k.num(eol[1].eol), versioned: k.num(eol[1].versioned) })),
-      ]) : null) : h('p', { class: 'lead', 'data-rise': '' }, k.t('kev_none')),
-    h('p', { class: 'source after', 'data-rise': '' }, measuredLine(k, R, 'GCC')),
-    more,
-  ] : [h('p', { class: 'lead', 'data-rise': '' }, k.t('readiness_pending')), more];
-  body.push(h('p', { class: 'after', 'data-rise': '' }, h('a', { href: k.href(REPORT_REL) }, k.t('readiness_report_link'))));
-  body.push(h('p', { class: 'after', 'data-rise': '' }, h('a', { href: k.href('cis/') }, k.t('cis_home_link'))));
-  return ledger(k, 'ready', k.t('readiness_title'), body, { note: k.t('readiness_home_note'), panel: false, cls: 'ready' });
+      ]) : null) : h('p', { class: 'lead' }, k.t(R ? 'kev_none' : 'readiness_pending')),
+    R ? h('p', { class: 'source' }, measuredLine(k, R, 'GCC')) : null,
+    h('p', { class: 'more' },
+      h('a', { href: k.href('readiness/') }, k.t('readiness_more')), ' ',
+      h('a', { href: k.href(REPORT_REL) }, k.t('readiness_report_link')), ' ',
+      h('a', { href: k.href('cis/') }, k.t('cis_home_link'))),
+  ];
+  return section(k, 'ready', k.t('readiness_title'), body, { note: k.t('readiness_home_note') });
 }
 
 /* ---------- the launch film ---------- */
@@ -1271,29 +1202,30 @@ function filmVideo(k, lang) {
 }
 
 function viewFilm(k) {
-  const order = k.lang === 'ar' ? ['ar', 'en'] : ['en', 'ar'];
   const film = (lang) => {
     const base = `/film/gbaseline-film-${lang}`;
     return h('section', { class: 'film', 'aria-labelledby': `film-${lang}-h` },
       h('h2', { id: `film-${lang}-h` }, k.t(lang === 'ar' ? 'film_ar' : 'film_en')),
-      h('div', { class: 'film-box', 'data-still': '' }, filmVideo(k, lang)),
+      h('div', { class: 'film-box' }, filmVideo(k, lang)),
       h('ul', { class: 'downloads' },
         h('li', {}, h('a', { href: `${base}.mp4`, download: '' }, k.t('film_dl_mp4'))),
         h('li', {}, h('a', { href: `${base}.vtt`, download: '' }, k.t('film_dl_vtt'))),
         h('li', {}, h('a', { href: `${base}.srt`, download: '' }, k.t('film_dl_srt')))));
   };
-  const body = [
-    ...order.map(film),
-    h('section', { 'aria-labelledby': 'film-about-h' }, h('h2', { id: 'film-about-h' }, k.t('film_about_h')), k.B.ui.film_about.map((x) => h('p', {}, tr(x, k.lang)))),
+  const main = [
+    cover(k, { lines: [k.t('film_title')], standfirst: k.t('film_intro') }),
+    h('div', { class: 'wrap films' }, bothWays(k).map(film)),
+    section(k, 'since', k.t('film_since_h'), h('p', {}, k.t('film_since'))),
+    section(k, 'made', k.t('film_about_h'), h('ul', { class: 'bullets' }, k.B.ui.film_about.map((x) => h('li', {}, k.P(x))))),
   ];
-  return { title: k.t('film_title'), description: k.t('film_intro'), main: textPage(k, null, { lines: [k.t('film_title')], standfirst: k.t('film_intro'), span: true }, body) };
+  return { active: null, title: k.t('film_title'), description: k.t('film_intro'), main };
 }
 
 /* ---------- not found ---------- */
 
 function viewNotFound(k) {
-  const body = [h('p', { class: 'lead' }, k.t('nf_body')), h('ul', { class: 'downloads' }, h('li', {}, h('a', { href: k.href('') }, k.t('nf_home'))), h('li', {}, h('a', { href: k.href('issues/') }, k.t('issues_title'))))];
-  return { title: k.t('nf_title'), description: k.t('nf_body'), main: textPage(k, null, { lines: [k.t('nf_title')] }, body) };
+  const action = h('p', { class: 'actions' }, h('a', { class: 'btn', href: k.href('') }, k.t('nf_home')), h('a', { class: 'textbtn', href: k.href('issues/') }, k.t('issues_title')));
+  return { active: null, title: k.t('nf_title'), description: k.t('nf_body'), main: [cover(k, { lines: [k.t('nf_title')], standfirst: k.t('nf_body'), action })] };
 }
 
 /* ---------- a whole page ---------- */
@@ -1319,6 +1251,7 @@ export function page(ctx) {
   else v = viewNotFound(k);
   const body = h('div', { class: `site p-${r.page}`, id: 'top' },
     h('a', { class: 'skip', href: '#main' }, k.t('skip')),
+    header(k, v.active),
     h('main', { id: 'main', tabindex: '-1' }, v.main),
     footer(k),
     // The report is a sheet to print, so nothing opens over it.

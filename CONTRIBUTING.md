@@ -9,7 +9,7 @@ The project has a few rules that are not up for debate in a pull request, becaus
 - **No domain is named next to a result.** Nothing published lists, ranks or singles out an organisation. The live check answers for the one domain someone typed and keeps nothing.
 - **The states are never ranked or set side by side.** The home page shows the Arabian Gulf as a whole; each state has its own page with its own figures.
 - **Every word exists in Arabic and in English.** Words live in `data/src/ui.json` and `data/src/checks.json`, and a test fails when one language is missing.
-- **Arabic is written as Arabic.** A sentence ends with one full stop and its clauses are joined with connectives (و، ف، ثم، لكن، بينما، لذلك). The browser checks fail when a period cuts a sentence before its connective. The terms follow the Gulf regulators' own publications.
+- **Arabic is written as Arabic, never translated word for word.** A sentence ends with one full stop, its clauses are joined with connectives (و، ف، ثم، لكن، بينما، لذلك) and parted by the Arabic comma. An Arabic word stands before every Latin name, so a one letter word never leans on one, and no sentence runs past 36 words. `test/helpers.mjs` holds these rules with the list of words readers stumbled on, and the tests fail when one comes back. The terms follow the Gulf regulators' own publications.
 - **The Gulf is the Arabian Gulf**, in every language and every file, photograph credits and metadata included. A test reads them all.
 
 ## Setting up

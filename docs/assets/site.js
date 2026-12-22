@@ -1,6 +1,5 @@
 // What the browser adds to a printed page: old addresses sent to their new pages, tabs over the sector panels,
-// the copy buttons on every citation, the live check, and the motion that brings in each section. Every page
-// reads in full without it.
+// the copy buttons on every citation and the live check. Every page reads in full without it.
 import { toDom } from './vnode.js';
 import { guide } from './guide.js';
 
@@ -240,32 +239,11 @@ async function live() {
   if (asked) { input.value = asked; run(); }
 }
 
-// Each part rises in as it arrives, a little after the one before it in the same block; the parts already on screen
-// rise as the page opens, with the title. Nothing is hidden when motion is reduced or the observer is missing.
-function motion() {
-  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const parts = [...doc.querySelectorAll('[data-rise]')];
-  const order = new Map();
-  for (const n of parts) {
-    const i = order.get(n.parentElement) || 0;
-    order.set(n.parentElement, i + 1);
-    n.style.setProperty('--i', String(Math.min(i, 6)));
-  }
-  root.classList.add('motion');
-  const io = new IntersectionObserver((entries) => {
-    for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.01 });
-  // Two frames later, so what is on screen is painted at its starting point once and then rises.
-  requestAnimationFrame(() => requestAnimationFrame(() => { for (const n of parts) io.observe(n); }));
-  addEventListener('beforeprint', () => parts.forEach((p) => p.classList.add('in')));
-}
-
 if (!legacy()) {
   tabs();
   copies();
   printing();
   stamp();
-  motion();
   live();
   guide();
 }

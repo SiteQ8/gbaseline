@@ -16,23 +16,51 @@ export const sentencePeriods = (s) => (clean(s).match(/\./g) || []).length;
 export const digits = (s) => (stripPlaceholders(s).match(/\d+/g) || []).sort();
 const latinTokens = (s) => clean(s).match(/[A-Za-z][A-Za-z0-9/&+-]*/g) || [];
 
-// An Arabic sentence: one period, at the end; clauses joined with connectives, never commas, semicolons or colons.
-export function arabicSentence(ar, where) {
+// Words readers stumbled on, each with a plain one in its place: a domain in use is نطاق نشط, a resolver is خادم DNS,
+// the readiness index is مؤشر الجاهزية, a security fix is a تحديث, and a photograph anyone may use says so. The site is
+// a weekly report on internet domains, never an "open measurement" of "public domains", which are English in Arabic
+// letters. Two of the rest read two ways without vowel marks: عامين is also "two years", and in تظهر إصدارا nobody can
+// tell whether the site shows a version or a version shows.
+const RETIRED = /قياس[^،.]{0,16} مفتوح|النطاقات العامة|عامين|المقيس|الصفحة الأولى|تظهر (?:إصدار|رقم|نوع|نظام|الإصدار|أحدث)|استعدادية|الملك العام|كتالوج|ترقيع|إصدار(ا|ات)? مصاب|نطاق(ا|ان|ات)? (حي|حية|حيا|حيان)(?![ء-ي])|المحلل|محللين|محللان|مصافحة|يصافح|مدخل BibTeX|الماسح|وكيل مستخدم|وسم المولد|غير حاسم/;
+const words = (s) => s.split(/\s+/).filter(Boolean).length;
+// The sentence with a word in place of each placeholder, version and name, so only its own marks are left to read.
+const shape = (s) => stripNames(s.replace(/\{[^}]*\}/g, 'س').replace(/\d+(?:\.\d+)+/g, '1'));
+
+// What holds for any Arabic on the site: a comma parts clauses and the items of a list, a colon opens a list, neither
+// has a space before it and both have one after, and nothing runs on so long that the reader loses its start.
+function arabicProse(ar, where) {
   assert.ok(ARABIC.test(ar), `${where}: Arabic text expected`);
-  assert.ok(ar.trim().endsWith('.'), `${where}: must end with a period`);
-  assert.equal(sentencePeriods(ar), 1, `${where}: a period may only close the sentence`);
-  assert.ok(!/[،؛]/.test(ar), `${where}: no Arabic comma or semicolon`);
-  assert.ok(!/[,;:]/.test(stripPlaceholders(ar)), `${where}: join clauses with connectives, not Latin punctuation`);
+  const s = shape(ar);
+  assert.ok(!/[؛,;]/.test(s), `${where}: the Arabic comma parts the clauses, with no semicolon and no Latin comma`);
+  assert.ok(!/\s[،:.؟]/.test(s), `${where}: no space before a mark`);
+  assert.ok(!/[،:](?=\S)/.test(s), `${where}: a space after a comma or a colon`);
+  assert.ok(!/\s{2}|[\u00A0\u2000-\u200A\u202F]/.test(ar), `${where}: one plain space between words`);
+  // A one letter word leans on the next one, so an Arabic word stands before every Latin name, and two bare numbers
+  // never stand side by side with only a comma between them.
+  assert.ok(!/(?:^|[\s(])[وفبكل][A-Za-z]/.test(ar), `${where}: a one letter Arabic word leans on a Latin one`);
+  assert.ok(!/(?:\{(?:n|issue)\}|\d)،\s*(?:\{date\}|\d)/.test(ar), `${where}: two numbers with only a comma between them`);
+  assert.ok(!RETIRED.test(ar), `${where}: "${(ar.match(RETIRED) || [])[0]}" has a plainer word`);
+  for (const run of s.split(/[،:.؟()]/)) assert.ok(words(run) <= 20, `${where}: ${words(run)} words without a pause in "${run.trim()}"`);
   for (const tok of latinTokens(ar)) assert.match(tok, /^[A-Z0-9]/, `${where}: stray lowercase Latin word "${tok}"`);
 }
 
-// An Arabic label, title or question: no period at all, the same punctuation and token rules.
+// Arabic sentences: each one is whole and ends with a full stop, and none opens with the connective that would have
+// joined it to the one before.
+export function arabicSentence(ar, where) {
+  arabicProse(ar, where);
+  assert.ok(ar.trim().endsWith('.'), `${where}: must end with a period`);
+  const parts = shape(ar).trim().split(/(?<=\.)\s+/);
+  for (const p of parts) assert.ok(words(p) <= 36, `${where}: a sentence of ${words(p)} words`);
+  for (const p of parts.slice(1)) assert.ok(!OPENS_JOINED.test(p), `${where}: "${p.slice(0, 24)}" belongs to the sentence before it`);
+}
+
+// و or ف standing for "and" or "so" at the head of a sentence, and not the first letter of a word such as وصلت or في.
+export const OPENS_JOINED = /^(?:و(?=ال|لا |لم |لن |قد |هذ|هو |هي |كل |في |من |على |إذا |إن |ي[ء-ي]{3})|ف(?=ال|لا |لم |لن |قد |إن |هو |هي |كل |ي[ء-ي]{3})(?!يديو))/;
+
+// An Arabic label, title or question: no period at all, the same marks and token rules.
 export function arabicLabel(ar, where) {
-  assert.ok(ARABIC.test(ar), `${where}: Arabic text expected`);
+  arabicProse(ar, where);
   assert.equal(sentencePeriods(ar), 0, `${where}: a label carries no period`);
-  assert.ok(!/[،؛]/.test(ar), `${where}: no Arabic comma or semicolon`);
-  assert.ok(!/[,;:]/.test(stripPlaceholders(ar)), `${where}: no Latin punctuation in a label`);
-  for (const tok of latinTokens(ar)) assert.match(tok, /^[A-Z0-9]/, `${where}: stray lowercase Latin word "${tok}"`);
 }
 
 export function pair(en, ar, where) {

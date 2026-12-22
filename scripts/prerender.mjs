@@ -8,6 +8,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, rmSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { createHash } from 'node:crypto';
 import { page, routes, pathOf, LANGS, issueCount, issueOf, kit, FILM, filmFile, listed, kevMeasured, kevRel } from '../docs/assets/views.js';
 import { PRODUCTS } from '../docs/assets/engine/software.js';
 import { cisFigures } from '../docs/assets/engine/cis.js';
@@ -22,6 +23,12 @@ const here = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const cspFor = (B) => `default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflare-dns.com https://dns.google${B && B.project && B.project.probe ? ` ${new URL(B.project.probe).origin}` : ''}; object-src 'none'; base-uri 'self'; form-action 'self'`;
 export const CSP = cspFor(null);
 const COLOUR = '#0f1928';
+// The styles and the script carry a stamp of their own content, so a browser never lays out a new page with the file
+// it kept from an earlier visit.
+const stamped = (file) => `/assets/${file}?v=${createHash('sha256').update(readFileSync(join(here, 'docs/assets', file))).digest('hex').slice(0, 8)}`;
+const FONTS = stamped('fonts.css');
+const STYLES = stamped('styles.css');
+const SCRIPT = stamped('site.js');
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -56,7 +63,7 @@ export function readinessDataset(B, D, lang, k) {
     creator: person,
     publisher: person,
     keywords: lang === 'ar'
-      ? ['الثغرات المستغلة', 'الاستعدادية', 'الخليج العربي', 'CISA KEV', 'نهاية الدعم', 'بيانات مفتوحة']
+      ? ['الثغرات المستغلة', 'مؤشر الجاهزية', 'الخليج العربي', 'CISA KEV', 'انتهاء الدعم', 'بيانات مفتوحة']
       : ['exploited vulnerabilities', 'readiness', 'Arabian Gulf', 'GCC', 'CISA KEV', 'end of life', 'open data'],
     spatialCoverage: Object.values(B.scope.countries).map((c) => ({ '@type': 'Country', name: tr(c, lang) })),
     temporalCoverage: `${R.history.length ? R.history[0].date : R.date}/..`,
@@ -95,7 +102,7 @@ export function dataset(B, D, lang) {
     temporalCoverage: `${first}/..`,
     ...(s ? { dateModified: s.date, version: String(s.issue) } : {}),
     variableMeasured: CHECKS.map((c) => tr(B.checks[c.id].title, lang)),
-    measurementTechnique: lang === 'ar' ? 'قراءة الإعدادات العامة عبر محللين عامين وطلبات HTTPS وTLS عادية' : 'Public configuration read through two public DNS resolvers and ordinary HTTPS and TLS requests',
+    measurementTechnique: lang === 'ar' ? 'قراءة الإعدادات التي يراها أي زائر عبر خادمي DNS مستقلين وطلبات HTTPS عادية' : 'Public configuration read through two public DNS resolvers and ordinary HTTPS and TLS requests',
     distribution: [
       { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: `${site}/data/open/latest.csv` },
       { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: `${site}/data/open/history.csv` },
@@ -203,13 +210,14 @@ export function documentFor(data, route, lang) {
     `<meta name="theme-color" content="${COLOUR}">`,
     '<meta name="color-scheme" content="dark">',
     '<link rel="icon" href="/favicon.svg" type="image/svg+xml">',
+    '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
     `<link rel="preload" href="/fonts/alexandria-${fontSet}-600.woff2" as="font" type="font/woff2" crossorigin>`,
     `<link rel="preload" href="/fonts/alexandria-${fontSet}-400.woff2" as="font" type="font/woff2" crossorigin>`,
-    '<link rel="stylesheet" href="/assets/fonts.css">',
-    '<link rel="stylesheet" href="/assets/styles.css">',
+    `<link rel="stylesheet" href="${FONTS}">`,
+    `<link rel="stylesheet" href="${STYLES}">`,
     '<link rel="alternate" type="text/csv" href="/data/open/latest.csv">',
     `<link rel="alternate" type="application/atom+xml" title="${esc(tr(B.ui.feed_title, lang))}" href="${pathOf(lang, 'feed.xml')}">`,
-    '<script type="module" src="/assets/site.js"></script>',
+    `<script type="module" src="${SCRIPT}"></script>`,
     ...(url ? structured(data, route, lang, v).map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`) : []),
   ];
   return `<!doctype html>\n<html lang="${lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}">\n<head>\n${head.join('\n')}\n</head>\n<body>\n${toHtml(v.body)}\n</body>\n</html>\n`;
@@ -253,7 +261,7 @@ export function feed(data, lang) {
     const live = issue.live('GCC', 'all');
     const lines = CLAUSES.map((cl) => {
       const f = clauseShare(issue.cell(cl.id, 'GCC', 'all'), cl.mode);
-      return f.measured ? k.t(`cite_${cl.id}`, { pct: k.pct(f.v), sector: k.t('of_all'), place: k.t('in_GCC') }) : null;
+      return f.measured ? k.t(`cite_${cl.id}`, { pct: k.pct(f.v), sector: k.t('of_all'), sites: k.t('web_all'), place: k.t('in_GCC') }) : null;
     }).filter(Boolean);
     const url = `${site}${pathOf(lang, `issues/${n}/`)}`;
     entries.push([
@@ -301,7 +309,7 @@ export function llms(data) {
     '',
     `> ${tr(B.project.about, 'en')}`,
     '',
-    `An open, independent, weekly measurement of how the public domains of the six Arabian Gulf states (${states}) protect email, DNS and the web, under ${B.scope.suffixes.length} domain suffixes in six sectors, against ${CHECKS.length} standards. Published every Sunday as totals by state, sector and standard. A research site by Ali AlEnezi (https://3li.info) that reads public settings only and does not publish domain names. Arabic first, English under /en/.`,
+    `An independent weekly report on how well internet domains in the six Arabian Gulf states (${states}) are protected in email, DNS and the web, measured under ${B.scope.suffixes.length} domain suffixes in six sectors against ${CHECKS.length} standards. Published every Sunday as totals by state, sector and standard, with open data. A research site by Ali AlEnezi (https://3li.info) that reads public settings only and does not publish domain names. Arabic first, English under /en/.`,
     s ? `Latest: issue ${s.issue}, week of ${s.date}, ${k.num(s.inventory.GCC.all.live)} live domains measured.` : '',
     '',
     `The readiness index: whenever CISA catalogues an exploited vulnerability in software a website announces from outside (PHP, Apache, nginx, IIS, WordPress and the like), the first page of every live domain is read within a day and the share announcing an affected version is published, for the Gulf and for each state, with the share of announced software past its support (endoflife.date). Repeated after every issue, so the series shows how fast patches arrive.${R ? ` Latest census: ${R.date}, ${k.num(R.places.GCC.sites)} first pages read, ${R.kev.length} exploited vulnerabilities followed.` : ''}`,
@@ -333,7 +341,7 @@ export function llms(data) {
     '## بالعربية',
     `${tr(B.project.about, 'ar')} ${ka.t('foot_note')} ${ka.t('foot_weekly')}`,
     `${ka.t('readiness_intro')}`,
-    `الصفحات: الرئيسية ${site}/ والأعداد ${site}/issues/ والاستعدادية ${site}/readiness/ والدول الست ${site}/countries/ والمعايير ${site}/standards/ والمنهجية والبيانات ${site}/method/ وفحص نطاق ${site}/check/ وفيلم الإطلاق ${site}/film/`,
+    `الصفحات: الرئيسية ${site}/، وكل الأعداد ${site}/issues/، ومؤشر الجاهزية ${site}/readiness/، والدول الست ${site}/countries/، والمعايير ${site}/standards/، والمنهجية والبيانات ${site}/method/، وفحص نطاق ${site}/check/، وفيلم الإطلاق ${site}/film/.`,
     '',
   ].join('\n');
 }

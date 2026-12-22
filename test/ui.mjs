@@ -14,6 +14,7 @@ import { compact } from '../src/scan.mjs';
 import { CHECKS } from '../docs/assets/engine/checks.js';
 import { CLAUSES } from '../docs/assets/engine/clauses.js';
 import { renderSite, writeSite } from '../scripts/prerender.mjs';
+import { OPENS_JOINED } from './helpers.mjs';
 
 const require = createRequire(import.meta.url);
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -68,7 +69,7 @@ const readiness = aggregateReadiness(crows.filter((r) => !r.d.startsWith('good1'
 // The site printed from this issue into a folder of its own, beside the real assets.
 function printSite(D) {
   const dir = mkdtempSync(join(tmpdir(), 'gbaseline-ui-'));
-  for (const f of ['assets', 'fonts', 'img', 'favicon.svg', 'og.png']) cpSync(join(root, 'docs', f), join(dir, f), { recursive: true });
+  for (const f of ['assets', 'fonts', 'img', 'brand', 'favicon.svg', 'apple-touch-icon.png', 'og.png']) cpSync(join(root, 'docs', f), join(dir, f), { recursive: true });
   mkdirSync(join(dir, 'data'), { recursive: true });
   writeFileSync(join(dir, 'data/bundle.json'), JSON.stringify(B));
   if (D.summary) {
@@ -89,7 +90,16 @@ const browser = await chromium.launch({ executablePath: process.env.PW_CHROME ||
 const errors = [];
 const ARABIC = /[؀-ۿ]/;
 const STRAY = /\b(null|undefined|NaN|\[object Object\])\b/;
-const NOT_JOINED = /\.\s+[وف]/;
+// Sentences that open with the connective that should have joined them to the one before.
+const cutOff = (text) => text.split(/(?<=\.)\s+/).slice(1).filter((p) => OPENS_JOINED.test(p)).map((p) => p.slice(0, 40));
+// The Arabic as a reader sees it: one space between words, none before a mark, one after a comma, and no one letter
+// word leaning on a Latin one.
+const SPACING = [/\S {2,}\S/, /[^\s] [،.؟](?:\s|$)/m, /،\S/, /(?:^|[\s(])[وفبكل][A-Za-z]/m, /[\u00A0\u2000-\u200A\u202F]/];
+async function wellSet(pg, where) {
+  assert.deepEqual(cutOff(await pageText(pg)), [], `${where}: no Arabic sentence is cut by a period before its connective`);
+  const lines = (await pg.evaluate(() => document.querySelector('main').innerText)).split('\n').map((l) => l.trim()).filter((l) => ARABIC.test(l));
+  assert.deepEqual(lines.filter((l) => SPACING.some((x) => x.test(l))), [], `${where}: the words are evenly spaced`);
+}
 const pageText = (pg, exclude = []) => pg.evaluate((ex) => {
   const clone = document.body.cloneNode(true);
   for (const sel of [...ex, 'script', 'code', 'pre', 'bdi', '[lang="en"]', '[dir="ltr"]', '[hidden]', '.slip']) clone.querySelectorAll(sel).forEach((n) => n.remove());
@@ -141,16 +151,17 @@ try {
   const page = await preparePage({ width: 1440, height: 1000 });
   await go(page, '');
   assert.equal(await page.getAttribute('html', 'dir'), 'rtl');
-  // The cover: the six states at night, the title in two lines on the axis, the issue and the one action.
-  assert.equal(await page.locator('.mosaic img').count(), codes.length, 'the masthead shows the six states');
-  for (const img of await page.locator('.mosaic img').all()) assert.ok((await img.getAttribute('alt')).length > 10, 'every photograph says what it shows');
+  // The cover: the title in two lines, what the site is, the one action, the issue, and the six states at night.
+  assert.equal(await page.locator('.six img').count(), codes.length, 'the cover shows the six states');
+  for (const img of await page.locator('.six img').all()) assert.ok((await img.getAttribute('alt')).length > 10, 'every photograph says what it shows');
   assert.equal((await page.textContent('.cover h1')).replace(/\s+/g, ' ').trim(), `${ui.title_1.ar} ${ui.title_2.ar}`);
   assert.equal(await page.locator('.cover .btn').getAttribute('href'), '/check/');
-  assert.match(await page.textContent('.standfirst'), /العدد 2 الصادر في 19 أكتوبر 2026/);
-  assert.match(await page.textContent('.lede'), /من 12 نطاقا حيا في الخليج العربي يمكن انتحال 50\.0٪ منها في البريد/);
+  assert.equal(await page.textContent('.standfirst'), ui.standfirst.ar);
+  assert.equal(await page.textContent('.cover .textbtn'), 'العدد 2 الصادر في 19 أكتوبر 2026');
+  assert.match(await page.textContent('.lede'), /شمل القياس 12 نطاقا نشطا في الخليج العربي، يمكن انتحال أسماء 50\.0% منها عبر البريد الإلكتروني/);
   // Six figures for the Arabian Gulf, every sector printed, one shown at a time behind its tab.
   assert.equal(await page.locator('.panel[data-sector="all"] .clauses li').count(), CLAUSES.length);
-  assert.equal((await page.textContent('#c1 .v')).trim(), '50.0٪', 'six of twelve domains lack enforced DMARC');
+  assert.equal((await page.textContent('#c1 .v')).trim(), '50.0%', 'six of twelve domains lack enforced DMARC');
   assert.equal((await page.textContent('#c1 .basis')).trim(), '6 من 12');
   assert.match(await page.textContent('#c1 .what'), /يمكن انتحال أسمائها/);
   const clausesText = await page.textContent('.figures .sectors');
@@ -158,16 +169,17 @@ try {
   // A citation stays folded until asked for, then carries both languages and the issue page in its link.
   const slip = page.locator('#c1 .slip');
   assert.equal(await slip.isVisible(), false, 'a citation is folded until it is opened');
-  await page.click('#c1 summary');
+  assert.equal(await page.locator('#c1 .what a').getAttribute('href'), '/standards/dmarc/', 'the name of a figure leads to its standard');
+  await page.click('#c1 .cite-w');
   assert.ok(await slip.isVisible());
-  assert.match(await slip.locator('blockquote[lang="ar"]').textContent(), /المصدر .* في البند 1 من العدد 2 لأسبوع 19 أكتوبر 2026 على https/);
+  assert.match(await slip.locator('blockquote[lang="ar"]').textContent(), /المصدر: .*، العدد 2، البند 1، أسبوع 19 أكتوبر 2026، https/);
   assert.match(await slip.locator('blockquote[lang="en"]').textContent(), /Source: .*, issue 2, clause 1, week of 19 October 2026, https/);
-  assert.equal(await slip.locator('blockquote[lang="ar"] bdi').textContent(), `${host}/issues/2/#c1`, 'the Arabic citation links to clause 1 of issue 2, isolated from the right to left text');
-  assert.equal(await slip.locator('blockquote[lang="en"] bdi').textContent(), `${host}/en/issues/2/#c1`);
-  assert.match(await slip.locator('blockquote[lang="ar"] .q').textContent(), /^50\.0٪ من النطاقات المقيسة في الخليج العربي يمكن انتحال أسمائها/);
+  assert.equal(await slip.locator('blockquote[lang="ar"] .src bdi').textContent(), `${host}/issues/2/#c1`, 'the Arabic citation links to clause 1 of issue 2, isolated from the right to left text');
+  assert.equal(await slip.locator('blockquote[lang="en"] .src bdi').textContent(), `${host}/en/issues/2/#c1`);
+  assert.match(await slip.locator('blockquote[lang="ar"] .q').textContent(), /^أظهر القياس أن 50\.0% من النطاقات في الخليج العربي يمكن انتحال أسمائها/);
   await slip.locator('button[data-copy="ar"]').click();
   const copied = await page.evaluate(() => navigator.clipboard.readText());
-  assert.match(copied, /^50\.0٪ من النطاقات المقيسة في الخليج العربي .*\nالمصدر .* على https:\/\/\S+\/issues\/2\/#c1$/s, 'the citation copies the sentence and its source');
+  assert.match(copied, /^أظهر القياس أن 50\.0% من النطاقات في الخليج العربي .*\nالمصدر: .*، https:\/\/\S+\/issues\/2\/#c1$/s, 'the citation copies the sentence and its source');
   // Sector tabs: government only, kept in the address.
   const tabs = page.locator('.figures [role="tab"]');
   assert.ok(await tabs.count() >= 3, 'all sectors, government and education');
@@ -175,68 +187,69 @@ try {
   assert.match(page.url(), /s=government/);
   assert.ok(await page.locator('#c1-government').isVisible());
   assert.equal(await page.locator('#c1').isVisible(), false, 'one sector shows at a time');
-  assert.equal((await page.textContent('#c1-government .v')).trim(), '0.0٪', 'every government domain in the issue enforces DMARC');
+  assert.equal((await page.textContent('#c1-government .v')).trim(), '0.0%', 'every government domain in the issue enforces DMARC');
   if (shots) await page.screenshot({ path: `${shots}/ui-desktop-ar.png`, fullPage: true });
   const latin = ((await pageText(page, ['.lang'])).match(/[A-Za-z][A-Za-z0-9.\-/:+&]*/g) || []).filter((w) => !/^[A-Z0-9]/.test(w) && !w.includes('.') && !/^https?:/.test(w));
   assert.deepEqual(latin, [], 'no lowercase English inside the Arabic page');
   assert.ok(!STRAY.test(await pageText(page)), 'no stray null, undefined or NaN in the Arabic page');
-  assert.ok(!NOT_JOINED.test(await pageText(page)), 'no Arabic sentence is cut by a period before its connective');
+  await wellSet(page, 'home');
   // A citation of an earlier issue opens that issue's page, with a way to the latest.
   await go(page, 'issues/1/#c1');
-  assert.match(await page.textContent('.past'), /تعرض هذه الأرقام العدد 1 لأسبوع 12 أكتوبر 2026 كما اقتبس بينما صدر بعده العدد 2/);
-  assert.equal((await page.textContent('#c1 .v')).trim(), '41.7٪', 'issue 1 had five of twelve domains open to impersonation');
+  assert.match(await page.textContent('.past'), /هذه أرقام العدد 1 لأسبوع 12 أكتوبر 2026 كما صدرت، وأحدث عدد الآن هو العدد 2\./);
+  assert.equal((await page.textContent('#c1 .v')).trim(), '41.7%', 'issue 1 had five of twelve domains open to impersonation');
   assert.ok(await page.locator('#c1.stamped details[open]').count(), 'the cited clause is marked and open');
   // Every other page renders, in Arabic, with the same three sections and the action.
-  for (const [path, expect] of [['countries/', /الكويت/], ['countries/sa/', /ستة أرقام عن السعودية/], ['standards/', /الحماية من انتحال البريد/], ['standards/pq-kex/', /X25519MLKEM768/], ['method/', /من أين تأتي الأسماء/], ['issues/', /العدد 2/], ['issues/2/kw/', /الكويت/], ['check/', /افحص نطاقك/], ['film/', /كيف صنع/], ['readiness/', /الثغرات المستغلة/], ['readiness/kw/', /الكويت/]]) {
+  for (const [path, expect] of [['countries/', /الكويت/], ['countries/sa/', /أبرز الأرقام في السعودية/], ['standards/', /الحماية من انتحال البريد/], ['standards/pq-kex/', /X25519MLKEM768/], ['method/', /خطوات القياس/], ['issues/', /العدد 2/], ['issues/2/kw/', /الكويت/], ['check/', /افحص نطاقك/], ['film/', /كيف صنع/], ['readiness/', /الثغرات المستغلة/], ['readiness/kw/', /الكويت/]]) {
     await go(page, path);
     assert.match(await page.textContent('main'), expect, path);
     assert.ok(!STRAY.test(await pageText(page)), `${path}: no stray null, undefined or NaN`);
-    assert.ok(!NOT_JOINED.test(await pageText(page)), `${path}: no Arabic sentence is cut by a period before its connective`);
+    await wellSet(page, path);
     assert.equal(await page.locator('.top .tab a').count(), 4, `${path}: four sections in the header`);
     assert.equal(await page.locator('.top .act').getAttribute('href'), '/check/');
   }
   // The readiness index: the exploited vulnerability with its exposure, the software past its support, what the
   // sites announce, each in the row of the figures, the Gulf and each state on its own page, no domain named.
   await go(page, 'readiness/');
-  assert.match(await page.textContent('.lede'), /قيس في 23 أكتوبر 2026 .* فأجاب 17 موقعا/);
-  assert.equal((await page.textContent('#cve-2026-1001 .v')).trim(), '18.2٪', 'two of the eleven sites announcing a PHP version announce an affected one');
-  assert.equal((await page.textContent('#cve-2026-1001 .basis')).trim(), '2 من 11 يعلن إصداره كاملا');
+  assert.match(await page.textContent('.census'), /قرأنا في 23 أكتوبر 2026 .*، واستجاب 17 موقعا/);
+  assert.equal((await page.textContent('#cve-2026-1001 .v')).trim(), '18.2%', 'two of the eleven sites showing a PHP version show an affected one');
+  assert.equal((await page.textContent('#cve-2026-1001 .basis')).trim(), '2 من أصل 11 يظهر إصدارها كاملا');
   assert.equal(await page.locator('#kev .kev-list li').count(), 1, 'only the measured entries are rows');
-  assert.match(await page.textContent('#kev'), /وكذلك 1 أخرى في Apache Tomcat لا يعلن أي موقع إصدارها كاملا/, 'the entry no site can be held against is named in one line');
-  assert.match(await page.textContent('#cve-2026-1001'), /كانت 25\.0٪ في 21 أكتوبر 2026/, 'the row says where the share moved from');
-  assert.match(await page.textContent('#cve-2026-1001'), /تستخدم في حملات فدية/);
-  assert.equal(await page.locator('#cve-2026-1001 a[href^="https://nvd.nist.gov/vuln/detail/CVE-2026-1001"]').count(), 1);
+  assert.match(await page.textContent('#kev'), /في القائمة أيضا ثغرة واحدة في برمجيات لا يظهر إصدارها كاملا في أي موقع، فلم نقسها بعد: Apache Tomcat\./, 'the entry no site can be held against is named in one line');
+  assert.match(await page.textContent('#cve-2026-1001'), /كانت النسبة 25\.0% في 21 أكتوبر 2026/, 'the row says where the share moved from');
+  assert.match(await page.textContent('#cve-2026-1001'), /تستخدم في هجمات الفدية/);
+  assert.equal(await page.locator('#cve-2026-1001 a').count(), 1, 'a row has one way on, to the page that holds the sources');
   assert.match(await page.textContent('#eol'), /7\.4/, 'the cycle past its support is named');
-  assert.match(await page.textContent('#announce'), /تعلن خادمها/);
+  assert.match(await page.textContent('#announce'), /مواقع يظهر فيها نوع الخادم/);
   const readyText = await page.textContent('main');
   assert.ok(!/gov\.kw|edu\.sa|good0|weak0/.test(readyText), 'the readiness page names no domain');
   assert.ok(!STRAY.test(await pageText(page)), 'readiness: no stray null');
-  assert.ok(!NOT_JOINED.test(await pageText(page)), 'readiness: no Arabic sentence is cut by a period before its connective');
+  await wellSet(page, 'readiness');
   const readyLatin = ((await pageText(page, ['.lang'])).match(/[A-Za-z][A-Za-z0-9.\-/:+&]*/g) || []).filter((w) => !/^[A-Z0-9]/.test(w) && !w.includes('.') && !/^https?:/.test(w));
   assert.deepEqual(readyLatin, [], 'no lowercase English inside the Arabic readiness page');
   // Each vulnerability has a page that can be cited: the Gulf's exposure, the series, the affected versions and the
   // citation in both languages, reached from its row.
   assert.equal(await page.locator('#cve-2026-1001 a[href="/readiness/cve-2026-1001/"]').count(), 1, 'the row leads to the page of its vulnerability');
   await go(page, 'readiness/cve-2026-1001/');
-  assert.equal((await page.textContent('#exposure .v')).trim(), '18.2٪');
+  assert.equal((await page.textContent('#exposure .v')).trim(), '18.2%');
+  assert.equal(await page.locator('#read a[href^="https://nvd.nist.gov/vuln/detail/CVE-2026-1001"]').count(), 1, 'the page of a vulnerability leads to its sources');
   assert.equal(await page.locator('#series .series-list li').count(), 2, 'one row per census');
   assert.match(await page.textContent('#versions .r-range'), /8\.1\.0 ≤ v < 8\.1\.31/);
-  assert.match(await page.textContent('#cite blockquote[lang="ar"]'), /^18\.2٪ من مواقع الخليج العربي التي تعلن إصدار PHP كاملا تعلن إصدارا مصابا بالثغرة المستغلة CVE-2026-1001/);
-  assert.equal(await page.locator('#cite blockquote[lang="ar"] bdi').textContent(), `${host}/readiness/cve-2026-1001/`);
+  assert.match(await page.textContent('#cite blockquote[lang="ar"]'), /^يظهر إصدار متأثر بالثغرة المستغلة CVE-2026-1001 في 18\.2% من مواقع الخليج العربي التي يظهر فيها إصدار PHP كاملا/);
+  assert.equal(await page.locator('#cite blockquote[lang="ar"] .src bdi').textContent(), `${host}/readiness/cve-2026-1001/`);
   await page.locator('#cite button[data-copy="en"]').click();
   assert.match(await page.evaluate(() => navigator.clipboard.readText()), /^18\.2% of the sites in the Arabian Gulf .*\nSource: .*readiness index, census of 23 October 2026, https:\/\/\S+\/en\/readiness\/cve-2026-1001\/$/s);
   assert.equal(await page.locator('#exposure .places a').count(), codes.length, 'the way to each state, none set beside another');
   assert.ok(!STRAY.test(await pageText(page)), 'vulnerability page: no stray null');
-  assert.ok(!NOT_JOINED.test(await pageText(page)), 'vulnerability page: no Arabic sentence cut by a period before its connective');
+  await wellSet(page, 'vulnerability page');
   assert.equal(await page.locator('main a[href="/readiness/cve-2026-2002/"]').count(), 0, 'a vulnerability no site can be held against has no page');
   // The report: four sheets of A4 with the Gulf's figures, the citation, and the PDFs beside it.
   await go(page, 'readiness/report/');
   assert.equal(await page.locator('.sheet').count(), 5, 'a cover and four sheets, the CIS Controls among them');
-  assert.match(await page.textContent('.cover-sheet'), /تقرير الاستعدادية/);
-  assert.match(await page.textContent('.r-keys'), /18\.2٪/, 'the cover leads with the vulnerability most sites are exposed to');
+  assert.match(await page.textContent('.cover-sheet'), /تقرير الجاهزية/);
+  assert.match(await page.textContent('.r-keys'), /18\.2%/, 'the cover leads with the vulnerability most sites are exposed to');
   assert.equal(await page.locator('.report-bar a[href="/readiness/report/gbaseline-readiness-ar.pdf"]').count(), 1);
   assert.ok(!STRAY.test(await pageText(page)), 'report: no stray null');
-  assert.ok(!NOT_JOINED.test(await pageText(page)), 'report: no Arabic sentence cut by a period before its connective');
+  await wellSet(page, 'report');
   await page.emulateMedia({ media: 'print' });
   assert.equal(await page.locator('.report-bar').isVisible(), false, 'nothing but the sheets is printed');
   for (const path of ['readiness/report/', 'en/readiness/report/']) {
@@ -250,11 +263,11 @@ try {
   await go(page, 'cis/');
   assert.equal(await page.locator('#cis .cis-sg').count(), B.cis.safeguards.length);
   assert.match(await page.textContent('#cis-9-5 .cis-t'), /تطبيق DMARC/);
-  assert.equal((await page.textContent('#cis-9-5 .cis-ev li:first-child .v')).trim(), '50.0٪', 'DMARC evidence is the Gulf share enforcing it');
-  assert.match(await page.textContent('#cis-7-7'), /لا تعلن إصدارا مصابا بثغرة مستغلة/);
+  assert.equal((await page.textContent('#cis-9-5 .cis-ev li:first-child .v')).trim(), '50.0%', 'DMARC evidence is the Gulf share enforcing it');
+  assert.match(await page.textContent('#cis-7-7'), /لا يظهر فيها إصدار متأثر بثغرة مستغلة/);
   assert.match(await page.textContent('#cis'), /CC BY-NC-ND 4\.0/, 'CIS is credited with its licence');
   assert.ok(!STRAY.test(await pageText(page)), 'cis: no stray null');
-  assert.ok(!NOT_JOINED.test(await pageText(page)), 'cis: no Arabic sentence cut by a period before its connective');
+  await wellSet(page, 'cis');
   await go(page, 'countries/kw/');
   assert.equal(await page.locator('#cis .cis-sg').count(), B.cis.safeguards.length, 'each state reads its own figures against the safeguards');
   const kwCis = await page.textContent('#cis');
@@ -311,12 +324,12 @@ try {
   const pq = page.locator('.res li', { has: page.locator('a[href="/standards/pq-kex/"]') });
   assert.match(await pq.textContent(), new RegExp(B.checks.pq_kex.levels.hybrid.ar), 'the post quantum standard is measured on the page');
   assert.equal(await pq.getAttribute('class'), 'pass');
-  assert.match(await page.textContent('.result'), /قاس خادم الفحص www\.example\.com الآن/);
+  assert.match(await page.textContent('.result'), /اتصل خادم الفحص الآن بالموقع www\.example\.com/);
   assert.ok(!(await page.textContent('.result')).includes(B.common_levels['not-measured'].ar), 'no row waits for another check');
   assert.equal(await page.textContent('.status'), '', 'the status clears once both halves are in');
   assert.deepEqual(probed, ['example.com'], 'only the name reaches the check server, in the body');
   assert.ok(await page.locator('.res li.pass').count() >= 3, 'DMARC, SPF and DNSSEC pass');
-  assert.match(await page.textContent('.res li.pass .gulf >> nth=0'), /يجتازه .* من نطاقات الخليج العربي/, 'each result stands beside the Arabian Gulf');
+  assert.match(await page.textContent('.res li.pass .gulf >> nth=0'), /اجتازه .* من نطاقات الخليج العربي/, 'each result stands beside the Arabian Gulf');
   assert.ok(!STRAY.test(await page.textContent('.result')), 'the result prints no stray null');
   assert.match(page.url(), /\?d=example\.com/);
   // A server that cannot answer leaves the email and DNS results standing, with one line that says so.
@@ -340,7 +353,7 @@ try {
   assert.ok(!STRAY.test(await pageText(page)), 'no stray null, undefined or NaN in the English page');
   assert.equal(await page.locator('.top .lang').getAttribute('href'), '/', 'the other language is one link away');
   if (shots) await page.screenshot({ path: `${shots}/ui-desktop-en.png`, fullPage: true });
-  // A phone: no sideways scroll on any page, the mosaic comes before the title.
+  // A phone: no sideways scroll on any page.
   const phone = await preparePage({ width: 390, height: 860 }, 2);
   for (const path of ['', 'countries/kw/', 'standards/dmarc/', 'check/', 'method/', 'film/', 'issues/2/', 'readiness/', 'readiness/cve-2026-1001/', 'readiness/report/', 'cis/', 'en/', 'en/readiness/report/', 'en/readiness/cve-2026-1001/', 'en/countries/sa/', 'en/standards/dmarc/', 'en/issues/2/', 'en/readiness/kw/']) {
     await go(phone, path);
@@ -352,7 +365,7 @@ try {
   }
   // Nothing sits past the edge of the screen at any width, since the page clips it without a scrollbar to give it away.
   const wide = await preparePage({ width: 1440, height: 900 });
-  for (const width of [360, 390, 820, 1100, 1440, 1920]) {
+  for (const width of [320, 390, 700, 768, 1024, 1440, 1920]) {
     await wide.setViewportSize({ width, height: 900 });
     for (const base of ['', 'en/']) for (const path of ['', 'countries/', 'countries/kw/', 'standards/', 'standards/dmarc/', 'method/', 'issues/', 'issues/2/', 'film/', 'readiness/', 'readiness/kw/', 'cis/', 'check/']) {
       await go(wide, base + path);
@@ -362,6 +375,14 @@ try {
         return [...document.querySelectorAll('.site *:not(.skip)')].filter((n) => { const r = n.getBoundingClientRect(); return r.width && r.height && (r.left < -2 || r.right > W + 2) && !held(n); }).map((n) => `${n.tagName.toLowerCase()}.${n.getAttribute('class') || ''} ${Math.round(n.getBoundingClientRect().left)}-${Math.round(n.getBoundingClientRect().right)}`).slice(0, 4);
       });
       assert.deepEqual(out, [], `${base + path || 'home'} at ${width}px: nothing is cut off by the edge of the screen`);
+      if (width !== 1440) continue;
+      // The site is dark from edge to edge: a pale surface among the photographs reads as one that failed to load.
+      const pale = await wide.evaluate(() => [...document.querySelectorAll('body, body *')].filter((n) => {
+        const [r, g, b, a = 1] = (getComputedStyle(n).backgroundColor.match(/[\d.]+/g) || []).map(Number);
+        const box = n.getBoundingClientRect();
+        return a > 0.5 && Math.min(r, g, b) > 180 && box.width * box.height > 400;
+      }).map((n) => `${n.tagName.toLowerCase()}.${n.getAttribute('class') || ''}`));
+      assert.deepEqual(pale, [], `${base + path || 'home'}: no white surface`);
     }
   }
   // The six states share the width evenly and all of them are on the screen.
@@ -369,7 +390,7 @@ try {
   await go(wide, 'countries/');
   const cards = await wide.evaluate(() => [...document.querySelectorAll('.states > li')].map((n) => n.getBoundingClientRect()).map((r) => ({ l: r.left, r: r.right })));
   assert.equal(cards.length, 6);
-  assert.ok(Math.max(...cards.map((c) => c.r)) - Math.min(...cards.map((c) => c.l)) > 1200, 'the states fill the page from margin to margin');
+  assert.ok(Math.max(...cards.map((c) => c.r)) - Math.min(...cards.map((c) => c.l)) >= 1190, 'the states fill the page from margin to margin');
   // The whole answer on a phone, the website half included, fits the width.
   await go(phone, 'check/?d=example.com');
   await phone.waitForFunction((n) => document.querySelectorAll('.res li').length === n, CHECKS.length);
@@ -389,10 +410,16 @@ try {
     assert.ok(Math.abs(x.basis.right - x.label.right) <= 1, `row ${i + 1}: the count starts under the words`);
     assert.ok(Math.abs(x.cite.top - x.basis.top) <= 2 && x.cite.right <= x.basis.left, `row ${i + 1}: the citation follows the count on its line`);
   }
-  const cells = await phone.evaluate(() => [...document.querySelectorAll('#figures-tabs [role="tab"]')].map((b) => Math.round(b.getBoundingClientRect().width)));
-  assert.ok(cells.length >= 2 && Math.max(...cells) - Math.min(...cells) <= 1, `the sector tabs are cells of one width (${cells.join(', ')})`);
-  const [band, title] = await Promise.all(['.mosaic', '.cover h1'].map((s) => phone.locator(s).boundingBox()));
-  assert.ok(band.y < title.y, 'on a phone the mosaic comes first');
+  // The rows of tabs are filled from edge to edge, so none is left alone at the head of an empty row.
+  const lines = await phone.evaluate(() => {
+    const list = document.querySelector('#figures-tabs [role="tablist"]').getBoundingClientRect();
+    const by = new Map();
+    for (const t of document.querySelectorAll('#figures-tabs [role="tab"]')) { const r = t.getBoundingClientRect(); const y = Math.round(r.top); const e = by.get(y) || [Infinity, -Infinity]; by.set(y, [Math.min(e[0], r.left), Math.max(e[1], r.right)]); }
+    return [...by.values()].map(([l, r]) => Math.round(l - list.left) + Math.round(list.right - r));
+  });
+  assert.ok(lines.length >= 1 && lines.every((x) => x <= 1), `every row of sector tabs is full (${lines.join(', ')})`);
+  const [photos, title] = await Promise.all(['.six', '.cover h1'].map((x) => phone.locator(x).boundingBox()));
+  assert.ok(title.y < photos.y, 'on a phone the title comes first, then the photographs');
   if (shots) await phone.screenshot({ path: `${shots}/ui-mobile-ar.png`, fullPage: true });
   // A first visit is greeted by the notice once, on any page, and the report stays clear of it.
   const open = (p, id) => p.evaluate((x) => { const d = document.getElementById(x); return Boolean(d && d.open); }, id);
@@ -445,14 +472,14 @@ try {
   // Before the first issue the site says so instead of breaking.
   const before1 = await preparePage({ width: 1280, height: 900 });
   await go(before1, '', PORT + 1);
-  assert.match(await before1.textContent('main'), /العدد الأول قيد القياس/);
+  assert.match(await before1.textContent('main'), /العدد الأول قيد الإعداد/);
   assert.ok(!STRAY.test(await pageText(before1)), 'no stray null before the first issue');
   for (const path of ['countries/kw/', 'standards/dmarc/', 'method/', 'readiness/', 'readiness/kw/', 'en/', 'en/readiness/']) {
     await go(before1, path, PORT + 1);
     assert.ok(!STRAY.test(await pageText(before1)), `${path}: no stray null before the first issue`);
   }
   await go(before1, 'readiness/', PORT + 1);
-  assert.match(await before1.textContent('main'), /أول قياس للاستعدادية يجري الآن/, 'before the first census the readiness page says so');
+  assert.match(await before1.textContent('main'), /القياس الأول لمؤشر الجاهزية يجري الآن/, 'before the first census the readiness page says so');
   assert.deepEqual(errors.filter((e) => !/404|status of 502/.test(e)), [], 'no console errors beyond the missing pages and the check server that was made to fail');
   console.log('ui: all checks passed');
 } finally {

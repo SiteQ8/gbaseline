@@ -35,16 +35,22 @@ function tour() {
   let at = 0;
   let frame = 0;
 
-  // The frame follows its part of the page, through the scroll and the parts that rise in as they arrive.
+  // The frame follows its part of the page through the scroll, and stops where the card begins when the part is
+  // taller than the room beside it. The menu has air of its own around its links, so its frame adds none.
   function follow() {
-    const r = steps[at].part.getBoundingClientRect();
-    const pad = 8;
+    const { part } = steps[at];
+    const r = part.getBoundingClientRect();
+    const c = card.getBoundingClientRect();
+    const pad = part.closest('.top') ? 0 : 8;
+    const up = card.classList.contains('up');
+    const top = up ? Math.max(r.top - pad, c.bottom + 12) : r.top - pad;
+    const bottom = up ? r.bottom + pad : Math.min(r.bottom + pad, c.top - 12);
     const left = Math.max(4, r.left - pad);
     const right = Math.min(doc.documentElement.clientWidth - 4, r.right + pad);
     ring.style.setProperty('left', `${left}px`);
-    ring.style.setProperty('top', `${r.top - pad}px`);
+    ring.style.setProperty('top', `${top}px`);
     ring.style.setProperty('width', `${right - left}px`);
-    ring.style.setProperty('height', `${r.height + pad * 2}px`);
+    ring.style.setProperty('height', `${Math.max(0, bottom - top)}px`);
     frame = requestAnimationFrame(follow);
   }
 

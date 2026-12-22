@@ -4,6 +4,12 @@ What changes in what is measured and how it is published, newest first. The figu
 
 ## Unreleased
 
+- The Arabic was rewritten from beginning to end by reading it as Arabic. The site calls itself a weekly report on internet domains, a version appears on a site instead of the site announcing it, and the readiness index is مؤشر الجاهزية. Sentences breathe with commas, a figure and its date are no longer two bare numbers side by side, and the gap that showed between و and an English word is gone. The rules are in the tests.
+- The project has a logo: the coast of the six states with Bahrain beside Qatar, and lines at equal distances from it, since the coast is the baseline that distances at sea are measured from. It is in the header, the tab icon, the home screen icon and the share card, and its files are in `docs/brand/`.
+- A tidier site, dark from edge to edge. The pale tile among the photographs of the home page, which looked like a picture that had failed to load, and the pale band behind the live check are gone. Every section has the same parts in the same order, every figure has one link to its standard and one to its citation, and the rows of sector buttons are always full.
+- The method page is laid out to be looked things up in: grouped contents beside the text, the steps of the measurement, the share as a formula, and tables for the suffixes, the open data and the photographs.
+- The launch film moved off the home page and the menus, because it shows the site as it was in October. Its page stays, with a note of what has changed since.
+- Both languages write the percent sign the same way, `63.4%`.
 - The disclaimer opens as a notice on a first visit, once, and offers a tour of the home page in seven steps. The tour is also linked from the footer of every page and has an address of its own, `/#tour`. That the notice was read is kept in the reader's own browser and nowhere else.
 - One disclaimer at the foot of every page says what the site is, with a link to 3li.info, in place of the same caution repeated from page to page.
 - The page of the six states shows all six on a computer and a tablet. Since 22 October its grid hung past the edge of the screen at those widths, so one column was cut off and half the page stayed empty. The header of the English pages also fits a 360 pixel phone. A browser check now goes over the pages at six widths and fails if anything is cut off by the edge.

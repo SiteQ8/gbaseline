@@ -1,6 +1,6 @@
 // Language helpers shared by the site, the command line and the MCP server.
-// Arabic keeps Western digits, grouped by thousands as in English, and the Arabic percent sign, and its counted
-// nouns follow the number.
+// Both languages write Western digits, grouped by thousands, with the same percent sign, and the counted nouns of
+// Arabic follow the number.
 
 export const tr = (pair, lang) => (pair ? (lang === 'ar' ? pair.ar : pair.en) : '');
 export const fill = (template, vars = {}) => String(template).replace(/\{(\w+)\}/g, (m, k) => (vars[k] !== undefined ? String(vars[k]) : m));
@@ -11,11 +11,10 @@ export function number(n, lang) {
   return Math.round(n).toLocaleString('en-US');
 }
 
-// One decimal, like the open data: 63.4٪ in Arabic and 63.4% in English.
-export function percent(value, lang) {
+// One decimal, like the open data: 63.4%.
+export function percent(value) {
   if (value === null || value === undefined || Number.isNaN(value)) return '';
-  const v = (Math.round(value * 10) / 10).toFixed(1);
-  return lang === 'ar' ? `${v}٪` : `${v}%`;
+  return `${(Math.round(value * 10) / 10).toFixed(1)}%`;
 }
 
 // A count with its noun. Arabic forms: [one, two, few (3 to 10), many (11 to 99), hundred (00, 01 and 02 endings)].

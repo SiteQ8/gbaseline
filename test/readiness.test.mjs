@@ -173,7 +173,7 @@ test('a newly measured exploited vulnerability is announced once, in both langua
   assert.deepEqual(alertsToSend(doc, [], { windowDays: 1 }), [], 'an old entry measured for the first time is not news');
   const { title, body } = alertText(doc, doc.kev[0], { domain: 'gbaseline.3li.info' });
   assert.match(title, /^CVE-2026-1001 · PHP · 33\.3% /);
-  assert.match(body, /33\.3٪ من المواقع التي تعلن إصدار PHP كاملا تعلن إصدارا مصابا بها أي 1 من 3/);
+  assert.match(body, /ووجدنا إصدارا متأثرا بها في \*\*33\.3%\*\* من المواقع التي يظهر فيها إصدار PHP كاملا \(1 من أصل 3\)\./);
   assert.match(body, /https:\/\/gbaseline\.3li\.info\/en\/readiness\/cve-2026-1001\//);
   assert.ok(!/\.(gov|edu)\.(kw|sa)/.test(body), 'no domain named');
   assert.ok(!/[\u2010-\u2015]/.test(title + body), 'no Unicode dashes');

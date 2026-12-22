@@ -1,6 +1,6 @@
 {
   "title": "Gulf Cybersecurity Baseline | خط الأساس الخليجي للأمن السيبراني",
-  "description": "An open weekly measurement of how well the public domains of the six Arabian Gulf states (Kuwait, Saudi Arabia, the United Arab Emirates, Qatar, Bahrain and Oman) protect email, DNS and the web: thirteen standards across 36 domain suffixes in six sectors, published every Sunday as totals by state, sector and standard, with open CSV and JSON. No domain is named next to a result. Each release archives one issue with its data. Site: https://gbaseline.3li.info",
+  "description": "A weekly report on how well internet domains in the six Arabian Gulf states (Kuwait, Saudi Arabia, the United Arab Emirates, Qatar, Bahrain and Oman) are protected, covering email, DNS and the web: thirteen standards across 36 domain suffixes in six sectors, published every Sunday as totals by state, sector and standard, with open CSV and JSON. No domain is named next to a result. Each release archives one issue with its data. Site: https://gbaseline.3li.info",
   "upload_type": "dataset",
   "access_right": "open",
   "license": "MIT",

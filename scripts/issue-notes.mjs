@@ -33,19 +33,19 @@ export function issueNotes(summary, bundle, history = []) {
   const page = (lang) => `${base}${lang === 'ar' ? '' : 'en/'}issues/${summary.issue}/`;
   const lines = (lang) => CLAUSES.map((cl) => {
     const f = clauseShare(summary.checks[cl.id].GCC.all, cl.mode);
-    const sentence = ui(`cite_${cl.id}`, lang, { pct: f.v === null ? ui('no_data', lang) : percent(f.v, lang), sector: ui('of_all', lang), place: ui('in_GCC', lang) });
+    const sentence = ui(`cite_${cl.id}`, lang, { pct: f.v === null ? ui('no_data', lang) : percent(f.v), sector: ui('of_all', lang), sites: ui('web_all', lang), place: ui('in_GCC', lang) });
     const then = before && before.c[cl.id] ? clauseShare(before.c[cl.id].GCC.all, cl.mode).v : null;
     const d = moved(f.v, then);
     return `- ${withChange(sentence, d === null ? '' : movedText(d, summary.issue - 1, lang))}\n  ${page(lang)}#c${cl.n}`;
   });
   const ar = [
-    `## ${p.name_ar} العدد ${summary.issue}`,
+    `## ${p.name_ar}، العدد ${summary.issue}`,
     '',
-    `صدر العدد ${summary.issue} في ${dateLong(summary.date, 'ar')} بعد قياس ${counted(live, bundle.ui.w_live_domain, 'ar')} في دول الخليج العربي الست.`,
+    `صدر العدد ${summary.issue} في ${dateLong(summary.date, 'ar')}، وشمل ${counted(live, bundle.ui.w_live_domain, 'ar')} في دول الخليج العربي الست.`,
     '',
     ...lines('ar'),
     '',
-    `بيانات العدد مرفقة بصيغتي CSV وJSON، ويمكن قراءة العدد كاملا على ${page('ar')}.`,
+    `ملفات بيانات العدد مرفقة، ويمكن قراءة العدد كاملا على ${page('ar')}.`,
   ];
   const en = [
     `## ${p.name_en}, issue ${summary.issue}`,

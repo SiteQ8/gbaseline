@@ -35,9 +35,9 @@ export function alertText(R, e, project) {
   const body = [
     `## ${e.cve} · ${name('ar')}`,
     '',
-    `أدرجت CISA هذه الثغرة في كتالوج الثغرات المستغلة يوم ${dateLong(e.added, 'ar')} وقرأ قياس ${dateLong(R.date, 'ar')} الصفحة الأولى لكل نطاق حي في الخليج العربي فتبين أن ${pct('ar')} من المواقع التي تعلن إصدار ${name('ar')} كاملا تعلن إصدارا مصابا بها أي ${number(g.exposed)} من ${number(g.announced)}.`,
+    `أدرجت CISA هذه الثغرة في قائمة الثغرات المستغلة يوم ${dateLong(e.added, 'ar')}. قرأنا في ${dateLong(R.date, 'ar')} الصفحة الرئيسية لكل نطاق نشط في الخليج العربي، ووجدنا إصدارا متأثرا بها في **${pct('ar')}** من المواقع التي يظهر فيها إصدار ${name('ar')} كاملا (${number(g.exposed)} من أصل ${number(g.announced)}).`,
     '',
-    `الصفحة الكاملة مع السلسلة والإصدارات المصابة والحل وصيغة الاقتباس ${site}/${`readiness/${e.cve.toLowerCase()}/`}`,
+    `الصفحة الكاملة، وفيها تطور النسبة والإصدارات المتأثرة والحل وصيغة الاقتباس: ${site}/readiness/${e.cve.toLowerCase()}/`,
     '',
     `## ${e.cve} · ${name('en')}`,
     '',

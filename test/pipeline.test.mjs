@@ -165,7 +165,7 @@ test('the release notes say how far each figure moved since the issue before', (
   const past = { date: '2026-10-26', c: Object.fromEntries(CHECKS.map((c) => [c.id, { GCC: { all: [50, 100] } }])) };
   past.c.dmarc = { GCC: { all: [28, 100] } };
   const notes = issueNotes(summary, bundle, [past, { date: '2026-11-02', c: {} }]);
-  assert.match(notes, /70\.0٪ [^\n]*\(أقل بـ 2\.0 نقطة مئوية من العدد 2\)\./, 'DMARC: fewer domains can be impersonated');
+  assert.match(notes, /70\.0% [^\n]*\(أقل بـ 2\.0 نقطة مئوية من العدد 2\)\./, 'DMARC: fewer domains can be impersonated');
   assert.match(notes, /70\.0% [^\n]*\(2\.0 points lower than issue 2\)\./);
   assert.match(notes, /\(كما في العدد 2\)\./);
   assert.match(notes, /\(unchanged since issue 2\)\./);

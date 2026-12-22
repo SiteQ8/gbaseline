@@ -6,7 +6,7 @@
     },
     "dns": {
       "en": "DNS",
-      "ar": "نظام أسماء النطاقات"
+      "ar": "نظام أسماء النطاقات (DNS)"
     },
     "web": {
       "en": "Websites",
@@ -29,32 +29,32 @@
       },
       "question": {
         "en": "Can anyone send email that claims to come from this domain?",
-        "ar": "هل يستطيع أي شخص أن يرسل بريدا ينتحل اسم هذا النطاق؟"
+        "ar": "هل يمكن لأي شخص إرسال بريد ينتحل اسم هذا النطاق؟"
       },
       "why": {
         "en": "Without an enforced DMARC policy, receiving mail servers have no instruction to reject messages that forge the domain in the From line, so phishing that impersonates a ministry or a university lands in inboxes looking genuine. A policy of quarantine or reject applied to 100 percent of messages tells every receiver to stop them.",
-        "ar": "إذا لم يكن للنطاق سياسة DMARC ملزمة فلن تجد خوادم البريد المستقبلة تعليمات برفض الرسائل التي تزور اسمه في حقل المرسل لذلك تصل رسائل التصيد التي تنتحل اسم الوزارة أو الجامعة إلى صناديق الوارد وكأنها رسمية بينما تطلب سياسة العزل أو الرفض المطبقة على 100٪ من الرسائل من كل خادم مستقبل أن يوقفها."
+        "ar": "من دون سياسة DMARC ملزمة، لا يعرف خادم البريد المستقبل أن عليه رفض الرسائل التي تزور اسم النطاق في خانة المرسل. عندها تصل رسائل التصيد التي تنتحل اسم وزارة أو جامعة إلى صندوق الوارد وكأنها رسمية. أما سياسة العزل أو الرفض المطبقة على 100% من الرسائل، فتطلب من كل خادم مستقبل إيقافها."
       },
       "pass": {
         "en": "Passes with exactly one DMARC record whose policy is quarantine or reject, applied to 100 percent of messages.",
-        "ar": "يجتاز النطاق عندما ينشر سجل DMARC واحدا فقط بسياسة العزل أو الرفض المطبقة على 100٪ من الرسائل."
+        "ar": "ينشر النطاق سجل DMARC واحدا، سياسته العزل أو الرفض، ومطبقة على 100% من الرسائل."
       },
       "fix": [
         {
           "en": "Publish a DMARC TXT record on the domain, starting with the monitoring policy and an address that receives the aggregate reports.",
-          "ar": "انشر سجل DMARC من نوع TXT على النطاق وابدأ بسياسة المراقبة مع عنوان يستقبل التقارير المجمعة."
+          "ar": "انشر سجل DMARC من نوع TXT، وابدأ بسياسة المراقبة مع عنوان يستقبل التقارير المجمعة."
         },
         {
           "en": "Read the reports for a few weeks to find every service that sends mail as the domain, and make each one pass SPF or DKIM.",
-          "ar": "راجع التقارير بضعة أسابيع لتتعرف على كل خدمة ترسل البريد باسم النطاق ثم اجعل كل خدمة منها تجتاز SPF أو DKIM."
+          "ar": "راجع التقارير بضعة أسابيع لتعرف كل خدمة ترسل بريدا باسم النطاق، ثم اضبط كل خدمة لتجتاز SPF أو DKIM."
         },
         {
           "en": "Move the policy to quarantine and then to reject, applied to all messages.",
-          "ar": "انقل السياسة إلى العزل ثم إلى الرفض وطبقها على جميع الرسائل."
+          "ar": "انقل السياسة إلى العزل، ثم إلى الرفض، وطبقها على جميع الرسائل."
         },
         {
           "en": "A domain that never sends mail can go straight to reject, together with an SPF record that authorises no one.",
-          "ar": "أما النطاق الذي لا يرسل بريدا أبدا فيمكنه الانتقال مباشرة إلى الرفض مع سجل SPF لا يعتمد أي مرسل."
+          "ar": "إذا كان النطاق لا يرسل بريدا، فانتقل مباشرة إلى سياسة الرفض، مع سجل SPF لا يعتمد أي مرسل."
         }
       ],
       "example": "_dmarc.example.com  TXT  \"v=DMARC1; p=reject; rua=mailto:dmarc-reports@example.com\"",
@@ -67,11 +67,11 @@
       "levels": {
         "reject": {
           "en": "Reject",
-          "ar": "الرفض"
+          "ar": "سياسة الرفض"
         },
         "quarantine": {
           "en": "Quarantine",
-          "ar": "العزل"
+          "ar": "سياسة العزل"
         },
         "partial": {
           "en": "Enforced on part of the mail only",
@@ -79,7 +79,7 @@
         },
         "none": {
           "en": "Monitoring only",
-          "ar": "مراقبة فقط"
+          "ar": "سياسة المراقبة فقط"
         },
         "invalid": {
           "en": "Malformed record",
@@ -102,7 +102,7 @@
       },
       "short": {
         "en": "SPF in place",
-        "ar": "سجل SPF سليم"
+        "ar": "سجل SPF صحيح"
       },
       "question": {
         "en": "Does the domain list the servers allowed to send its mail?",
@@ -110,24 +110,24 @@
       },
       "why": {
         "en": "SPF lets a receiver check whether the server handing over a message is one the domain authorises. A record without a closing fail rule, a second record, or a chain that needs more than 10 DNS lookups is treated as no record at all by many receivers, and DMARC cannot rely on it.",
-        "ar": "يتيح SPF للخادم المستقبل أن يتحقق من أن الخادم الذي يسلمه الرسالة معتمد من النطاق لكن كثيرا من الخوادم تعامل السجل كأنه غير موجود إذا خلا من قاعدة رفض ختامية أو تكرر أو احتاج إلى أكثر من 10 استعلامات في نظام أسماء النطاقات فلا يعود DMARC قادرا على الاعتماد عليه."
+        "ar": "يتيح SPF للخادم المستقبل أن يتحقق من أن الخادم المرسل معتمد من صاحب النطاق. لكن خوادم كثيرة تتجاهل السجل إذا لم ينته بقاعدة رفض، أو كان للنطاق أكثر من سجل، أو احتاج إلى أكثر من 10 استعلامات DNS، فلا يستطيع DMARC الاعتماد عليه."
       },
       "pass": {
         "en": "Passes with exactly one SPF record that ends in a strict or soft fail rule and stays within 10 DNS lookups.",
-        "ar": "يجتاز النطاق عندما ينشر سجل SPF واحدا ينتهي بقاعدة رفض صارمة أو مخففة ولا يتجاوز 10 استعلامات."
+        "ar": "ينشر النطاق سجل SPF واحدا، ينتهي بقاعدة رفض صارمة أو مخففة، ولا يحتاج إلى أكثر من 10 استعلامات DNS."
       },
       "fix": [
         {
           "en": "List every service that sends mail as the domain, such as the mail platform, newsletters and ticketing systems.",
-          "ar": "حدد كل خدمة ترسل البريد باسم النطاق مثل منصة البريد والنشرات وأنظمة التذاكر."
+          "ar": "احصر كل خدمة ترسل بريدا باسم النطاق، مثل منصة البريد والنشرات البريدية وأنظمة الدعم."
         },
         {
           "en": "Publish one SPF record that includes them all and ends with the strict fail rule, or the soft one while you are still checking.",
-          "ar": "انشر سجل SPF واحدا يضم تلك الخدمات جميعها وينتهي بقاعدة الرفض الصارمة أو بالمخففة أثناء مرحلة التحقق."
+          "ar": "انشر سجل SPF واحدا يضم هذه الخدمات كلها، وينتهي بقاعدة الرفض الصارمة، أو المخففة في مرحلة التحقق."
         },
         {
           "en": "Merge duplicate records and flatten includes that push the chain past 10 lookups.",
-          "ar": "ادمج السجلات المكررة واختصر الإدراجات التي ترفع السلسلة فوق 10 استعلامات."
+          "ar": "ادمج السجلات المكررة، واختصر الإحالات التي ترفع عدد الاستعلامات فوق 10."
         }
       ],
       "example": "example.com  TXT  \"v=spf1 include:spf.protection.outlook.com -all\"",
@@ -168,7 +168,7 @@
         },
         "error": {
           "en": "Broken include or syntax",
-          "ar": "خطأ في الصياغة أو الإدراج"
+          "ar": "خطأ في الصياغة أو الإحالة"
         },
         "invalid": {
           "en": "Malformed record",
@@ -183,36 +183,36 @@
     "mta_sts": {
       "title": {
         "en": "Encrypted inbound mail (MTA-STS)",
-        "ar": "فرض تشفير البريد الوارد (MTA-STS)"
+        "ar": "تشفير البريد الوارد (MTA-STS)"
       },
       "short": {
         "en": "MTA-STS enforced",
-        "ar": "MTA-STS بوضع الإلزام"
+        "ar": "سياسة MTA-STS ملزمة"
       },
       "question": {
         "en": "Must other servers encrypt the mail they deliver to this domain?",
-        "ar": "هل يلزم النطاق الخوادم الأخرى بتشفير البريد الذي ترسله إليه؟"
+        "ar": "هل يلزم النطاق الخوادم الأخرى بتشفير البريد المرسل إليه؟"
       },
       "why": {
         "en": "Mail servers encrypt delivery only when both sides offer it, and an attacker on the network can strip that offer without anyone noticing. MTA-STS publishes a policy that tells senders to refuse delivery unless the connection is encrypted to a named mail server with a valid certificate.",
-        "ar": "تشفر خوادم البريد الرسائل أثناء التسليم فقط عندما يعرض الطرفان ذلك ويستطيع المهاجم على الشبكة أن يحذف هذا العرض دون أن يلاحظه أحد بينما ينشر MTA-STS سياسة تطلب من الخوادم المرسلة رفض التسليم ما لم يكن الاتصال مشفرا إلى خادم بريد محدد يحمل شهادة صالحة."
+        "ar": "تشفر خوادم البريد الرسائل في أثناء التسليم إذا كان الطرفان يدعمان ذلك، لكن المهاجم على الشبكة يستطيع تعطيل التشفير دون أن يلاحظ أحد. مع MTA-STS ينشر النطاق سياسة تطلب من الخوادم المرسلة رفض التسليم، ما لم يكن الاتصال مشفرا إلى خادم بريد محدد وبشهادة صالحة."
       },
       "pass": {
         "en": "Passes when the domain publishes an MTA-STS record and a policy file in enforce mode. Applies only to domains that receive mail.",
-        "ar": "يجتاز النطاق عندما ينشر سجل MTA-STS وملف سياسة بوضع الإلزام ولا ينطبق هذا المعيار إلا على النطاقات التي تستقبل البريد."
+        "ar": "ينشر النطاق سجل MTA-STS وملف سياسة في وضع الإلزام. لا ينطبق المعيار إلا على النطاقات التي تستقبل البريد."
       },
       "fix": [
         {
           "en": "Serve a policy file over HTTPS on the mta-sts subdomain that lists the mail servers, in testing mode first.",
-          "ar": "انشر ملف السياسة عبر HTTPS على النطاق الفرعي المخصص له مع قائمة خوادم البريد وابدأ بوضع الاختبار."
+          "ar": "انشر ملف السياسة عبر HTTPS على النطاق الفرعي المخصص له، وضع فيه قائمة خوادم البريد، وابدأ بوضع الاختبار."
         },
         {
           "en": "Publish the MTA-STS TXT record with an id that changes whenever the policy changes.",
-          "ar": "انشر سجل MTA-STS من نوع TXT مع معرف يتغير كلما تغيرت السياسة."
+          "ar": "انشر سجل MTA-STS من نوع TXT، مع معرف يتغير كلما تغيرت السياسة."
         },
         {
           "en": "Add TLS-RPT to receive failure reports, then switch the policy to enforce.",
-          "ar": "أضف TLS-RPT لتصلك تقارير الإخفاق ثم حول السياسة إلى وضع الإلزام."
+          "ar": "أضف TLS-RPT لتصلك تقارير الإخفاق، ثم انقل السياسة إلى وضع الإلزام."
         }
       ],
       "example": "https://mta-sts.example.com/.well-known/mta-sts.txt\nversion: STSv1\nmode: enforce\nmx: mail.example.com\nmax_age: 604800",
@@ -225,11 +225,11 @@
       "levels": {
         "enforce": {
           "en": "Enforce",
-          "ar": "الإلزام"
+          "ar": "وضع الإلزام"
         },
         "testing": {
           "en": "Testing",
-          "ar": "الاختبار"
+          "ar": "وضع الاختبار"
         },
         "none": {
           "en": "Switched off",
@@ -253,7 +253,7 @@
         },
         "record-only": {
           "en": "Record found, policy file read by the full check",
-          "ar": "السجل موجود ويقرأ الفحص الكامل ملف السياسة"
+          "ar": "السجل موجود، والفحص الكامل يقرأ ملف السياسة"
         }
       }
     },
@@ -268,24 +268,24 @@
       },
       "question": {
         "en": "Will the domain hear about failed encrypted deliveries?",
-        "ar": "هل يتلقى النطاق تقارير عن إخفاق تسليم البريد المشفر؟"
+        "ar": "هل تصل إلى صاحب النطاق تقارير عن إخفاق تشفير البريد؟"
       },
       "why": {
         "en": "TLS-RPT asks sending servers to report delivery attempts that failed encryption, which is how a domain notices an interception attempt or a broken certificate before mail is lost.",
-        "ar": "يطلب TLS-RPT من الخوادم المرسلة أن تبلغ النطاق بمحاولات التسليم التي أخفق فيها التشفير فيعرف النطاق بمحاولات الاعتراض أو بالشهادات المعطوبة قبل ضياع الرسائل."
+        "ar": "يطلب TLS-RPT من الخوادم المرسلة الإبلاغ عن كل محاولة تسليم أخفق تشفيرها، فيكتشف صاحب النطاق محاولات الاعتراض أو الشهادات المعطوبة قبل أن تضيع الرسائل."
       },
       "pass": {
         "en": "Passes when a valid TLS-RPT record names at least one reporting address. Applies only to domains that receive mail.",
-        "ar": "يجتاز النطاق عندما ينشر سجل TLS-RPT صالحا يحدد عنوانا واحدا على الأقل لاستقبال التقارير ولا ينطبق هذا المعيار إلا على النطاقات التي تستقبل البريد."
+        "ar": "ينشر النطاق سجل TLS-RPT صالحا، فيه عنوان واحد على الأقل لاستقبال التقارير. لا ينطبق المعيار إلا على النطاقات التي تستقبل البريد."
       },
       "fix": [
         {
           "en": "Publish a TLS-RPT TXT record with a mailbox or an HTTPS endpoint that collects the reports.",
-          "ar": "انشر سجل TLS-RPT من نوع TXT مع صندوق بريد أو رابط HTTPS يجمع التقارير."
+          "ar": "انشر سجل TLS-RPT من نوع TXT، وحدد فيه صندوق بريد أو رابط HTTPS يجمع التقارير."
         },
         {
           "en": "Read the reports regularly, or send them to a service that summarises them.",
-          "ar": "راجع التقارير بانتظام أو أرسلها إلى خدمة تلخصها."
+          "ar": "راجع التقارير بانتظام، أو أرسلها إلى خدمة تلخصها."
         }
       ],
       "example": "_smtp._tls.example.com  TXT  \"v=TLSRPTv1; rua=mailto:tls-reports@example.com\"",
@@ -313,36 +313,36 @@
     "dnssec": {
       "title": {
         "en": "Signed DNS (DNSSEC)",
-        "ar": "التوقيع الرقمي لسجلات النطاق (DNSSEC)"
+        "ar": "توقيع سجلات النطاق (DNSSEC)"
       },
       "short": {
         "en": "DNSSEC validates",
-        "ar": "توقيع DNSSEC سليم"
+        "ar": "توقيع DNSSEC صحيح"
       },
       "question": {
         "en": "Can a resolver prove that the domain's DNS answers are genuine?",
-        "ar": "هل يستطيع المحلل أن يتحقق من أن إجابات نظام أسماء النطاقات الخاصة بالنطاق أصلية؟"
+        "ar": "هل يمكن التحقق من أن إجابات DNS الخاصة بالنطاق أصلية؟"
       },
       "why": {
         "en": "Without DNSSEC, a forged DNS answer can send visitors and mail to an attacker's servers. With it, validating resolvers reject any answer that lacks a valid signature chain back to the root. A domain can only be signed end to end if the suffix above it is signed too.",
-        "ar": "يستطيع المهاجم دون DNSSEC أن يرسل إجابة مزورة توجه الزوار والبريد إلى خوادمه أما مع DNSSEC فترفض المحللات التي تتحقق من التوقيع كل إجابة لا تحمل سلسلة توقيع صالحة حتى الجذر ولا يمكن توقيع النطاق توقيعا كاملا إلا إذا كان النطاق الأعلى الذي يتبعه موقعا أيضا."
+        "ar": "من دون DNSSEC، يمكن لإجابة DNS مزورة أن توجه الزوار والبريد إلى خوادم المهاجم. أما عند تفعيله، فترفض الخوادم التي تتحقق من التوقيع كل إجابة لا يتصل توقيعها بجذر DNS اتصالا صحيحا. لا يكتمل التوقيع إلا إذا كان الامتداد الذي يتبعه النطاق يدعم DNSSEC أيضا."
       },
       "pass": {
         "en": "Passes when validating resolvers mark the domain's answers as authenticated.",
-        "ar": "يجتاز النطاق عندما تعد المحللات التي تتحقق من التوقيع إجاباته موثقة."
+        "ar": "تؤكد خوادم DNS التي تتحقق من التوقيع أن إجابات النطاق أصلية."
       },
       "fix": [
         {
           "en": "Turn on DNSSEC signing at your DNS host.",
-          "ar": "فعل توقيع DNSSEC لدى مزود خدمة أسماء النطاقات."
+          "ar": "ابدأ بتفعيل توقيع DNSSEC لدى مزود خدمة DNS."
         },
         {
           "en": "Give the DS record to the body that runs the suffix above the domain, then confirm that validation succeeds.",
-          "ar": "سلم سجل DS إلى الجهة المسؤولة عن النطاق الأعلى ثم تأكد من نجاح التحقق."
+          "ar": "أرسل سجل DS إلى الجهة المسؤولة عن الامتداد، ثم تأكد من نجاح التحقق."
         },
         {
           "en": "Where the suffix itself is not signed, ask the body that runs it to sign it, since no domain under it can validate until then.",
-          "ar": "وإذا لم يكن النطاق الأعلى نفسه موقعا فاطلب من الجهة المسؤولة عنه توقيعه لأن أي نطاق يتبعه لن يجتاز التحقق قبل ذلك."
+          "ar": "إذا كان الامتداد نفسه لا يدعم DNSSEC، فاطلب من الجهة المسؤولة عنه تفعيله، لأن أي نطاق تحته لن يجتاز التحقق قبل ذلك."
         }
       ],
       "example": "example.com  DS  370 13 2 BE74359954660069D5C63D200C39F5603827D7DD02B56F120EE9F3A86764247C",
@@ -359,19 +359,19 @@
       "levels": {
         "validated": {
           "en": "Validated",
-          "ar": "موثق"
+          "ar": "توقيع صحيح"
         },
         "unsigned": {
           "en": "Not signed",
-          "ar": "غير موقع"
+          "ar": "التوقيع غير مفعل"
         },
         "chain-unavailable": {
           "en": "Suffix above is not signed",
-          "ar": "النطاق الأعلى غير موقع"
+          "ar": "الامتداد لا يدعم DNSSEC"
         },
         "bogus": {
           "en": "Signatures fail to validate",
-          "ar": "التوقيع لا يجتاز التحقق"
+          "ar": "توقيع غير صحيح"
         }
       }
     },
@@ -386,24 +386,24 @@
       },
       "question": {
         "en": "Does the domain name the certificate authorities allowed to issue for it?",
-        "ar": "هل يحدد النطاق جهات إصدار الشهادات المسموح لها بإصدار شهادات له؟"
+        "ar": "هل يحدد النطاق الجهات المسموح لها بإصدار شهاداته؟"
       },
       "why": {
         "en": "Certificate authorities must check CAA before they issue. A CAA record that names your chosen authorities stops every other authority from issuing a certificate for the domain, which narrows the paths to a fraudulent certificate.",
-        "ar": "تلتزم جهات إصدار الشهادات بفحص سجل CAA قبل الإصدار فإذا حدد السجل الجهات التي اخترتها امتنعت أي جهة أخرى عن إصدار شهادة للنطاق وهكذا تضيق الطرق المؤدية إلى شهادة احتيالية."
+        "ar": "تلتزم جهات إصدار الشهادات بقراءة سجل CAA قبل الإصدار. إذا حدد السجل الجهات التي اخترتها، امتنعت كل جهة أخرى عن إصدار شهادة للنطاق، فتقل فرص الحصول على شهادة احتيالية باسمه."
       },
       "pass": {
         "en": "Passes when a CAA record applies to the domain, either its own or one inherited from a parent name.",
-        "ar": "يجتاز النطاق عندما ينطبق عليه سجل CAA سواء أكان سجله الخاص أم موروثا من نطاق أعلى."
+        "ar": "ينطبق على النطاق سجل CAA، سواء كان سجله الخاص أو سجلا موروثا من نطاق أعلى."
       },
       "fix": [
         {
           "en": "List the authorities that issue your certificates today.",
-          "ar": "حدد الجهات التي تصدر شهاداتك حاليا."
+          "ar": "احصر الجهات التي تصدر شهاداتك حاليا."
         },
         {
           "en": "Publish CAA records with an issue entry for each of them and an address for incident reports.",
-          "ar": "انشر سجلات CAA تتضمن إذن إصدار لكل جهة منها مع عنوان لتلقي البلاغات."
+          "ar": "انشر سجلات CAA تسمح لكل جهة منها بالإصدار، مع عنوان لاستقبال البلاغات."
         }
       ],
       "example": "example.com  CAA  0 issue \"letsencrypt.org\"\nexample.com  CAA  0 iodef \"mailto:pki@example.com\"",
@@ -435,7 +435,7 @@
       },
       "short": {
         "en": "Valid HTTPS",
-        "ar": "HTTPS صالح"
+        "ar": "اتصال HTTPS صالح"
       },
       "question": {
         "en": "Does the website open over HTTPS with a valid certificate?",
@@ -443,24 +443,24 @@
       },
       "why": {
         "en": "HTTPS encrypts the connection and proves that the visitor reached the real site. An expired, self signed or mismatched certificate trains people to click through warnings, which is exactly what an attacker relies on.",
-        "ar": "يشفر HTTPS الاتصال ويثبت للزائر أنه وصل إلى الموقع الحقيقي أما الشهادة المنتهية أو الموقعة ذاتيا أو التي لا تطابق اسم الموقع فتعود الناس على تجاوز التحذيرات وهذا بالضبط ما يعتمد عليه المهاجم."
+        "ar": "يشفر HTTPS الاتصال، ويثبت للزائر أنه وصل إلى الموقع الحقيقي. أما الشهادة المنتهية، أو الموقعة ذاتيا، أو التي لا تطابق اسم الموقع، فتجعل الناس يعتادون تجاهل التحذيرات، وهذا ما يعتمد عليه المهاجم."
       },
       "pass": {
         "en": "Passes when the TLS handshake succeeds with a certificate that is in date, matches the name and chains to a trusted authority. A missing intermediate certificate is noted but still passes.",
-        "ar": "يجتاز الموقع عندما تنجح مصافحة TLS بشهادة سارية تطابق اسم الموقع وترتبط بجهة إصدار موثوقة ويسجل غياب الشهادة الوسيطة ملاحظة دون أن يمنع الاجتياز."
+        "ar": "يكتمل اتصال TLS بشهادة سارية تطابق اسم الموقع وصادرة عن جهة موثوقة. يسجل غياب الشهادة الوسيطة ملاحظة، ولا يمنع الاجتياز."
       },
       "fix": [
         {
           "en": "Use certificates from a trusted authority and renew them automatically, for example over ACME.",
-          "ar": "استخدم شهادات من جهة إصدار موثوقة وجددها تلقائيا بوسيلة مثل ACME."
+          "ar": "استخدم شهادات من جهة إصدار موثوقة، وجددها تلقائيا عبر ACME مثلا."
         },
         {
           "en": "Serve the full chain, including the intermediate certificates.",
-          "ar": "قدم السلسلة كاملة بما فيها الشهادات الوسيطة."
+          "ar": "قدم سلسلة الشهادات كاملة، بما فيها الشهادات الوسيطة."
         },
         {
           "en": "Make the certificate cover the bare domain and the usual web prefix.",
-          "ar": "اجعل الشهادة تغطي اسم النطاق مجردا ومع بادئة المواقع المعتادة."
+          "ar": "تأكد من أن الشهادة تغطي اسم النطاق وحده، واسمه مسبوقا بالبادئة WWW."
         }
       ],
       "example": "",
@@ -473,11 +473,11 @@
       "levels": {
         "valid": {
           "en": "Valid",
-          "ar": "صالحة"
+          "ar": "شهادة صالحة"
         },
         "valid-incomplete-chain": {
           "en": "Valid, intermediate certificate missing",
-          "ar": "صالحة مع غياب الشهادة الوسيطة"
+          "ar": "صالحة دون الشهادة الوسيطة"
         },
         "expired": {
           "en": "Expired certificate",
@@ -489,7 +489,7 @@
         },
         "name-mismatch": {
           "en": "Certificate for another name",
-          "ar": "شهادة لاسم آخر"
+          "ar": "شهادة باسم آخر"
         },
         "untrusted": {
           "en": "Untrusted certificate",
@@ -497,7 +497,7 @@
         },
         "handshake-failed": {
           "en": "Handshake failed",
-          "ar": "تعذرت المصافحة"
+          "ar": "تعذر إكمال اتصال TLS"
         },
         "no-https": {
           "en": "No HTTPS",
@@ -508,32 +508,32 @@
     "redirect": {
       "title": {
         "en": "Plain HTTP sends visitors to HTTPS",
-        "ar": "التحويل من HTTP إلى HTTPS"
+        "ar": "إعادة التوجيه من HTTP إلى HTTPS"
       },
       "short": {
         "en": "Redirects to HTTPS",
-        "ar": "يحول إلى HTTPS"
+        "ar": "إعادة التوجيه إلى HTTPS"
       },
       "question": {
         "en": "Does typing the plain address end up on HTTPS?",
-        "ar": "هل يحول الزائر إلى HTTPS إذا كتب العنوان دون تشفير؟"
+        "ar": "هل ينتقل الزائر تلقائيا إلى HTTPS؟"
       },
       "why": {
         "en": "People type addresses without a scheme, so the first request often leaves unencrypted. Redirecting it straight to HTTPS keeps that first visit from being read or rewritten on the way.",
-        "ar": "يكتب الناس العناوين دون تحديد البروتوكول فيخرج الطلب الأول غالبا دون تشفير لذلك يمنع التحويل الفوري إلى HTTPS قراءة تلك الزيارة الأولى أو تعديلها في الطريق."
+        "ar": "يكتب الناس عنوان الموقع وحده، فيخرج الطلب الأول غير مشفر في كثير من الأحيان. تحمي إعادة التوجيه الفورية إلى HTTPS هذه الزيارة من القراءة أو التعديل في الطريق."
       },
       "pass": {
         "en": "Passes when plain HTTP redirects to HTTPS, or when plain HTTP is not served at all.",
-        "ar": "يجتاز الموقع عندما يحول HTTP إلى HTTPS أو عندما لا يقدم HTTP أصلا."
+        "ar": "يعيد الموقع توجيه طلبات HTTP إلى HTTPS، أو لا يستجيب لها أصلا."
       },
       "fix": [
         {
           "en": "Answer every plain HTTP request with a permanent redirect to the same path over HTTPS.",
-          "ar": "أجب عن كل طلب HTTP بتحويل دائم إلى المسار نفسه عبر HTTPS."
+          "ar": "أعد توجيه كل طلب HTTP توجيها دائما إلى المسار نفسه عبر HTTPS."
         },
         {
           "en": "Then add HSTS so the browser skips the plain request next time.",
-          "ar": "ثم أضف HSTS حتى يتخطى المتصفح الطلب غير المشفر في المرات التالية."
+          "ar": "أضف بعد ذلك HSTS، ليتخطى المتصفح الطلب غير المشفر في الزيارات التالية."
         }
       ],
       "example": "",
@@ -546,19 +546,19 @@
       "levels": {
         "redirects-https": {
           "en": "Redirects to HTTPS",
-          "ar": "يحول إلى HTTPS"
+          "ar": "يعيد التوجيه إلى HTTPS"
         },
         "closed": {
           "en": "Plain HTTP not served",
-          "ar": "لا يقدم HTTP"
+          "ar": "لا يستجيب عبر HTTP"
         },
         "serves-http": {
           "en": "Serves the page over plain HTTP",
-          "ar": "يقدم الصفحة دون تشفير"
+          "ar": "يعرض الصفحة دون تشفير"
         },
         "redirects-http": {
           "en": "Redirects but stays on plain HTTP",
-          "ar": "يحول مع البقاء دون تشفير"
+          "ar": "يعيد التوجيه ويبقى دون تشفير"
         },
         "http-error": {
           "en": "Plain HTTP did not answer in time",
@@ -569,7 +569,7 @@
     "hsts": {
       "title": {
         "en": "HTTPS enforced by the browser (HSTS)",
-        "ar": "إلزام المتصفح باستخدام HTTPS (HSTS)"
+        "ar": "إلزام المتصفح بالاتصال المشفر (HSTS)"
       },
       "short": {
         "en": "HSTS for a year or more",
@@ -577,15 +577,15 @@
       },
       "question": {
         "en": "Will browsers refuse to load the site without HTTPS?",
-        "ar": "هل يرفض المتصفح تحميل الموقع دون HTTPS؟"
+        "ar": "هل يرفض المتصفح فتح الموقع دون HTTPS؟"
       },
       "why": {
         "en": "HSTS tells a browser to use HTTPS for the site from now on, which closes the gap a redirect leaves on the first plain request and blocks clicking through certificate warnings. One year is the minimum that browsers accept for their preload lists.",
-        "ar": "يطلب HSTS من المتصفح أن يستخدم HTTPS مع الموقع من الآن فصاعدا فيسد الثغرة التي يتركها التحويل في الطلب الأول غير المشفر ويمنع تجاوز تحذيرات الشهادة كما أن مدة السنة هي الحد الأدنى الذي تقبله المتصفحات في قوائم التحميل المسبق."
+        "ar": "يطلب HSTS من المتصفح استخدام HTTPS مع الموقع في كل زيارة لاحقة، فيسد الثغرة التي تتركها إعادة التوجيه في الطلب الأول، ويمنع تجاوز تحذيرات الشهادة. مدة السنة هي الحد الأدنى الذي تقبله المتصفحات في قوائم التحميل المسبق."
       },
       "pass": {
         "en": "Passes when the HTTPS response carries Strict-Transport-Security with a max-age of at least one year.",
-        "ar": "يجتاز الموقع عندما تحمل استجابة HTTPS ترويسة HSTS بمدة لا تقل عن سنة."
+        "ar": "تحمل استجابة HTTPS ترويسة HSTS بمدة لا تقل عن سنة."
       },
       "fix": [
         {
@@ -594,7 +594,7 @@
         },
         {
           "en": "Add includeSubDomains once every subdomain works over HTTPS, then preload to join the browser lists.",
-          "ar": "أضف خيار تضمين النطاقات الفرعية بعد أن تعمل جميعها عبر HTTPS ثم خيار التحميل المسبق للانضمام إلى قوائم المتصفحات."
+          "ar": "أضف خيار تضمين النطاقات الفرعية بعد أن تعمل كلها عبر HTTPS، ثم خيار التحميل المسبق للانضمام إلى قوائم المتصفحات."
         }
       ],
       "example": "Strict-Transport-Security: max-age=31536000; includeSubDomains; preload",
@@ -623,11 +623,11 @@
         },
         "disabled": {
           "en": "Switched off",
-          "ar": "معطل"
+          "ar": "معطلة"
         },
         "missing": {
           "en": "Not sent",
-          "ar": "غير مرسل"
+          "ar": "غير مرسلة"
         },
         "no-https": {
           "en": "No HTTPS",
@@ -638,11 +638,11 @@
     "tls13": {
       "title": {
         "en": "Current TLS (1.3)",
-        "ar": "إصدار TLS الحالي (1.3)"
+        "ar": "أحدث إصدار من البروتوكول: TLS 1.3"
       },
       "short": {
         "en": "TLS 1.3 supported",
-        "ar": "يدعم TLS 1.3"
+        "ar": "دعم TLS 1.3"
       },
       "question": {
         "en": "Does the site speak TLS 1.3?",
@@ -650,16 +650,16 @@
       },
       "why": {
         "en": "TLS 1.3 removes the weak options that older versions still allow, completes the handshake faster and is the only version that carries the post quantum key exchange available today.",
-        "ar": "يحذف TLS 1.3 الخيارات الضعيفة التي ما زالت الإصدارات الأقدم تسمح بها ويتم المصافحة أسرع وهو الإصدار الوحيد الذي يحمل تبادل المفاتيح المقاوم للحوسبة الكمية المتاح اليوم."
+        "ar": "يلغي TLS 1.3 الخيارات الضعيفة التي ما زالت الإصدارات الأقدم تسمح بها، ويكمل الاتصال في وقت أقل، وهو الإصدار الوحيد الذي يدعم تبادل المفاتيح المقاوم للحوسبة الكمية المتاح اليوم."
       },
       "pass": {
         "en": "Passes when the server negotiates TLS 1.3.",
-        "ar": "يجتاز الموقع عندما يتفاوض الخادم على TLS 1.3."
+        "ar": "يقبل الخادم الاتصال عبر TLS 1.3."
       },
       "fix": [
         {
           "en": "Enable TLS 1.3 on the web server, the load balancer or the CDN, since current versions of all of them support it.",
-          "ar": "فعل TLS 1.3 على خادم الويب أو موزع الأحمال أو شبكة توصيل المحتوى لأن إصداراتها الحالية جميعها تدعمه."
+          "ar": "أضف دعم TLS 1.3 إلى خادم الويب أو موزع الأحمال أو شبكة توصيل المحتوى، فإصداراتها الحالية كلها تدعمه."
         }
       ],
       "example": "",
@@ -691,7 +691,7 @@
       },
       "short": {
         "en": "No TLS 1.0 or 1.1",
-        "ar": "لا يقبل TLS 1.0 أو 1.1"
+        "ar": "إيقاف TLS 1.0 و1.1"
       },
       "question": {
         "en": "Does the site still accept TLS 1.0 or 1.1?",
@@ -699,16 +699,16 @@
       },
       "why": {
         "en": "TLS 1.0 and 1.1 were formally deprecated in 2021 because their cryptography no longer holds up. Leaving them on lets an attacker push a connection down to them.",
-        "ar": "ألغي اعتماد TLS 1.0 و1.1 رسميا في 2021 لأن تشفيرهما لم يعد آمنا وإبقاؤهما مفعلين يتيح للمهاجم أن يخفض الاتصال إليهما."
+        "ar": "أوقف اعتماد TLS 1.0 و1.1 رسميا في 2021، لأن تشفيرهما لم يعد آمنا. إذا بقيا مفعلين، أمكن للمهاجم أن يجبر الاتصال على استخدامهما."
       },
       "pass": {
         "en": "Passes when the server refuses both TLS 1.0 and TLS 1.1.",
-        "ar": "يجتاز الموقع عندما يرفض الخادم TLS 1.0 وTLS 1.1 معا."
+        "ar": "يرفض الخادم الاتصال عبر TLS 1.0 و1.1."
       },
       "fix": [
         {
           "en": "Set the minimum protocol to TLS 1.2 on every server and CDN in front of the site.",
-          "ar": "اضبط الحد الأدنى للبروتوكول على TLS 1.2 في كل خادم وشبكة توصيل محتوى أمام الموقع."
+          "ar": "اجعل TLS 1.2 الحد الأدنى في كل خادم وشبكة توصيل محتوى أمام الموقع."
         }
       ],
       "example": "",
@@ -743,25 +743,25 @@
         "ar": "تبادل المفاتيح المقاوم للحوسبة الكمية"
       },
       "short": {
-        "en": "Post quantum ready",
-        "ar": "جاهز لما بعد الحوسبة الكمية"
+        "en": "Post quantum key exchange",
+        "ar": "مقاومة الحوسبة الكمية"
       },
       "question": {
         "en": "Is traffic sent today protected against decryption by a future quantum computer?",
-        "ar": "هل حركة البيانات المرسلة اليوم محمية من فك تشفيرها لاحقا بحاسوب كمي؟"
+        "ar": "هل ما يرسله الموقع اليوم محمي من فك تشفيره لاحقا بحاسوب كمي؟"
       },
       "why": {
         "en": "Anyone recording encrypted traffic today could decrypt it once a large quantum computer exists, which is why browsers now offer a hybrid key exchange that adds ML-KEM to X25519. A server that accepts it protects what it sends today against that later decryption.",
-        "ar": "يستطيع من يسجل حركة البيانات المشفرة اليوم أن يفك تشفيرها متى توفر حاسوب كمي كبير لذلك تعرض المتصفحات الآن تبادلا هجينا للمفاتيح يضيف ML-KEM إلى X25519 فإذا قبله الخادم حمى ما يرسله اليوم من فك التشفير لاحقا."
+        "ar": "من يسجل البيانات المشفرة اليوم قد يتمكن من فك تشفيرها عندما يتوفر حاسوب كمي كبير. لذلك تعرض المتصفحات الآن تبادلا هجينا للمفاتيح يضيف ML-KEM إلى X25519، وإذا قبله الخادم حمى ما يرسله اليوم من فك التشفير لاحقا."
       },
       "pass": {
         "en": "Passes when the server completes a TLS 1.3 handshake that offers only the hybrid group X25519MLKEM768.",
-        "ar": "يجتاز الموقع عندما يتم الخادم مصافحة TLS 1.3 لا تعرض سوى المجموعة الهجينة X25519MLKEM768."
+        "ar": "يكمل الخادم اتصال TLS 1.3 لا يعرض إلا المجموعة الهجينة X25519MLKEM768."
       },
       "fix": [
         {
           "en": "Upgrade to a TLS library that supports ML-KEM, such as OpenSSL 3.5 or later, or turn it on at your CDN.",
-          "ar": "حدث مكتبة TLS إلى إصدار يدعم ML-KEM مثل OpenSSL 3.5 أو أحدث أو فعله لدى شبكة توصيل المحتوى."
+          "ar": "انتقل إلى مكتبة TLS تدعم ML-KEM، مثل OpenSSL 3.5 أو أحدث، أو استخدم الميزة من شبكة توصيل المحتوى."
         },
         {
           "en": "Keep X25519MLKEM768 first in the server's list of groups.",
@@ -786,7 +786,7 @@
         },
         "classical": {
           "en": "Classical only",
-          "ar": "تقليدي فقط"
+          "ar": "التبادل التقليدي فقط"
         },
         "no-tls13": {
           "en": "Needs TLS 1.3 first",
@@ -813,32 +813,32 @@
       },
       "short": {
         "en": "security.txt published",
-        "ar": "security.txt منشور"
+        "ar": "ملف security.txt منشور"
       },
       "question": {
         "en": "Can a researcher find out how to report a vulnerability?",
-        "ar": "هل يعرف الباحث كيف يبلغ عن ثغرة في هذا الموقع؟"
+        "ar": "هل يعرف الباحث كيف يبلغ عن ثغرة في الموقع؟"
       },
       "why": {
         "en": "Researchers who find a weakness often cannot find anyone to tell, so the report goes nowhere or goes public. A security.txt file at a standard address names the contact and stays current through an expiry date.",
-        "ar": "يعثر الباحثون على ثغرات ثم لا يجدون جهة يبلغونها فيضيع البلاغ أو ينشر علنا بينما يحدد ملف security.txt في عنوان معياري جهة التواصل ويبقى محدثا بفضل تاريخ الانتهاء."
+        "ar": "كثيرا ما يكتشف الباحث ثغرة ولا يجد جهة يبلغها، فيضيع البلاغ أو ينشر علنا. يحدد ملف security.txt جهة التواصل في عنوان معروف، ويبقى محدثا لأن له تاريخ انتهاء."
       },
       "pass": {
         "en": "Passes when the file is served over HTTPS at its standard address with a Contact field and one Expires date that is still in the future.",
-        "ar": "يجتاز الموقع عندما يقدم الملف عبر HTTPS في عنوانه المعياري مع حقل جهة التواصل وتاريخ انتهاء واحد لم يحن بعد."
+        "ar": "يقدم الموقع الملف عبر HTTPS في عنوانه المعروف، وفيه جهة التواصل وتاريخ انتهاء واحد لم يحن بعد."
       },
       "fix": [
         {
           "en": "Create a plain text file with Contact, Expires and Preferred-Languages fields.",
-          "ar": "أنشئ ملفا نصيا يتضمن حقول جهة التواصل وتاريخ الانتهاء واللغات المفضلة."
+          "ar": "أنشئ ملفا نصيا فيه جهة التواصل وتاريخ الانتهاء واللغات المفضلة."
         },
         {
           "en": "Serve it over HTTPS at its standard address and renew Expires before it lapses.",
-          "ar": "قدمه عبر HTTPS في عنوانه المعياري وجدد تاريخ الانتهاء قبل أن يحين."
+          "ar": "انشره عبر HTTPS في عنوانه المعروف، وجدد تاريخ الانتهاء قبل أن يحين."
         },
         {
           "en": "Point Contact at a monitored mailbox or a disclosure form.",
-          "ar": "اجعل جهة التواصل صندوق بريد يتابع أو نموذجا للإفصاح."
+          "ar": "اجعل جهة التواصل صندوق بريد تتابعه، أو نموذجا للإبلاغ."
         }
       ],
       "example": "https://example.com/.well-known/security.txt\nContact: mailto:security@example.com\nExpires: 2027-12-31T21:00:00.000Z\nPreferred-Languages: ar, en",
@@ -887,23 +887,23 @@
     },
     "unreachable": {
       "en": "Unreachable from the scanner",
-      "ar": "تعذر الوصول إليه من موقع الفحص"
+      "ar": "تعذر الوصول إليه من خادم القياس"
     },
     "dns-error": {
       "en": "DNS did not answer",
-      "ar": "لم يستجب نظام أسماء النطاقات"
+      "ar": "لم يستجب DNS"
     },
     "dns-broken": {
       "en": "DNS is broken for this domain",
-      "ar": "نظام أسماء النطاقات معطل لهذا النطاق"
+      "ar": "إعدادات DNS معطلة لهذا النطاق"
     },
     "no-domain": {
       "en": "The domain no longer exists",
-      "ar": "النطاق لم يعد موجودا"
+      "ar": "لم يعد النطاق موجودا"
     },
     "resolvers-disagree": {
       "en": "The two resolvers disagree",
-      "ar": "المحللان مختلفان"
+      "ar": "خادما DNS مختلفان في النتيجة"
     },
     "missing": {
       "en": "Missing",

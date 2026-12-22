@@ -2,21 +2,25 @@
   "pictures": [
     {
       "state": "KW",
+      "place": {
+        "en": "Kuwait City",
+        "ar": "مدينة الكويت"
+      },
       "commons": 140667044,
       "nasa": "iss064e021961",
       "expedition": 64,
       "date": "2021-01-09",
       "alt": {
         "en": "Kuwait City at night from space, its streets in amber light along the dark water of the bay",
-        "ar": "مدينة الكويت ليلا من الفضاء وشوارعها بأضواء كهرمانية على امتداد مياه الجون الداكنة"
+        "ar": "مدينة الكويت ليلا من الفضاء، وشوارعها مضاءة بلون كهرماني على امتداد مياه الجون الداكنة"
       },
       "caption": {
         "en": "Kuwait City at night, photographed by NASA from the International Space Station on 9 January 2021",
-        "ar": "مدينة الكويت ليلا بعدسة ناسا من محطة الفضاء الدولية في 9 يناير 2021"
+        "ar": "مدينة الكويت ليلا كما ظهرت من محطة الفضاء الدولية في 9 يناير 2021، والصورة من ناسا"
       },
       "credit": {
         "en": "Kuwait City at night, ISS Expedition 64, 9 January 2021, NASA, public domain",
-        "ar": "مدينة الكويت ليلا من البعثة 64 لمحطة الفضاء الدولية في 9 يناير 2021 بعدسة ناسا وفي الملك العام"
+        "ar": "مدينة الكويت ليلا، البعثة 64 لمحطة الفضاء الدولية، 9 يناير 2021، ناسا، متاحة للاستخدام العام"
       },
       "files": {
         "wide": {
@@ -29,30 +33,34 @@
           "width": 960,
           "height": 720
         },
-        "portrait": {
-          "file": "kw-portrait.jpg",
-          "width": 800,
-          "height": 1000
+        "thumb": {
+          "file": "kw-thumb.jpg",
+          "width": 480,
+          "height": 360
         }
       }
     },
     {
       "state": "SA",
+      "place": {
+        "en": "Riyadh",
+        "ar": "الرياض"
+      },
       "commons": 161790758,
       "nasa": "iss072e445326",
       "expedition": 72,
       "date": "2024-12-28",
       "alt": {
         "en": "Riyadh at night from space, a wide grid of white and amber light in the desert",
-        "ar": "الرياض ليلا من الفضاء شبكة واسعة من الأضواء البيضاء والكهرمانية وسط الصحراء"
+        "ar": "الرياض ليلا من الفضاء، شبكة واسعة من الأضواء البيضاء والكهرمانية وسط الصحراء"
       },
       "caption": {
         "en": "Riyadh at night, photographed by NASA from the International Space Station on 28 December 2024",
-        "ar": "الرياض ليلا بعدسة ناسا من محطة الفضاء الدولية في 28 ديسمبر 2024"
+        "ar": "الرياض ليلا كما ظهرت من محطة الفضاء الدولية في 28 ديسمبر 2024، والصورة من ناسا"
       },
       "credit": {
         "en": "Riyadh at night, ISS Expedition 72, 28 December 2024, NASA, public domain",
-        "ar": "الرياض ليلا من البعثة 72 لمحطة الفضاء الدولية في 28 ديسمبر 2024 بعدسة ناسا وفي الملك العام"
+        "ar": "الرياض ليلا، البعثة 72 لمحطة الفضاء الدولية، 28 ديسمبر 2024، ناسا، متاحة للاستخدام العام"
       },
       "files": {
         "wide": {
@@ -65,29 +73,33 @@
           "width": 960,
           "height": 720
         },
-        "portrait": {
-          "file": "sa-portrait.jpg",
-          "width": 800,
-          "height": 1000
+        "thumb": {
+          "file": "sa-thumb.jpg",
+          "width": 480,
+          "height": 360
         }
       }
     },
     {
       "state": "AE",
+      "place": {
+        "en": "Dubai",
+        "ar": "دبي"
+      },
       "commons": 48000179,
       "expedition": 47,
       "date": "2016-03-11",
       "alt": {
         "en": "Dubai at night from space, with Palm Jumeirah lit in the sea below the coast road",
-        "ar": "دبي ليلا من الفضاء ونخلة جميرا مضيئة في البحر أسفل الطريق الساحلي"
+        "ar": "دبي ليلا من الفضاء، ونخلة جميرا مضيئة في البحر أسفل الطريق الساحلي"
       },
       "caption": {
         "en": "Dubai at night, photographed by NASA from the International Space Station on 11 March 2016",
-        "ar": "دبي ليلا بعدسة ناسا من محطة الفضاء الدولية في 11 مارس 2016"
+        "ar": "دبي ليلا كما ظهرت من محطة الفضاء الدولية في 11 مارس 2016، والصورة من ناسا"
       },
       "credit": {
         "en": "Dubai at night, ISS Expedition 47, 11 March 2016, NASA, public domain",
-        "ar": "دبي ليلا من البعثة 47 لمحطة الفضاء الدولية في 11 مارس 2016 بعدسة ناسا وفي الملك العام"
+        "ar": "دبي ليلا، البعثة 47 لمحطة الفضاء الدولية، 11 مارس 2016، ناسا، متاحة للاستخدام العام"
       },
       "files": {
         "wide": {
@@ -100,30 +112,34 @@
           "width": 960,
           "height": 720
         },
-        "portrait": {
-          "file": "ae-portrait.jpg",
-          "width": 800,
-          "height": 1000
+        "thumb": {
+          "file": "ae-thumb.jpg",
+          "width": 480,
+          "height": 360
         }
       }
     },
     {
       "state": "QA",
+      "place": {
+        "en": "Doha",
+        "ar": "الدوحة"
+      },
       "commons": 111470015,
       "nasa": "ISS026-E-9183",
       "expedition": 26,
       "date": "2010-12-09",
       "alt": {
         "en": "Doha at night from space, the city's lights spreading from the bay along its roads",
-        "ar": "الدوحة ليلا من الفضاء وأضواء المدينة تمتد من خليج الدوحة على طرقها"
+        "ar": "الدوحة ليلا من الفضاء، وأضواء المدينة تمتد من خليج الدوحة على طول طرقها"
       },
       "caption": {
         "en": "Doha at night, photographed by NASA from the International Space Station on 9 December 2010",
-        "ar": "الدوحة ليلا بعدسة ناسا من محطة الفضاء الدولية في 9 ديسمبر 2010"
+        "ar": "الدوحة ليلا كما ظهرت من محطة الفضاء الدولية في 9 ديسمبر 2010، والصورة من ناسا"
       },
       "credit": {
         "en": "Doha at night, ISS Expedition 26, 9 December 2010, NASA, public domain",
-        "ar": "الدوحة ليلا من البعثة 26 لمحطة الفضاء الدولية في 9 ديسمبر 2010 بعدسة ناسا وفي الملك العام"
+        "ar": "الدوحة ليلا، البعثة 26 لمحطة الفضاء الدولية، 9 ديسمبر 2010، ناسا، متاحة للاستخدام العام"
       },
       "files": {
         "wide": {
@@ -136,30 +152,34 @@
           "width": 960,
           "height": 720
         },
-        "portrait": {
-          "file": "qa-portrait.jpg",
-          "width": 800,
-          "height": 1000
+        "thumb": {
+          "file": "qa-thumb.jpg",
+          "width": 480,
+          "height": 360
         }
       }
     },
     {
       "state": "BH",
+      "place": {
+        "en": "Bahrain",
+        "ar": "البحرين"
+      },
       "commons": 111470044,
       "nasa": "ISS026-E-9186",
       "expedition": 26,
       "date": "2010-12-09",
       "alt": {
         "en": "Bahrain at night from space, the island's towns joined by lit roads in a dark sea",
-        "ar": "البحرين ليلا من الفضاء ومدن الجزيرة تصلها طرق مضيئة وسط بحر داكن"
+        "ar": "البحرين ليلا من الفضاء، ومدن الجزيرة تصل بينها طرق مضيئة وسط بحر داكن"
       },
       "caption": {
         "en": "Bahrain at night, photographed by NASA from the International Space Station on 9 December 2010",
-        "ar": "البحرين ليلا بعدسة ناسا من محطة الفضاء الدولية في 9 ديسمبر 2010"
+        "ar": "البحرين ليلا كما ظهرت من محطة الفضاء الدولية في 9 ديسمبر 2010، والصورة من ناسا"
       },
       "credit": {
         "en": "Bahrain at night, ISS Expedition 26, 9 December 2010, NASA, public domain",
-        "ar": "البحرين ليلا من البعثة 26 لمحطة الفضاء الدولية في 9 ديسمبر 2010 بعدسة ناسا وفي الملك العام"
+        "ar": "البحرين ليلا، البعثة 26 لمحطة الفضاء الدولية، 9 ديسمبر 2010، ناسا، متاحة للاستخدام العام"
       },
       "files": {
         "wide": {
@@ -172,30 +192,34 @@
           "width": 960,
           "height": 720
         },
-        "portrait": {
-          "file": "bh-portrait.jpg",
-          "width": 800,
-          "height": 1000
+        "thumb": {
+          "file": "bh-thumb.jpg",
+          "width": 480,
+          "height": 360
         }
       }
     },
     {
       "state": "OM",
+      "place": {
+        "en": "Muscat",
+        "ar": "مسقط"
+      },
       "commons": 135376374,
       "nasa": "iss069e032988",
       "expedition": 69,
       "date": "2023-07-18",
       "alt": {
         "en": "Muscat and Al Seeb at night from space, the coast road and the airport in amber light beside a dark sea",
-        "ar": "مسقط والسيب ليلا من الفضاء والطريق الساحلي والمطار بأضواء كهرمانية بجوار بحر داكن"
+        "ar": "مسقط والسيب ليلا من الفضاء، والطريق الساحلي والمطار مضاءان بلون كهرماني بجوار بحر داكن"
       },
       "caption": {
         "en": "Muscat at night, photographed by NASA from the International Space Station on 18 July 2023",
-        "ar": "مسقط ليلا بعدسة ناسا من محطة الفضاء الدولية في 18 يوليو 2023"
+        "ar": "مسقط ليلا كما ظهرت من محطة الفضاء الدولية في 18 يوليو 2023، والصورة من ناسا"
       },
       "credit": {
         "en": "Muscat at night, ISS Expedition 69, 18 July 2023, NASA, public domain",
-        "ar": "مسقط ليلا من البعثة 69 لمحطة الفضاء الدولية في 18 يوليو 2023 بعدسة ناسا وفي الملك العام"
+        "ar": "مسقط ليلا، البعثة 69 لمحطة الفضاء الدولية، 18 يوليو 2023، ناسا، متاحة للاستخدام العام"
       },
       "files": {
         "wide": {
@@ -208,10 +232,10 @@
           "width": 960,
           "height": 720
         },
-        "portrait": {
-          "file": "om-portrait.jpg",
-          "width": 800,
-          "height": 1000
+        "thumb": {
+          "file": "om-thumb.jpg",
+          "width": 480,
+          "height": 360
         }
       }
     }

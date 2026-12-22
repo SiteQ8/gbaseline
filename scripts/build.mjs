@@ -67,8 +67,8 @@ for (const c of Object.keys(scope.countries)) if (pictures.filter((p) => p.state
 for (const p of pictures) {
   if (!Number.isInteger(p.commons) || p.commons <= 0) fail(`picture of ${p.state} needs its Commons page id`);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(p.date || '')) fail(`picture of ${p.state} needs its date`);
-  for (const k of ['alt', 'caption', 'credit']) if (!pairOk(p[k])) fail(`picture of ${p.state} needs ${k} in both languages`);
-  for (const size of ['wide', 'tile', 'portrait']) if (!p.files || !p.files[size] || !p.files[size].file) fail(`picture of ${p.state} lacks its ${size} file`);
+  for (const k of ['place', 'alt', 'caption', 'credit']) if (!pairOk(p[k])) fail(`picture of ${p.state} needs ${k} in both languages`);
+  for (const size of ['wide', 'tile', 'thumb']) if (!p.files || !p.files[size] || !p.files[size].file) fail(`picture of ${p.state} lacks its ${size} file`);
 }
 for (const c of [...Object.keys(scope.countries), 'GCC']) if (!pairOk(ui[`in_${c}`])) fail(`ui.json lacks in_${c}`);
 for (const s of ['all', ...Object.keys(scope.sectors)]) if (!pairOk(ui[`of_${s}`])) fail(`ui.json lacks of_${s}`);

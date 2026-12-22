@@ -34,7 +34,8 @@ test('every interface string is complete, faithful and follows the Arabic rules'
     if (Array.isArray(v)) {
       v.forEach((p, i) => {
         check(p, `ui.${k}[${i}]`);
-        assert.ok(p.en.trim().endsWith('.'), `ui.${k}[${i}] is a sentence`);
+        // A list of headings carries no periods; every other list holds paragraphs.
+        if (!k.endsWith('_h')) assert.ok(p.en.trim().endsWith('.'), `ui.${k}[${i}] is a sentence`);
         // Each item is a paragraph of its own: one opening with a connective continues the one before it and belongs inside it.
         assert.ok(!/^[وف]/.test(p.ar.trim()), `ui.${k}[${i}]: an Arabic paragraph never opens with a connective, join it to the sentence before`);
         n += 1;
