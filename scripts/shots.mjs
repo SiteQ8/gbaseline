@@ -50,6 +50,8 @@ async function settle(page) {
 
 async function open(url, { width = 1440, height = 900, scale = 1 } = {}) {
   const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: scale, reducedMotion: 'reduce', ignoreHTTPSErrors: Boolean(proxy) });
+  // The pictures show the pages as a returning reader sees them.
+  await context.addInitScript(() => localStorage.setItem('gbaseline-notice', '1'));
   const page = await context.newPage();
   await page.goto(url, { waitUntil: 'networkidle' });
   await settle(page);

@@ -281,6 +281,7 @@ function footer(k) {
         h('li', {}, h('a', { href: `${k.href('method/')}#data` }, k.t('foot_data'))),
         h('li', {}, h('a', { href: `${k.href('method/')}#cli` }, k.t('foot_tools'))),
         h('li', {}, h('a', { href: repo }, k.t('foot_code'))),
+        h('li', {}, h('a', { href: `${k.href('')}#tour` }, k.t('tour_name'))),
         h('li', {}, h('a', { class: 'up', href: '#top' }, k.t('foot_top'))))),
     h('div', { class: 'reach' },
       h('p', { class: 'reach-note' }, k.t('foot_contact_note')),
@@ -288,6 +289,42 @@ function footer(k) {
     h('div', { class: 'meta' },
       h('p', { class: 'credits' }, k.t('foot_imprint')),
       h('p', { class: 'by' }, k.t('foot_author', { author: k.P(k.B.project.author) }))));
+}
+
+/* ---------- the notice of a first visit, and the tour of the home page ---------- */
+
+function noticeBox(k) {
+  const site = k.B.project.author_url;
+  return h('dialog', { id: 'notice', class: 'notice', 'aria-labelledby': 'notice-h', 'aria-describedby': 'notice-p' },
+    h('div', { class: 'notice-in' },
+      h('h2', { id: 'notice-h' }, k.t('foot_note_h')),
+      h('p', { id: 'notice-p' }, k.t('foot_note')),
+      h('p', {}, h('a', { href: site, rel: 'author' }, h('bdi', { dir: 'ltr' }, site.replace('https://', '')))),
+      h('div', { class: 'notice-go' },
+        h('button', { type: 'button', class: 'btn', 'data-enter': '', autofocus: true }, k.t('notice_enter')),
+        h('a', { class: 'textbtn', href: `${k.href('')}#tour`, 'data-tour': '' }, k.t('notice_tour')))));
+}
+
+// Each step names the part of the page it stands beside; a part that is missing drops its step.
+function tourBox(k) {
+  const steps = [
+    ['.top .tab ul', k.t('tour_nav_h'), k.t('tour_nav')],
+    ['.lede .statement', k.t('tour_lede_h'), k.t('tour_lede')],
+    ['#figures-tabs .tablist', k.t('tour_sector_h'), k.t('tour_sector')],
+    ['#figures .clauses > li', k.t('tour_figure_h'), k.t('tour_figure')],
+    ['#ready .facts > li', k.t('tour_ready_h'), k.t('tour_ready')],
+    ['.field-form .check-form', k.t('tour_check_h'), k.t('tour_check')],
+    ['.foot .links', k.t('tour_more_h'), k.t('tour_more')],
+  ];
+  return h('dialog', { id: 'tour', class: 'tour', 'aria-label': k.t('tour_name'), 'data-count': k.t('tour_count') },
+    h('div', { class: 'ring', 'aria-hidden': 'true' }),
+    h('div', { class: 'tour-card' },
+      h('p', { class: 'tour-n' }),
+      h('div', { 'aria-live': 'polite' }, steps.map(([at, head, body]) => h('div', { class: 'tour-step', 'data-at': at, hidden: true }, h('h2', {}, head), h('p', {}, body)))),
+      h('div', { class: 'tour-go' },
+        h('button', { type: 'button', class: 'btn', 'data-next': k.t('tour_next'), 'data-done': k.t('tour_done') }, k.t('tour_next')),
+        h('button', { type: 'button', class: 'textbtn', 'data-back': '' }, k.t('tour_back')),
+        h('button', { type: 'button', class: 'textbtn', 'data-end': '' }, k.t('tour_end')))));
 }
 
 /* ---------- home ---------- */
@@ -1283,6 +1320,9 @@ export function page(ctx) {
   const body = h('div', { class: `site p-${r.page}`, id: 'top' },
     h('a', { class: 'skip', href: '#main' }, k.t('skip')),
     h('main', { id: 'main', tabindex: '-1' }, v.main),
-    footer(k));
+    footer(k),
+    // The report is a sheet to print, so nothing opens over it.
+    r.page === 'report' ? null : noticeBox(k),
+    r.page === 'home' ? tourBox(k) : null);
   return { ...v, body, k };
 }

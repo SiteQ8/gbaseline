@@ -1940,6 +1940,94 @@
     "ar": "الصور ست لقطات ليلية لمدن الخليج العربي التقطتها طواقم ناسا من محطة الفضاء الدولية لقطة لكل دولة وكلها في الملك العام بينما يرسم خط Alexandria الحروف العربية واللاتينية ويستخدم برخصة SIL للخطوط المفتوحة."
    }
   ],
+  "notice_tour": {
+   "en": "Take the tour",
+   "ar": "ابدأ الجولة"
+  },
+  "notice_enter": {
+   "en": "Enter the site",
+   "ar": "ادخل الموقع"
+  },
+  "tour_name": {
+   "en": "A tour of the site",
+   "ar": "جولة في الموقع"
+  },
+  "tour_count": {
+   "en": "{n} of {all}",
+   "ar": "{n} من {all}"
+  },
+  "tour_next": {
+   "en": "Next",
+   "ar": "التالي"
+  },
+  "tour_back": {
+   "en": "Back",
+   "ar": "السابق"
+  },
+  "tour_end": {
+   "en": "End the tour",
+   "ar": "إنهاء الجولة"
+  },
+  "tour_done": {
+   "en": "Done",
+   "ar": "تم"
+  },
+  "tour_nav_h": {
+   "en": "The sections",
+   "ar": "أقسام الموقع"
+  },
+  "tour_nav": {
+   "en": "From here you reach the standards, the six states, the readiness index and the method.",
+   "ar": "من هنا تصل إلى المعايير والدول الست والاستعدادية والمنهجية."
+  },
+  "tour_lede_h": {
+   "en": "The week in one sentence",
+   "ar": "الأسبوع في جملة"
+  },
+  "tour_lede": {
+   "en": "What this week found across the domains of the Arabian Gulf.",
+   "ar": "خلاصة ما وجده قياس هذا الأسبوع في نطاقات الخليج العربي."
+  },
+  "tour_sector_h": {
+   "en": "Choose a sector",
+   "ar": "اختر القطاع"
+  },
+  "tour_sector": {
+   "en": "The figures change to the sector you choose, such as government or education.",
+   "ar": "تتغير الأرقام حسب القطاع الذي تختاره مثل الجهات الحكومية أو الجامعات والمدارس."
+  },
+  "tour_figure_h": {
+   "en": "A figure and its source",
+   "ar": "الرقم ومصدره"
+  },
+  "tour_figure": {
+   "en": "Under each figure is the count behind it. Press Cite to copy the figure with its source.",
+   "ar": "تحت كل رقم عدد النطاقات التي حسب منها واضغط على اقتبس لتنسخه مع مصدره."
+  },
+  "tour_ready_h": {
+   "en": "Readiness",
+   "ar": "الاستعدادية"
+  },
+  "tour_ready": {
+   "en": "How many sites announce software with a vulnerability that attackers are using.",
+   "ar": "كم موقعا يعلن برمجية فيها ثغرة يستغلها المهاجمون حاليا."
+  },
+  "tour_check_h": {
+   "en": "Check your domain",
+   "ar": "افحص نطاقك"
+  },
+  "tour_check": {
+   "en": "Type a domain to see where it stands on the thirteen standards.",
+   "ar": "اكتب نطاقا لتعرف نتيجته في المعايير الثلاثة عشر."
+  },
+  "tour_more_h": {
+   "en": "Everything else",
+   "ar": "بقية الموقع"
+  },
+  "tour_more": {
+   "en": "Past issues, the open data and the tools are here, and so is this tour whenever you want it again.",
+   "ar": "هنا الأعداد السابقة والبيانات المفتوحة والأدوات وهذه الجولة متى احتجت إليها."
+  },
   "foot_note_h": {
    "en": "Disclaimer",
    "ar": "تنويه"

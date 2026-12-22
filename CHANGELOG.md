@@ -4,6 +4,7 @@ What changes in what is measured and how it is published, newest first. The figu
 
 ## Unreleased
 
+- The disclaimer opens as a notice on a first visit, once, and offers a tour of the home page in seven steps. The tour is also linked from the footer of every page and has an address of its own, `/#tour`. That the notice was read is kept in the reader's own browser and nowhere else.
 - One disclaimer at the foot of every page says what the site is, with a link to 3li.info, in place of the same caution repeated from page to page.
 - The page of the six states shows all six on a computer and a tablet. Since 22 October its grid hung past the edge of the screen at those widths, so one column was cut off and half the page stayed empty. The header of the English pages also fits a 360 pixel phone. A browser check now goes over the pages at six widths and fails if anything is cut off by the edge.
 - The weekly issue comes out on Sunday, the first day of the week in Kuwait and the Gulf, instead of Monday. The schedule, the site and the feed all say Sunday.

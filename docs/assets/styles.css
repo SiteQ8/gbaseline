@@ -276,6 +276,28 @@ details:not([open]) > .slip { display: none; }
 .meta { display: grid; grid-template-columns: var(--head) minmax(0, 1fr); align-items: end; font-size: var(--step-small); line-height: 1.6; }
 .meta .credits { max-width: 52ch; padding-inline-end: var(--gap); }
 
+/* ---------- the notice of a first visit, and the tour: a sheet of amber over the dimmed page ---------- */
+.notice, .tour { border: 0; padding: 0; color: var(--navy); }
+.notice { width: min(560px, calc(100vw - 2 * var(--margin))); max-height: calc(100svh - 2 * var(--margin)); overflow-y: auto; background: var(--amber); }
+.notice::backdrop { background: color-mix(in srgb, var(--deep) 82%, transparent); }
+.notice-in { display: grid; gap: var(--s-4); padding: clamp(24px, 5vw, 40px); }
+.notice h2 { font-size: var(--step-lead); line-height: 1.4; }
+.notice a { font-weight: 500; }
+.notice-go, .tour-go { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-5); margin-top: var(--s-2); }
+.notice .btn, .tour .btn { background: var(--navy); color: var(--amber); }
+.notice :focus-visible, .tour :focus-visible { outline-color: var(--navy); }
+.tour { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; overflow: hidden; background: none; }
+.tour::backdrop { background: none; }
+.tour .ring { position: fixed; outline: 3px solid var(--led); box-shadow: 0 0 0 200vmax color-mix(in srgb, var(--deep) 78%, transparent); pointer-events: none; }
+.tour-card { position: fixed; inset-block-end: var(--s-4); inset-inline: var(--margin); max-width: 520px; margin-inline: auto; padding: var(--s-5); background: var(--amber); }
+.tour-card.up { inset-block: var(--s-4) auto; }
+.tour-card h2 { font-size: var(--step-lead); line-height: 1.4; }
+.tour-n { font-size: var(--step-small); }
+.tour-go { margin-top: var(--s-3); }
+@media (hover: hover) and (pointer: fine) {
+  .notice .btn:hover, .tour .btn:hover { background: var(--navy-2); }
+}
+
 /* ---------- text pages: everything hangs from the same two edges ---------- */
 .text { display: grid; grid-template-columns: var(--head) minmax(0, 1fr); padding: 0 var(--margin) var(--section); }
 .text > .body { grid-column: 2; min-width: 0; }
@@ -602,7 +624,7 @@ main .places a[aria-current='page'] { background: var(--amber); color: var(--nav
 }
 
 @media print {
-  .top, .skip, .tablist, .copies, .mosaic, .strip, .three, .field-sec, .foot .up { display: none !important; }
+  .notice, .tour, .top, .skip, .tablist, .copies, .mosaic, .strip, .three, .field-sec, .foot .up { display: none !important; }
   body, .foot { background: #fff; color: #000; }
   .sectors .panel { display: block !important; }
 }

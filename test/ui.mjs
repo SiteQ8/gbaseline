@@ -118,8 +118,10 @@ function dohAnswer(url) {
   return { Status: 3, AD: false };
 }
 
-async function preparePage(viewport, scale = 1) {
+async function preparePage(viewport, scale = 1, { first = false } = {}) {
   const context = await browser.newContext({ viewport, deviceScaleFactor: scale, permissions: ['clipboard-read', 'clipboard-write'] });
+  // Only the checks of the notice arrive as a first visit; the others have read it already.
+  if (!first) await context.addInitScript(() => localStorage.setItem('gbaseline-notice', '1'));
   const page = await context.newPage();
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
@@ -392,6 +394,54 @@ try {
   const [band, title] = await Promise.all(['.mosaic', '.cover h1'].map((s) => phone.locator(s).boundingBox()));
   assert.ok(band.y < title.y, 'on a phone the mosaic comes first');
   if (shots) await phone.screenshot({ path: `${shots}/ui-mobile-ar.png`, fullPage: true });
+  // A first visit is greeted by the notice once, on any page, and the report stays clear of it.
+  const open = (p, id) => p.evaluate((x) => { const d = document.getElementById(x); return Boolean(d && d.open); }, id);
+  for (const [lang, base, words] of [['ar', '', ui.foot_note.ar], ['en', 'en/', ui.foot_note.en]]) for (const width of [360, 1280]) {
+    const first = await preparePage({ width, height: 760 }, 1, { first: true });
+    await go(first, `${base}readiness/report/`);
+    assert.equal(await open(first, 'notice'), false, `${lang}: nothing opens over the report`);
+    await go(first, `${base}countries/`);
+    assert.equal(await open(first, 'notice'), true, `${lang}: a first visit opens the notice`);
+    assert.ok((await first.locator('#notice').innerText()).includes(words));
+    assert.equal(await first.locator('#notice a[rel="author"]').getAttribute('href'), B.project.author_url);
+    if (shots) await first.screenshot({ path: `${shots}/ui-notice-${lang}-${width}.png` });
+    await first.keyboard.press('Escape');
+    await go(first, `${base}countries/`);
+    assert.equal(await open(first, 'notice'), false, `${lang}: the notice greets once`);
+    // The tour starts from any page and walks every step, its card never over the part it explains.
+    await first.locator('.foot .links a[href$="#tour"]').click();
+    await first.waitForFunction(() => document.getElementById('tour')?.open);
+    const steps = await first.locator('.tour-step').count();
+    for (let i = 0; i < steps; i += 1) {
+      await first.waitForTimeout(1100);
+      const s = await first.evaluate(() => {
+        const box = (sel) => { const r = document.querySelector(sel).getBoundingClientRect(); return { t: r.top, b: r.bottom, l: r.left, r: r.right }; };
+        return { ring: box('.ring'), card: box('.tour-card'), n: document.querySelector('.tour-n').textContent, h: innerHeight, w: innerWidth, shown: document.querySelectorAll('.tour-step:not([hidden])').length };
+      });
+      if (shots) await first.screenshot({ path: `${shots}/ui-tour-${lang}-${width}-${i + 1}.png` });
+      const label = `${lang} tour at ${width}px, step ${i + 1} (${JSON.stringify(s)})`;
+      assert.equal(s.shown, 1, `${label}: one step shows`);
+      assert.ok(s.n.includes(String(i + 1)) && s.n.includes(String(steps)), `${label}: says where it stands`);
+      assert.ok(s.card.t >= 0 && s.card.b <= s.h && s.card.l >= 0 && s.card.r <= s.w, `${label}: the card is on the screen`);
+      assert.ok(s.ring.b > 0 && s.ring.t < s.h, `${label}: the part is on the screen`);
+      assert.ok(s.ring.b <= s.card.t + 1 || s.ring.t >= s.card.b - 1, `${label}: the card leaves the part in view`);
+      await first.locator('#tour [data-next]').click();
+    }
+    assert.equal(await open(first, 'tour'), false, `${lang}: the last step ends the tour`);
+    assert.ok(!first.url().includes('#tour'), 'the address is clean again');
+    await first.context().close();
+  }
+  // The notice leads into the tour, the arrows follow the direction of the page and Escape ends it.
+  const led = await preparePage({ width: 1280, height: 800 }, 1, { first: true });
+  await go(led, '');
+  await led.locator('#notice [data-tour]').click();
+  await led.waitForFunction(() => document.getElementById('tour').open && !document.getElementById('notice').open);
+  await led.keyboard.press('ArrowLeft');
+  assert.match(await led.locator('.tour-n').textContent(), /2/);
+  await led.keyboard.press('ArrowRight');
+  assert.match(await led.locator('.tour-n').textContent(), /1/);
+  await led.keyboard.press('Escape');
+  assert.equal(await open(led, 'tour'), false, 'Escape ends the tour');
   // Before the first issue the site says so instead of breaking.
   const before1 = await preparePage({ width: 1280, height: 900 });
   await go(before1, '', PORT + 1);

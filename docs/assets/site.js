@@ -2,6 +2,7 @@
 // the copy buttons on every citation, the live check, and the motion that brings in each section. Every page
 // reads in full without it.
 import { toDom } from './vnode.js';
+import { guide } from './guide.js';
 
 const doc = document;
 const root = doc.documentElement;
@@ -266,4 +267,5 @@ if (!legacy()) {
   stamp();
   motion();
   live();
+  guide();
 }
