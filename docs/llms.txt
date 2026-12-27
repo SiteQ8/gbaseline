@@ -3,7 +3,7 @@
 > A weekly report on how well internet domains in the six Arabian Gulf states are protected, covering email, DNS and the web. The site publishes results anyone can quote with their data files, and a live check for any domain.
 
 An independent weekly report on how well internet domains in the six Arabian Gulf states (Kuwait, Saudi Arabia, UAE, Qatar, Bahrain and Oman) are protected in email, DNS and the web, measured under 36 domain suffixes in six sectors against 13 standards. Published every Sunday as totals by state, sector and standard, with open data. A research site by Ali AlEnezi (https://3li.info) that reads public settings only and does not publish domain names. Arabic first, English under /en/.
-Latest: issue 11, week of 2026-12-20, 14,759 live domains measured.
+Latest: issue 12, week of 2026-12-27, 14,745 live domains measured.
 
 The readiness index: whenever CISA catalogues an exploited vulnerability in software a website announces from outside (PHP, Apache, nginx, IIS, WordPress and the like), the first page of every live domain is read within a day and the share announcing an affected version is published, for the Gulf and for each state, with the share of announced software past its support (endoflife.date). Repeated after every issue, so the series shows how fast patches arrive. Latest census: 2026-12-20, 12,596 first pages read, 23 exploited vulnerabilities followed.
 
